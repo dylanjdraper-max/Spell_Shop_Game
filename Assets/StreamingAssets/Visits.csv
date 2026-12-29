@@ -1,0 +1,21 @@
+name,term,language,class2,class3,class4
+Mira Finch,1,EL1,sky,ch_B,def
+Oren Greaves,1,DW1,sky,ch_F,def
+Mira Finch,2,EL1,pot,el,trans
+Oren Greaves,2,DW1,pot,el,trans
+Mira Finch,3,EL2,stars,home,wards
+Oren Greaves,3,DW2,stars,home,wards
+Mira Finch,4,EL2,fire,brew,shape
+Oren Greaves,4,DW2,fire,brew,shape
+Mira Finch,5,EL3,plants,maps,heal
+Oren Greaves,5,DW3,plants,stone,runes
+Mira Finch,6,EL3,trees,wind,heal
+Oren Greaves,6,DW3,gem,craft,wind
+Mira Finch,7,EL4,zodiac,garden,wild
+Oren Greaves,7,DW4,stone,craft,guard
+Mira Finch,8,EL4,omen,root,flight
+Oren Greaves,8,DW4,metal,repair,spirits
+Mira Finch,9,EL5,tarot,grow,guard
+Oren Greaves,9,DW5,history,water,repair
+Mira Finch,10,EL5,forest,dream,flight
+Oren Greaves,10,DW5,spirits,history,flight

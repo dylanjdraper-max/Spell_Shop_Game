@@ -1,31 +1,33 @@
 # The Spell Shop
 
-Run a school supply shop in first person. Translate a student's course list into exact textbook editions, fit a wand and present the whole order at the counter.
+Follow Mira Finch and Oren Greaves through five years at Briarwick Academy. Each fall and spring they bring four classes to the counter. Look for differences in their Charms assignments on the very first visit.
 
-## First playthrough
+## Play on Windows
 
-1. In Unity Hub, add the folder containing this README. Open it with Unity 6 (project version 6000.0.62f1). Allow the first import to finish.
-2. Double-click **Assets/Shop.unity**, press Play and click the Game view. The room is built when Play starts. The edit view contains only the shopkeeper.
-3. Walk with WASD and look with the mouse. Aim down at the white sheet on the counter and press E. Press E again to close it.
-4. Read the dark register on the left to match courses to titles and editions. Use the round reader on the right to see wand specifications.
-5. Face the counter to orient yourself. Books are along the left wall and wands along the right. Look directly at an item to inspect it. Press E to take it.
-6. Aim at the bare counter and press E. A rejected order stays in your hands. Select a slot with 1–6, return to the original shelf position and press R to put that item back.
+Open The Spell Shop desktop shortcut or D:\Unity\SpellShop\Builds\Windows\SpellShop.exe. Click to capture the mouse. Escape releases it.
 
-Escape releases the mouse. Click to resume. Stop and restart Play to reset the two-student demo. For a desktop build, select Windows in Build Profiles and build into a Builds folder.
+1. Press E on the white letter or Q to see the current list. Press E to close.
+2. Open the red semester reference on the left with E. Match the student's courses, professors and periods against both pages. Use the left and right arrows to turn pages. Press 1–4 to copy a numbered section to your clipboard or press the same key again to erase it. Close with E. The crystal on the right shows past purchases used this term.
+3. Turn around. Walk with WASD and run with Shift. Open Tab to check the clipboard and shelf map. Owned books stay off the list, shared texts appear once and packed books turn green. Count rows from the top and slots from the left as you face a shelf.
+4. Aim at a spine and check volume and edition. E takes it. Select with 1–6 and press R near its shelf to return it.
+5. Press E at the counter to submit. Rejected orders stay in your bag. Accepted orders save locally and open the next list. The current unfinished bag resets on exit. Press Enter after graduation to replay.
 
-## Check the sample orders
+## Prototype data
 
-Try T1, W1 and B for Mira. The counter should reject the edition. Return T1 and pick up T2 instead. B is an exact match. A also passes with five of six properties matching (83%). C fails. Oren needs W3 alone.
+[Curriculum Workshop](https://docs.google.com/spreadsheets/d/1D9VMbsNuj0O7nLOnp3-ZGTV-aSbksgSD2cWcJEEmFnc/edit) supplied 172 selected families and 279 volumes. [Master Course Catalogue](https://docs.google.com/document/d/1Iq6NYLhaqbcJM8ggmCoTNLpCnO9ILl-wHrUOhc0D0sk/edit) guides the rules. Editions, teachers, class schedules and reading lists are playtest examples. Books only. Earlier CSV files remain for reference.
 
-## Change the stock
+Edit UTF-8 files in Assets/StreamingAssets or the built player's SpellShop_Data/StreamingAssets. Keep headers and column order. Avoid delimiters inside fields.
 
-Edit the CSV files in Assets/StreamingAssets before starting Play. Keep the headers and column order. Use plain UTF-8, no commas inside fields, unique item IDs and numeric wand lengths in centimetres. Each row represents one physical copy for the session. Courses reference book IDs. Students have up to two courses and an optional ideal wand ID. Leave unused fields empty. Each required copy must be available once per session.
+- Catalogue.psv uses pipes so titles can include commas. Group by bay A–O, up to 128 copies each. O01-1-2 is series O01, volume 1, edition 2.
+- Courses.csv maps class IDs to departments and titles.
+- Sections.csv links a teacher and class to a primary text and up to two supplements. Reuse the section ID for students with identical requirements.
+- Visits.csv orders the ten terms. Names identify students. Assign four sections per visit and one to six distinct new books. Ownership tracks exact editions. The save stores completed visits and reconstructs ownership from this schedule. Change SaveKey in Shop.cs when replacing an active campaign.
 
-ShopData.cs handles order rules independently of Unity. Shop.cs creates the graybox and handles interaction. To run the sample regression checks in a Visual Studio Developer Command Prompt from this folder, run
+## Development
+
+Open the project in Unity 6000.0.62f1 and choose Spell Shop > Play in Editor. Use Spell Shop > Build Windows game to refresh the Windows player. The local build project is D:\Unity\SpellShop. Sync changed assets there before rebuilding. See [current design decisions](GAME_DESIGN.md). Run the rules tests from a Developer Command Prompt at the repository root.
 
     csc /out:Orders.exe Assets\ShopData.cs Tests\Orders.cs
     Orders.exe
 
-## Prototype scope
-
-The first scene uses the built-in renderer and legacy Input Manager. Stock, names, prices and the equal weighting of wand traits are sample data and tuning choices. The palm reader currently displays specifications directly. Interactive palm examination, illustrated merchandise, daily phases, restocking, finances and saves are future work.
+The -shopPreview player flag ignores saved progress, captures screenshots, checks shelf access and exits.

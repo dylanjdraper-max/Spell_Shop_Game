@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class Shop : MonoBehaviour
+public partial class Shop : MonoBehaviour
 {
     ShopData data;
     CharacterController player;
@@ -12,21 +12,18 @@ public class Shop : MonoBehaviour
     string target, page, notice;
     int selected;
     GameObject pupil;
+    const int PageSize=4;
+    int referencePage, clipboardPage;
+    string[][] semester;
+    readonly HashSet<string> copied=new HashSet<string>();
+    string[] notes=new string[0];
 
-    GameObject Shape(string label, Vector3 position, Vector3 size, float shade,
-                     PrimitiveType form = PrimitiveType.Cube)
-    {
-        var obj = GameObject.CreatePrimitive(form);
-        obj.name = label;
-        obj.transform.position = position;
-        obj.transform.localScale = size;
-        obj.GetComponent<Renderer>().material.color = new Color(shade, shade, shade);
-        return obj;
-    }
-
+    const string SaveKey="BookTerm.v1";
+    bool preview;
     void Start()
     {
-        data = new ShopData(Application.streamingAssetsPath);
+        preview=System.Environment.GetCommandLineArgs().Contains("-shopPreview");
+        data = new ShopData(Application.streamingAssetsPath,preview?0:PlayerPrefs.GetInt(SaveKey,0));
         player = gameObject.AddComponent<CharacterController>();
         player.radius = .29f;
         player.height = 1.8f;
@@ -35,79 +32,78 @@ public class Shop : MonoBehaviour
         eyes.transform.SetParent(transform, false);
         eyes.transform.localPosition = Vector3.up * .65f;
         eyes.nearClipPlane = .04f;
-        var sun = new GameObject("Light").AddComponent<Light>();
-        sun.type = LightType.Directional;
-        sun.transform.rotation = Quaternion.Euler(55,35,0);
-        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
-        RenderSettings.ambientLight = Color.gray;
-
-        Shape("Floor",new Vector3(0,-.1f,0),new Vector3(10,.2f,10),.45f);
-        for (int side = -1; side <= 1; side += 2)
-        {
-            Shape("Wall",new Vector3(side*5,2,0),new Vector3(.2f,4,10),.68f);
-            Shape("Wall",new Vector3(0,2,side*5),new Vector3(10,4,.2f),.65f);
-        }
-        Shape("Counter",new Vector3(0,.5f,2.5f),new Vector3(4,1,1),.32f);
-        Shape("Supply list",new Vector3(0,1.035f,2.26f),new Vector3(.6f,.07f,.45f),.98f);
-        Shape("Course register",new Vector3(-1.35f,1.09f,2.3f),new Vector3(.65f,.18f,.5f),.13f);
-        Shape("Palm reader",new Vector3(1.35f,1.1f,2.3f),new Vector3(.55f,.1f,.55f),.75f,PrimitiveType.Cylinder);
-        pupil = Shape("Student",new Vector3(0,.85f,3.6f),new Vector3(.65f,.85f,.65f),.55f,PrimitiveType.Capsule);
-
-        foreach (bool books in new[]{true,false})
-        {
-            float x = books ? -4.3f : 4.3f;
-            Shape(books ? "Books" : "Wands",new Vector3(x,.55f,0),new Vector3(1,1.1f,9),.28f);
-            var stock = data.Stock.Values.Where(a => (a.Length == 7) == books)
-                .OrderBy(a => a[4]).ThenBy(a => a[0]).ToList();
-            for (int i=0; i<stock.Count; i++)
-            {
-                var row = stock[i];
-                float height = books ? .55f + .04f*(i%3) : float.Parse(row[1],System.Globalization.CultureInfo.InvariantCulture)*.02f;
-                float z = (i-(stock.Count-1)*.5f)*Mathf.Min(.98f,8f/stock.Count);
-                Vector3 size = books ? new Vector3(.5f,height,.23f) : new Vector3(.09f,height/2,.09f);
-                items[row[0]] = Shape(row[0],new Vector3(x*.97f,1.1f+height/2,z),size,
-                    .25f+.12f*(i%5),books ? PrimitiveType.Cube : PrimitiveType.Cylinder);
-            }
-        }
+        Room();
+        pitch = 13.5f;
+        Application.targetFrameRate=60;
+        Library();
+        ShowStudent();
+        Debug.Log("Spell Shop ready: "+data.Served+" visits completed, "+items.Count+" books on the shelves.");
         Cursor.lockState = CursorLockMode.Locked;
-        Tell("Read the list on the counter.   Books on the left   /   Wands on the right");
+        Tell(data.Done?"Five years complete. Both students have graduated.":data.Student[0]+"    /    "+data.SchoolYear);
+        if (preview) StartCoroutine(Preview());
+    }
+
+    void ShowStudent()
+    {
+        pupil.SetActive(!data.Done);
+        if(data.Done) return;
+        semester=data.Students.Where(s=>s[1]==data.Student[1]).SelectMany(data.Classes)
+            .Distinct().OrderBy(data.Course).ThenBy(c=>c[2]).ToArray();
+        bool mira=data.Student[0]=="Mira Finch";
+        pupil.GetComponent<Renderer>().material.color=Paint(mira?"343157":"216765");
+        float growth=1f+.045f*((int.Parse(data.Student[1])-1)/2);
+        pupil.transform.localScale=new Vector3(mira?.66f:.73f,.94f*growth,.5f);
+        pupil.transform.position=new Vector3(0,1.02f+.47f*(growth-1),3.4f);
     }
 
     void Tell(string message) { notice = message; until = Time.time + 6; }
 
-    static string Specs(string[] row)
-    {
-        return row[1]+" cm    "+row[2]+" g\n"+row[3]+" shaft    "+row[4]+" core\n"+
-               row[5]+" resonance    "+row[6]+" flexibility";
-    }
-
     string Inspect(string id)
     {
-        var row = data.Stock[id];
-        return row.Length == 7 ? row[4]+"\n"+row[1]+"   /   "+row[2]+"   /   Edition "+row[3] : Specs(row);
+        var row=data.Stock[id];
+        return data.Location(id)+"   /   "+row[2]+"\n"+row[1]+"   /   Edition "+row[3];
+    }
+
+    void ToggleSection(string[] section)
+    {
+        if(!copied.Add(section[0])) copied.Remove(section[0]);
+        notes=semester.Where(c=>copied.Contains(c[0])).SelectMany(data.Reading)
+            .Where(id=>!data.Owned(id)).Distinct().OrderBy(id=>id).ToArray();
+        clipboardPage=0;
+    }
+
+    static void Browse(ref int index,int last)
+    {
+        if(Input.GetKeyDown(KeyCode.LeftArrow)) index=index==0?last:index-1;
+        if(Input.GetKeyDown(KeyCode.RightArrow)) index=index==last?0:index+1;
     }
 
     void Use()
     {
-        var student = data.Student;
         switch (target)
         {
             case "Supply list":
-                page = student[0]+"\n\n"+string.Join("\n",ShopData.Courses(student))+
-                    (student[3] == "" ? "" : "\nWand fitting");
+                page="Supply list";
                 break;
             case "Course register":
-                page = "Course register\n\n"+string.Join("\n\n",data.Reading.Select(pair =>
-                    pair.Key+"   /   "+data.Stock[pair.Value][1]+"   /   Edition "+data.Stock[pair.Value][3]));
-                break;
-            case "Palm reader":
-                page = student[3] == "" ? "No fitting requested" : student[0]+"\n\n"+Specs(data.Stock[student[3]]);
+            case "Ledger":
+                page=target;
                 break;
             case "Counter":
             case "Student":
+                int previous=data.Served;
                 Tell(data.Submit());
-                selected = 0;
-                pupil.SetActive(!data.Done);
+                if(previous!=data.Served)
+                {
+                    copied.Clear();
+                    notes=new string[0];
+                    referencePage=clipboardPage=0;
+                    foreach(var obj in items.Values) obj.SetActive(true);
+                    selected=0;
+                    if(!preview){PlayerPrefs.SetInt(SaveKey,data.Served); PlayerPrefs.Save();}
+                    if(!data.Done) page="Supply list";
+                }
+                ShowStudent();
                 break;
             default:
                 if (!items.ContainsKey(target)) return;
@@ -119,9 +115,23 @@ public class Shop : MonoBehaviour
 
     void Update()
     {
+        if (data.Done && Input.GetKeyDown(KeyCode.Return)) { PlayerPrefs.DeleteKey(SaveKey); PlayerPrefs.Save(); UnityEngine.SceneManagement.SceneManager.LoadScene(0); return; }
+        if (!data.Done && Input.GetKeyDown(KeyCode.Q)) { page=page=="Supply list"?null:"Supply list"; return; }
+        if (!data.Done && Input.GetKeyDown(KeyCode.Tab) && (page==null || page=="Directory")) {page=page==null?"Directory":null; return;}
         if (page != null)
         {
             if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Escape)) page = null;
+            else if(page=="Course register")
+            {
+                Browse(ref referencePage,(semester.Length-1)/PageSize);
+                for(int i=0;i<PageSize;i++)
+                {
+                    int index=referencePage*PageSize+i;
+                    if(index<semester.Length && Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i)))
+                        ToggleSection(semester[index]);
+                }
+            }
+            else if(page=="Directory") Browse(ref clipboardPage,(notes.Length-1)/ShopData.Capacity);
             return;
         }
         if (Input.GetKeyDown(KeyCode.Escape)) Cursor.lockState = CursorLockMode.None;
@@ -132,10 +142,11 @@ public class Shop : MonoBehaviour
         transform.rotation = Quaternion.Euler(0,yaw,0);
         eyes.transform.localRotation = Quaternion.Euler(pitch,0,0);
         var move = new Vector3(Input.GetAxisRaw("Horizontal"),0,Input.GetAxisRaw("Vertical"));
-        player.SimpleMove(transform.TransformDirection(Vector3.ClampMagnitude(move,1))*3.4f);
+        if(player.enabled) player.SimpleMove(transform.TransformDirection(Vector3.ClampMagnitude(move,1))*(Input.GetKey(KeyCode.LeftShift)?5.7f:3.4f));
         RaycastHit hit;
         target = Physics.Raycast(eyes.transform.position,eyes.transform.forward,out hit,3.2f)
             ? hit.collider.name : "";
+        FocusBook();
         for (int i=0; i<ShopData.Capacity; i++)
             if (Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i))) selected = i;
         if (Input.GetKeyDown(KeyCode.E)) Use();
@@ -153,34 +164,149 @@ public class Shop : MonoBehaviour
         }
     }
 
+    System.Collections.IEnumerator Preview()
+    {
+        Application.runInBackground=true;
+        while (!UnityEngine.Rendering.SplashScreen.isFinished) yield return null;
+        yield return new WaitForSeconds(1);
+        until=Time.time+5;
+        pitch=13.5f; yaw=0;
+        yield return new WaitForEndOfFrame();
+        ScreenCapture.CaptureScreenshot("Shop.png");
+        yield return new WaitForSeconds(.6f);
+        page="Course register";
+        yield return new WaitForSeconds(.4f);
+        ScreenCapture.CaptureScreenshot("Register.png");
+        yield return new WaitForSeconds(1);
+        foreach(var section in data.Classes(data.Student)) ToggleSection(section);
+        page="Directory";
+        yield return new WaitForSeconds(.35f);
+        ScreenCapture.CaptureScreenshot("Guide.png");
+        yield return new WaitForSeconds(.5f);
+        page=null;
+        until=0;
+        int reachable=0;
+        foreach(string id in data.Books)
+        {
+            Vector3 center=items[id].transform.position;
+            RaycastHit hit;
+            if(Physics.Raycast(center+Vector3.forward*1.65f,Vector3.back,out hit,2) && hit.collider.name==id) reachable++;
+        }
+        Debug.Log("Accessible book spines: "+reachable);
+        player.enabled=false;
+        transform.position=new Vector3(4.10f,.91f,.18f);
+        yaw=180; pitch=1;
+        transform.rotation=Quaternion.Euler(0,yaw,0);
+        eyes.transform.localRotation=Quaternion.Euler(pitch,0,0);
+        yield return new WaitForSeconds(.4f);
+        ScreenCapture.CaptureScreenshot("Stacks.png");
+        yield return new WaitForSeconds(.6f);
+        Application.Quit();
+    }
+
+    const string ink="12242B", cream="FFF1D1", amber="FFCE78";
+    void Fill(float x,float y,float w,float h,string color)
+    {
+        GUI.color=Paint(color);
+        GUI.DrawTexture(new Rect(x,y,w,h),Texture2D.whiteTexture);
+        GUI.color=Color.white;
+    }
+    void Text(float x,float y,float w,float h,string text,int size,string color=cream,bool bold=false,bool left=false)
+    {
+        var style=new GUIStyle(GUI.skin.label){fontSize=size,wordWrap=true,
+            alignment=left?TextAnchor.MiddleLeft:TextAnchor.MiddleCenter,
+            fontStyle=bold?FontStyle.Bold:FontStyle.Normal};
+        style.normal.textColor=Paint(color);
+        GUI.Label(new Rect(x,y,w,h),text,style);
+    }
     void OnGUI()
     {
-        if (data == null) return;
-        GUI.matrix = Matrix4x4.Scale(new Vector3(Screen.width/1100f,Screen.height/700f,1));
-        var style = new GUIStyle(GUI.skin.box) { alignment = TextAnchor.MiddleCenter, fontSize = 19 };
-        if (page != null || data.Done)
+        if (data==null) return;
+        float scale=Mathf.Min(Screen.width/1120f,Screen.height/720f);
+        float mid=Screen.width/scale/2;
+        float bottom=Screen.height/scale;
+        GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
+        if(page=="Directory"){ Directory(mid,bottom); return; }
+        if(page=="Course register"){ Reference(mid,bottom); return; }
+        if(page!=null || data.Done)
         {
-            GUI.Box(new Rect(175,110,750,480),data.Done ?
-                notice+"\n\nAll students served. End of demo." : page+"\n\n[E] Close",style);
+            Fill(0,0,mid*2,bottom,"08121EBB");
+            float x=mid-476,y=bottom/2-296;
+            Fill(x-5,y-5,962,602,gold);
+            Fill(x,y,952,592,cream);
+            Fill(x,y,952,110,ink);
+            Text(x,y+10,952,40,data.Done?"SHOP CLOSED":data.SchoolYear,21,amber,true);
+            Text(x,y+46,952,50,data.Done?"All students served":page+"   /   "+data.Student[0],30,cream,true);
+            if(data.Done) Text(x,y+218,952,120,notice,26,ink,true);
+            else
+            {
+                bool ledger=page=="Ledger";
+                int count=data.Required(data.Student).Count;
+                Text(x+32,y+110,888,46,
+                    ledger?"PURCHASE HISTORY    /    Previously purchased books in this semester's classes":
+                    "FOUR CLASSES    /    "+count+" new books    /    Check the red semester reference",18,"85402A",true,true);
+                int i=0;
+                foreach(var c in data.Classes(data.Student))
+                {
+                    float line=y+156+94*i++;
+                    Fill(x+32,line,888,2,"D5BB91");
+                    Text(x+32,line+6,300,48,data.Course(c),20,ink,true,true);
+                    Text(x+32,line+52,300,30,"P"+data.Period(c)+"   Prof. "+c[2],17,"85402A",false,true);
+                    if(!ledger)
+                    {
+                        Text(x+355,line,560,92,data.Subjects[c[3][0]-'A'],20,ink,false,true);
+                        continue;
+                    }
+                    int j=0;
+                    foreach(string id in data.Reading(c))
+                    {
+                        if(!data.Owned(id)) continue;
+                        var book=data.Stock[id];
+                        float top=line+3+29*j++;
+                        Text(x+350,top,472,29,book[1]+"  /  Ed. "+book[3],16,ink,false,true);
+                        Text(x+826,top,96,29,"Owned",16,"317557",true);
+                    }
+                    if(j==0) Text(x+350,line,500,90,"No previous purchases for this class",17,ink,false,true);
+                }
+            }
+            Fill(x,y+536,952,56,ink);
+            Text(x,y+536,952,56,data.Done?"ENTER    Play again":"E    Close document",21,amber,true);
             return;
         }
-        GUI.Label(new Rect(544,338,22,25),"+");
-        if (Time.time < until) GUI.Box(new Rect(110,22,880,48),notice,style);
-        string prompt = "";
-        if (items.ContainsKey(target ?? "")) prompt = Inspect(target)+"\n[E] Take";
-        else if (target == "Counter" || target == "Student") prompt = "[E] Present entire order";
-        else if (target == "Supply list" || target == "Course register" || target == "Palm reader")
-            prompt = "[E] "+target;
-        if (Cursor.lockState != CursorLockMode.Locked) prompt = "Click to resume";
-        if (prompt != "") GUI.Box(new Rect(210,380,680,115),prompt,style);
-        if (selected < data.Bag.Count)
-            GUI.Box(new Rect(210,500,680,90),Inspect(data.Bag[selected]),style);
-        style.fontSize = 15;
-        for (int i=0; i<ShopData.Capacity; i++)
+        Signs(scale);
+        if(Time.time<until)
         {
-            string label = i < data.Bag.Count ? data.Bag[i] : "-";
-            GUI.Box(new Rect(300+i*84,598,78,42),(i == selected ? "> " : "")+(i+1)+"   "+label,style);
+            Fill(mid-462,16,924,56,ink);
+            Text(mid-450,16,900,56,notice,21,cream,true);
         }
-        GUI.Box(new Rect(210,650,680,35),"WASD   Walk      E   Interact      1-6   Select      R   Return at shelf      Esc   Release mouse",style);
+        float cy=bottom/2;
+        Fill(mid-5,cy-5,10,10,ink);
+        Fill(mid-3,cy-3,6,6,cream);
+        string prompt="";
+        if(items.ContainsKey(target??"")) prompt=Inspect(target)+"\nE    Take";
+        else if(target=="Student" || target=="Counter") prompt="E    Present entire order";
+        else if(target=="Course register") prompt="E    Semester reference";
+        else if(target=="Supply list" || target=="Ledger") prompt="E    "+target;
+        if(Cursor.lockState!=CursorLockMode.Locked) prompt="Click to resume";
+        if(prompt!="")
+        {
+            int h=prompt.Contains("\n")?120:48;
+            Fill(mid-310,cy+28,620,h,ink);
+            Fill(mid-310,cy+28,5,h,gold);
+            Text(mid-302,cy+28,604,h,prompt,19,amber,true);
+        }
+        if(selected<data.Bag.Count)
+        {
+            Fill(mid-355,bottom-187,710,72,ink);
+            Text(mid-350,bottom-187,700,72,Inspect(data.Bag[selected]),20);
+        }
+        for(int i=0;i<ShopData.Capacity;i++)
+        {
+            float x=mid-270+i*90;
+            Fill(x,bottom-108,82,48,i==selected?amber:ink);
+            Text(x,bottom-108,82,48,(i+1)+"   "+(i<data.Bag.Count?data.Bag[i].Split('-')[0]:"-"),20,i==selected?ink:cream,true);
+        }
+        Fill(0,bottom-46,mid*2,46,ink);
+        Text(mid-550,bottom-46,1100,46,"WASD  Walk    Shift  Run    Q  List    Tab  Clipboard & map    E  Interact    1-6  Select    R  Return at shelf    Esc  Mouse",18,cream,true);
     }
 }

@@ -1,0 +1,58 @@
+id,department,course
+EL1,O,Elvish Letters
+EL2,O,Elvish Conversation
+EL3,O,Elvish Reading
+EL4,O,Elvish Translation
+EL5,O,Elvish Literature
+DW1,O,Dwarvish Letters
+DW2,O,Dwarvish Conversation
+DW3,O,Dwarvish Reading
+DW4,O,Dwarvish Translation
+DW5,O,Dwarvish Literature
+FA1,O,Faerie Letters
+FA2,O,Faerie Conversation
+FA3,O,Faerie Reading
+FA4,O,Faerie Translation
+FA5,O,Faerie Literature
+CD1,O,Celestial and Demonic Letters
+CD2,O,Celestial and Demonic Conversation
+CD3,O,Celestial and Demonic Reading
+CD4,O,Celestial and Demonic Translation
+CD5,O,Celestial and Demonic Literature
+sky,A,Introduction to Astronomy
+ch,B,Introduction to Charms
+def,C,First Defences
+pot,F,The Brewing Pot
+el,M,Four Elements
+trans,G,Changing Shapes
+stars,A,Stars and Moons
+home,B,Hearth Magic
+wards,C,Wards at the Door
+fire,M,A Flame in the Hand
+brew,F,Kitchen Brews
+shape,G,Borrowed Shapes
+plants,D,Greenhouse Magic
+maps,A,Mapping the Moving Heavens
+trees,D,Magical Trees
+stone,N,Spellbound Stone
+wind,M,Calling the Wind
+runes,H,Introduction to Rune Magic
+heal,K,Healing Hands
+zodiac,A,Eastern Zodiac
+garden,D,Gardens After Dark
+omen,I,Reading Omens
+root,D,Roots and Remedies
+gem,N,Enchanted Gems
+wild,J,Wild Familiars
+tarot,I,The Turning Cards
+grow,D,Impossible Gardens
+flight,J,Care of Winged Creatures
+craft,H,Introduction to Enchanting
+guard,L,Protective Circles
+forest,D,The Living Orchard
+spirits,L,Things That Linger
+dream,A,Beyond the Known Heavens
+metal,N,Magical Metals
+repair,H,The Enchanter's Workshop
+water,M,Rivers in Motion
+history,E,Magic Before Wands

@@ -1,98 +1,140 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Collections.Generic;
 
-// Plain C# so order rules can be tested without starting Unity.
 public class ShopData
 {
-    public const int Capacity = 6;
-    public readonly Dictionary<string,string[]> Stock = new Dictionary<string,string[]>();
-    public readonly Dictionary<string,string> Reading = new Dictionary<string,string>();
+    public const int Capacity=6;
+    public readonly Dictionary<string,string[]> Stock=new Dictionary<string,string[]>();
+    public readonly List<string> Subjects=new List<string>();
+    public readonly List<string> Books=new List<string>();
+    public readonly List<List<string>> Bays=new List<List<string>>();
+    public readonly List<string> Bag=new List<string>();
     public readonly List<string[]> Students;
-    public readonly List<string> Bag = new List<string>();
-    public readonly HashSet<string> Sold = new HashSet<string>();
-    public int Served { get; private set; }
-    public bool Done { get { return Served == Students.Count; } }
-    public string[] Student { get { return Students[Served]; } }
+    readonly Dictionary<string,string[]> courses,sections;
+    readonly Dictionary<string,Dictionary<string,int>> periods=new Dictionary<string,Dictionary<string,int>>();
+    public int Period(string[] section){return periods[Student[1]][section[0]];}
 
-    static List<string[]> Rows(string folder, string file, int width)
+    void Schedule()
     {
-        var rows = File.ReadAllLines(Path.Combine(folder, file + ".csv")).Skip(1)
-            .Where(line => !string.IsNullOrWhiteSpace(line)).Select(line => line.Split(',')).ToList();
-        if (rows.Any(row => row.Length != width || row[0].Length == 0))
-            throw new InvalidDataException("Check columns in " + file);
+        foreach(var term in Students.GroupBy(v=>v[1]))
+        {
+            // A shared section meets once, even if several visitors take it.
+            var roster=term.SelectMany(v=>Classes(v).Select(s=>new {Section=s,Name=v[0]}))
+                .ToLookup(entry=>entry.Section,entry=>entry.Name);
+            var slots=new Dictionary<string,int>();
+            periods.Add(term.Key,slots);
+            foreach(var group in roster.OrderByDescending(g=>g.Count()))
+            {
+                var section=group.Key;
+                var busy=new HashSet<int>();
+                foreach(var pair in slots)
+                {
+                    var other=sections[pair.Key];
+                    if(other[2]==section[2] || roster[other].Intersect(group).Any()) busy.Add(pair.Value);
+                }
+                int slot=1;
+                while(busy.Contains(slot)) slot++;
+                slots.Add(section[0],slot);
+            }
+        }
+    }
+    readonly Dictionary<string,HashSet<string>> owned=new Dictionary<string,HashSet<string>>();
+    public int Served {get;private set;}
+    public bool Done {get{return Served==Students.Count;}}
+    public string[] Student {get{return Students[Served];}}
+    public string SchoolYear {
+        get {
+            int term=int.Parse(Student[1]);
+            return "Briarwick Academy    /    Year "+((term+1)/2)+"    /    "+(term%2==1?"Fall":"Spring")+"    /    Term "+term+" of 10";
+        }
+    }
+    static List<string[]> Rows(string dir,string file,int width,char separator=',')
+    {
+        var rows=File.ReadAllLines(Path.Combine(dir,file)).Skip(1).Where(l=>l.Trim()!="")
+            .Select(l=>l.Split(separator)).ToList();
+        if(rows.Any(r=>r.Length!=width || r[0]=="")) throw new InvalidDataException(file);
         return rows;
     }
-
-    public ShopData(string folder)
+    public IEnumerable<string[]> Classes(string[] student)
     {
-        foreach (var row in Rows(folder, "Books", 7)) Stock.Add(row[0], row);
-        foreach (var row in Rows(folder, "Wands", 9)) Stock.Add(row[0], row);
-        foreach (var row in Rows(folder, "Curriculum", 2))
+        return student.Skip(2).Select(id=>sections[id]);
+    }
+    public string Course(string[] section){return courses[section[1]][2];}
+    public IEnumerable<string> Reading(string[] section){return section.Skip(3).Where(id=>id!="");}
+    public bool Owned(string id){return owned[Student[0]].Contains(id);}
+    public List<string> Required(string[] student)
+    {
+        return Classes(student).SelectMany(Reading).Distinct().Except(owned[student[0]]).ToList();
+    }
+    public string Location(string id)
+    {
+        var bay=Bays[id[0]-'A'];
+        int index=bay.IndexOf(id);
+        return "Bay "+id[0]+"   /   Row "+(index/32+1)+"   /   #"+(index%32+1);
+    }
+    public ShopData(string folder,int resume=0)
+    {
+        foreach(var row in Rows(folder,"Catalogue.psv",5,'|'))
         {
-            if (Stock[row[1]].Length != 7) throw new InvalidDataException(row[0]);
-            Reading.Add(row[0], row[1]);
-        }
-        Students = Rows(folder, "Students", 4);
-        var reserved = new HashSet<string>();
-        foreach (var row in Students)
-        {
-            var books = Courses(row).Select(c => Reading[c]).ToList();
-            if (row[3] != "")
+            int bay=row[0][0]-'A', volumes=int.Parse(row[3]), editions=int.Parse(row[4]);
+            if(bay==Bays.Count){Bays.Add(new List<string>()); Subjects.Add(row[2]);}
+            if(bay>=15 || Subjects[bay]!=row[2] || volumes<1 || volumes>9 || editions<1 || editions>9 ||
+                Bays[bay].Count+volumes*editions>128) throw new InvalidDataException(row[0]);
+            for(int e=1;e<=editions;e++)
+            for(int v=1;v<=volumes;v++)
             {
-                if (Stock[row[3]].Length != 9) throw new InvalidDataException(row[3]);
-                books.Add(row[3]);
+                string id=row[0]+"-"+v+"-"+e;
+                Stock.Add(id,new[]{id,row[1]+(volumes>1?" Vol. "+v:""),row[2],e.ToString()});
+                Bays[bay].Add(id);
+                Books.Add(id);
             }
-            if (books.Count == 0 || books.Count > Capacity || books.Any(id => !reserved.Add(id)))
-                throw new InvalidDataException("Check available copies for " + row[0]);
         }
+        courses=Rows(folder,"Courses.csv",3).ToDictionary(r=>r[0]);
+        sections=Rows(folder,"Sections.csv",6).ToDictionary(r=>r[0]);
+        foreach(var s in sections.Values)
+            if(!courses.ContainsKey(s[1]) || s[2]=="" || s[3]=="" || Reading(s).Any(id=>!Stock.ContainsKey(id)))
+                throw new InvalidDataException(s[0]);
+        Students=Rows(folder,"Visits.csv",6);
+        int last=0;
+        foreach(var visit in Students)
+        {
+            int term=int.Parse(visit[1]);
+            if(term<last || term>last+1 || term<1 || term>10 || Classes(visit).Select(s=>s[1]).Distinct().Count()!=4)
+                throw new InvalidDataException(string.Join(",",visit));
+            last=term;
+            if(!owned.ContainsKey(visit[0])) owned.Add(visit[0],new HashSet<string>());
+            var order=Required(visit);
+            if(order.Count<1 || order.Count>Capacity) throw new InvalidDataException("Order size: "+visit[0]+" term "+term);
+            owned[visit[0]].UnionWith(order);
+        }
+        Schedule();
+        foreach(var set in owned.Values) set.Clear();
+        if(resume>=0 && resume<=Students.Count)
+            while(Served<resume) Advance();
     }
-
-    public static IEnumerable<string> Courses(string[] row)
+    void Advance()
     {
-        return row.Skip(1).Take(2).Where(c => c != "");
+        owned[Student[0]].UnionWith(Required(Student));
+        Served++;
+        Bag.Clear();
     }
-
     public bool Take(string id)
     {
-        if (Done || Bag.Count >= Capacity || !Stock.ContainsKey(id) || Sold.Contains(id) || Bag.Contains(id))
-            return false;
+        if(Done || Bag.Count>=Capacity || !Stock.ContainsKey(id) || Bag.Contains(id)) return false;
         Bag.Add(id);
         return true;
     }
-
-    public int Score(string id, string ideal)
-    {
-        return Enumerable.Range(1,6).Count(i => Stock[id][i] == Stock[ideal][i]) * 100 / 6;
-    }
-
     public string Submit()
     {
-        if (Done) return "The shop is closed.";
-        var required = Courses(Student).Select(c => Reading[c]).ToList();
-        string ideal = Student[3];
-        if (Bag.Count != required.Count + (ideal == "" ? 0 : 1))
-            return "Present the entire order with no extras.";
-        if (!required.All(Bag.Contains)) return "Check the title and exact edition in the register.";
-        string fit = "";
-        if (ideal != "")
-        {
-            string wand = Bag.FirstOrDefault(id => Stock[id].Length == 9);
-            if (wand == null) return "This student needs a wand.";
-            int score = Score(wand, ideal);
-            fit = "Wand fit " + score + "%  ";
-            if (score < 80) return fit + "Return it and try another.";
-            if (Students.Skip(Served + 1).Any(row => row[3] == wand))
-                return fit + "That wand is reserved for a later fitting.";
-        }
-        Sold.UnionWith(Bag);
-        Bag.Clear();
-        return fit + StudentNameAndAdvance();
-    }
-
-    string StudentNameAndAdvance()
-    {
-        return Students[Served++][0] + " is ready for school!";
+        if(Done) return "The shop is closed.";
+        var list=Required(Student);
+        if(Bag.Any(Owned)) return "Already owned! Return the earlier textbook to its shelf.";
+        if(Bag.Count!=list.Count) return "Pack exactly "+list.Count+" new books. Check the semester reference.";
+        if(!list.All(Bag.Contains)) return "Check the title, volume and edition in the semester reference.";
+        string name=Student[0],term=Student[1];
+        Advance();
+        return Done?"Mira and Oren have graduated!":name+" is ready!    /    "+(term!=Student[1]?SchoolYear:("Next up: "+Student[0]));
     }
 }

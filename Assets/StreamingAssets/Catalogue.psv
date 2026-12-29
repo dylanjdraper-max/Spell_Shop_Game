@@ -1,0 +1,173 @@
+id|title|subject|volumes|editions
+A01|Introduction to Astronomy|Astronomy|2|6
+A02|The Night Sky|Astronomy|1|5
+A03|Stars and Moons|Astronomy|1|6
+A04|Star Mapping|Astronomy|1|5
+A05|Eastern Zodiac|Astronomy|1|6
+A06|Western Zodiac|Astronomy|1|5
+A07|Constellations of the Known World|Astronomy|1|6
+A08|The Celestial Sphere|Astronomy|1|5
+A09|The Astronomer's Observation Journal|Astronomy|1|6
+B01|Introduction to Charms|Charms / Daily Magic|2|6
+B02|Household Magic|Charms / Daily Magic|3|5
+B03|Magical Cooking|Charms / Daily Magic|1|6
+B04|Cleaning and Repair Charms|Charms / Daily Magic|1|5
+B05|Personal and Family Magic|Charms / Daily Magic|1|6
+B06|Practical Charms|Charms / Daily Magic|5|5
+B07|The Enchanted Kitchen|Charms / Daily Magic|1|6
+B08|A Modern Guide to Domestic Magic|Charms / Daily Magic|1|5
+B09|Spellcasting Without a Fuss|Charms / Daily Magic|1|6
+B10|A Hundred Ways to Save an Afternoon|Charms / Daily Magic|1|5
+C01|Introduction to Defensive Magic|Defence and Counter Magic|2|6
+C02|Counterspells|Defence and Counter Magic|4|5
+C03|Curses and Their Remedies|Defence and Counter Magic|1|6
+C04|Wards and Barriers|Defence and Counter Magic|1|5
+C05|Advanced Counter Magic|Defence and Counter Magic|1|6
+C06|Principles of Counter Magic|Defence and Counter Magic|3|5
+C07|Recognizing Dangerous Enchantments|Defence and Counter Magic|1|6
+C08|Magical Containment|Defence and Counter Magic|1|5
+C09|The Anatomy of a Curse|Defence and Counter Magic|1|6
+C10|When Protective Magic Fails|Defence and Counter Magic|1|5
+C11|Emergency Counterspells and Safe Retreat|Defence and Counter Magic|1|6
+D01|Practical Herbology|Herbology|5|6
+D02|Principles of Magical Botany|Herbology|3|5
+D03|The Illustrated Guide to Magical Plants|Herbology|1|6
+D04|The Greenhouse Handbook|Herbology|1|5
+D05|The Cultivation of Magical Plants|Herbology|3|6
+D06|A Field Guide to Wild Magical Flora|Herbology|1|5
+D07|Plants of the Night|Herbology|1|6
+D08|The Enchanted Garden|Herbology|1|5
+D09|Trees of Magical Significance|Herbology|1|6
+D10|Flowers and Their Magical Properties|Herbology|1|5
+D11|Herbs of the Healing Garden|Herbology|1|6
+D12|The Seasonal Herbarium|Herbology|1|5
+D13|Growing Under Unusual Conditions|Herbology|1|6
+D14|Alchemist's Garden|Herbology|1|5
+E01|World History of Magic|History of Magic|5|6
+E02|The First Spellcasters|History of Magic|1|5
+E03|Magic Through the Ages|History of Magic|3|6
+E04|A History of Magical Education|History of Magic|1|5
+E05|The Rise of Magical Cities|History of Magic|1|6
+E06|The Age of Wandmakers|History of Magic|1|5
+E07|Primary Sources in Magical History|History of Magic|3|6
+E08|Ancient Magical Civilizations|History of Magic|3|5
+E09|Magic Before the Wand|History of Magic|1|6
+E10|The First Magical Kingdoms|History of Magic|1|5
+E11|A History of Magical Government|History of Magic|1|6
+E12|A Chronology of Magical History|History of Magic|1|5
+F01|Practical Potions|Potions|5|6
+F02|Principles of Potion Brewing|Potions|3|5
+F03|The Brewer's Handbook|Potions|1|6
+F04|The Potion Maker's Laboratory|Potions|1|5
+F05|The Illustrated Catalogue of Potion Reactions|Potions|1|6
+F06|Potions for Everyday Use|Potions|1|5
+F07|2026 Rev. Standards Potion Safety and Storage|Potions|1|6
+F08|Alchemical Tools and Laboratory Apparatus|Potions|1|5
+F09|Potions and Their Effects|Potions|3|6
+F10|The Potion Ingredient Index|Potions|1|5
+F11|The Art of Distillation|Potions|1|6
+F12|The Shelf Life of Magic|Potions|1|5
+F13|The Potion Maker's Formula Book|Potions|1|6
+F14|The Alchemist's Measurement Tables|Potions|1|5
+G01|Practical Transfiguration|Transfiguration|5|6
+G02|Principles of Magical Transformation|Transfiguration|3|5
+G03|The Changing Shape of Things|Transfiguration|1|6
+G04|The Transfigurer's Workbook|Transfiguration|3|5
+G05|The Nature of Form|Transfiguration|1|6
+G06|The Transformation of Living Things|Transfiguration|2|5
+G07|Reversing a Transformation|Transfiguration|1|6
+G08|The Art of Disguise and Appearance|Transfiguration|1|5
+G09|Transforming Complex Objects|Transfiguration|1|6
+G10|The Limits of Transfiguration|Transfiguration|1|5
+H01|Reading and Writing Runes|Rune Magic / Enchanting|3|6
+H02|Runic Patterns and Arrangements|Rune Magic / Enchanting|3|5
+H03|Inscriptions on Wood, Stone and Metal|Rune Magic / Enchanting|1|6
+H04|Making Magical Objects|Rune Magic / Enchanting|3|5
+H05|The Craft of Magical Jewellery|Rune Magic / Enchanting|1|6
+H06|Runic Inscriptions in Architecture|Rune Magic / Enchanting|1|5
+H07|The Design of Magical Instruments|Rune Magic / Enchanting|1|6
+H08|Layered and Compound Enchantments|Rune Magic / Enchanting|1|5
+H09|Testing and Repairing Enchantments|Rune Magic / Enchanting|1|6
+H10|Enchantments for the Modern Home|Rune Magic / Enchanting|1|5
+H11|Why Your Runes Aren't Working|Rune Magic / Enchanting|1|6
+I01|Practical Astromancy|Astromancy / Astrology|5|6
+I02|Principles of Astrology|Astromancy / Astrology|3|5
+I03|The Astrologer's Handbook|Astromancy / Astrology|1|6
+I04|The Houses of the Zodiac|Astromancy / Astrology|1|5
+I05|A Guide to Birth Charts|Astromancy / Astrology|1|6
+I06|The Astrologer's Almanac|Astromancy / Astrology|1|5
+I07|The Interpretation of Celestial Omens|Astromancy / Astrology|1|6
+I08|The Art of Divination|Astromancy / Astrology|3|5
+I09|The Illustrated Guide to Tarot|Astromancy / Astrology|1|6
+I10|Reading the Cards|Astromancy / Astrology|3|5
+I11|The Major and Minor Arcana|Astromancy / Astrology|1|6
+I12|The Limitations of Prophecy|Astromancy / Astrology|1|5
+I13|On the Unreliability of Omens|Astromancy / Astrology|1|6
+J01|The Illustrated Bestiary|Magical Creatures|3|6
+J02|A Field Guide to Magical Wildlife|Magical Creatures|1|6
+J03|The Care of Magical Animals|Magical Creatures|3|6
+J04|Dragons of the Known World|Magical Creatures|1|6
+J05|Creatures of the Deep|Magical Creatures|1|6
+J06|The World Beneath Our Feet|Magical Creatures|1|6
+J07|The Care of Winged Creatures|Magical Creatures|1|6
+J08|Eggs, Nests and Young|Magical Creatures|1|6
+J09|Rare and Endangered Magical Species|Magical Creatures|1|6
+J10|Creatures of the Night|Magical Creatures|1|6
+K01|Practical Healing Magic|Healing Magic|5|6
+K02|The Healer's Handbook|Healing Magic|1|6
+K03|Anatomy for Magical Healers|Healing Magic|3|6
+K04|A Guide to Magical Diagnosis|Healing Magic|1|6
+K05|Healing Charms and Their Applications|Healing Magic|1|6
+K06|The Care of the Injured Spellcaster|Healing Magic|1|6
+K07|Restorative Magic|Healing Magic|3|6
+K08|The Art of Healing by Touch|Healing Magic|1|6
+K09|Treating the Effects of Spellcasting|Healing Magic|1|6
+K10|A Dictionary of Magical Illnesses|Healing Magic|1|6
+K11|Healing Injuries of Magical Origin|Healing Magic|1|6
+L01|Spirits and the Unseen World|Spirit Studies|3|6
+L02|An Introduction to Summoning|Spirit Studies|3|6
+L03|The Illustrated Guide to Spiritual Entities|Spirit Studies|1|6
+L04|A Catalogue of Lesser Spirits|Spirit Studies|1|6
+L05|The Art of Spirit Communication|Spirit Studies|3|6
+L06|The Geography of the Spirit World|Spirit Studies|1|6
+L07|The Ethics of Summoning|Spirit Studies|1|6
+L08|Summoning and Dismissal|Spirit Studies|3|6
+L09|A Guide to Protective Circles|Spirit Studies|1|6
+L10|Ancestral Spirits and Traditions|Spirit Studies|1|6
+L11|Things That Linger|Spirit Studies|1|6
+L12|Summoning Without an Invitation|Spirit Studies|1|6
+L13|ABC, 123, Ouija|Spirit Studies|1|6
+M01|Earth Magic|Elemental Magic|3|5
+M02|Air Magic|Elemental Magic|3|5
+M03|Fire Magic|Elemental Magic|3|5
+M04|Water Magic|Elemental Magic|3|5
+M05|The Four Elements and Their Interactions|Elemental Magic|1|5
+M06|The Elementalist's Handbook|Elemental Magic|1|5
+M07|The Art of Earth Shaping|Elemental Magic|1|5
+M08|Shifting Sand and Stone|Elemental Magic|1|5
+M09|Wind and Weather Magic|Elemental Magic|1|5
+M10|Harnessing the Air|Elemental Magic|1|5
+M11|Fire Without Smoke|Elemental Magic|1|5
+M12|Water in Motion|Elemental Magic|1|5
+M13|The Magic of Ice and Steam|Elemental Magic|1|5
+M14|When Elements Collide|Elemental Magic|1|5
+M15|Practical Elemental Safety|Elemental Magic|1|5
+N01|Magical Geology|Magical Geology|5|5
+N02|Crystals and Gemstones|Magical Geology|3|5
+N03|Metals of Magical Significance|Magical Geology|1|5
+N04|Stones That Store Spells|Magical Geology|1|5
+N05|Faults, Fissures and Magical Currents|Magical Geology|1|5
+N06|A Field Guide to Enchanted Landscapes|Magical Geology|1|5
+N07|Magical Fossils|Magical Geology|1|5
+N08|The Deep Earth|Magical Geology|1|5
+O01|Learning Elvish|Magical Languages|3|5
+O02|The Elvish Dictionary|Magical Languages|1|5
+O03|Elvish Verse and Prose|Magical Languages|1|5
+O04|Learning Dwarvish|Magical Languages|3|5
+O05|The Dwarvish Dictionary|Magical Languages|1|5
+O06|Reading Dwarven Inscriptions|Magical Languages|1|5
+O07|Learning Faerie|Magical Languages|3|5
+O08|The Faerie Dictionary|Magical Languages|1|5
+O09|The Language of the Fae|Magical Languages|1|5
+O10|Comparative Magical Languages|Magical Languages|3|5
+O11|Lost Languages of the Magical World|Magical Languages|1|5
