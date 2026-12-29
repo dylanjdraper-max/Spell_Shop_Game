@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-29",
+  "scope": "books-only alpha",
+  "purpose": "Design handoff; not runtime configuration or implemented code",
+  "decisions": [
+    {
+      "id": "D01",
+      "status": "approved",
+      "requirement": "Student's physical class schedule replaces separate clipboard; class and professor drive lookup. Timetable is flavor; faculty cannot be double-booked.",
+      "systems": "Order UI, schedule data",
+      "acceptance": "Schedule remains accessible during retrieval; changing timetable flavor alone does not change required books."
+    },
+    {
+      "id": "D02",
+      "status": "approved",
+      "requirement": "Reference directory organized by school, then faculty and classes taught; one school in alpha, expandable later. Official notices and recurring students communicate changes.",
+      "systems": "Reference UI, academic data",
+      "acceptance": "Same class taught by different professors resolves to their respective requirements."
+    },
+    {
+      "id": "D03",
+      "status": "approved",
+      "requirement": "Morning book delivery self-shelves in a short magical scene; no routine stock management. Generated daily demand must remain within stock.",
+      "systems": "Day controller, stock, order generation",
+      "acceptance": "No generated day can require more copies of a title than available; morning restores stock."
+    },
+    {
+      "id": "D04",
+      "status": "approved",
+      "requirement": "Deposit all carried books at counter; incorrect orders trigger student quip and block progression until corrected. No incorrect sale.",
+      "systems": "Counter validation",
+      "acceptance": "Wrong, missing or extra books prevent completion; correct order advances."
+    },
+    {
+      "id": "D05",
+      "status": "approved",
+      "requirement": "Scripted tutorial followed almost immediately by procedural orders, with authored narrative customers alongside.",
+      "systems": "Tutorial, customer generator",
+      "acceptance": "Tutorial deterministic; generated orders use valid unlocked academic requirements."
+    },
+    {
+      "id": "D06",
+      "status": "approved",
+      "requirement": "Progression expands available classes and catalogue and introduces temporary rules. Play semester-start rushes rather than entire semesters.",
+      "systems": "Progression, day configuration",
+      "acceptance": "Day configuration controls available content and active rules; semester transitions supported."
+    },
+    {
+      "id": "D07",
+      "status": "approved",
+      "requirement": "Use both notices and recurring characters to introduce rule changes.",
+      "systems": "Notices, dialogue",
+      "acceptance": "Both channels convey consistent rule information."
+    },
+    {
+      "id": "D08",
+      "status": "approved",
+      "requirement": "Distinct visual shelf identifiers and consistent visual language across reference materials and shop; reduce reliance on sandbox shelf-content overlays.",
+      "systems": "Shelf presentation, reference UI",
+      "acceptance": "Player can identify sections from physical visual cues; do not rely solely on color."
+    },
+    {
+      "id": "D09",
+      "status": "proposed",
+      "requirement": "Five copies per unique title as a starting hypothesis; prioritize diverse titles over editions or excessive volume series.",
+      "systems": "Catalogue, stock",
+      "acceptance": "Tune quantity after playtest; no fixed five-copy commitment."
+    },
+    {
+      "id": "D10",
+      "status": "deferred",
+      "requirement": "Exact order sizes, correction hint specificity, catalogue location precision, shelf taxonomy, unlock sequence and temporary rule details.",
+      "systems": "Design",
+      "acceptance": "Do not hardcode unapproved choices."
+    },
+    {
+      "id": "D11",
+      "status": "proposed",
+      "requirement": "Separate academic purchasing directory (what to sell) from shop catalogue (where to find it); official amendments may supersede printed requirements.",
+      "systems": "Reference data",
+      "acceptance": "Confirm exact amendment precedence and catalogue detail before implementation."
+    }
+  ]
+}
