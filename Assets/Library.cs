@@ -28,23 +28,30 @@ public partial class Shop
                 float y=1.84f-row*.5f;
                 Part(x,y,z+.21f,5.48f,.065f,.49f,oak,"Shelf");
                 Part(x,y,z+.46f,5.48f,.015f,.012f,gold);
-                for(int col=0;col<32;col++)
+                int count=(data.Bays[i].Count+3-row)/4;
+                float center=x+((i+row)%3-1)*1.32f;
+                foreach(int side in new[]{-1,1})
                 {
-                    if(row*32+col>=data.Bays[i].Count) break;
-                    string id=data.Bays[i][row*32+col];
+                    float edge=center+side*(count*.136f+.055f);
+                    Part(edge,y+.17f,z+.29f,.085f,.28f,.33f,oak);
+                    Part(edge,y+.314f,z+.29f,.095f,.018f,.34f,gold);
+                }
+                for(int col=0;col<count;col++)
+                {
+                    string id=data.Bays[i][col*4+row];
                     int series=int.Parse(id.Substring(1,2));
-                    int volume=id[4]-'0', edition=id[6]-'0';
+                    int volume=id[4]-'0';
                     float height=.335f+.022f*(series%5);
-                    float bx=x+(15.5f-col)*.168f;
-                    var book=Part(bx,y+.033f+height/2,z+.295f,.156f,height,.302f,cloth[i],id);
-                    string key=id[0].ToString()+series%4+volume+edition;
+                    float bx=center+(count*.5f-.5f-col)*.272f;
+                    var book=Part(bx,y+.033f+height/2,z+.295f,.254f,height,.302f,cloth[i],id);
+                    string key=id;
                     Material m;
                     if(!bindings.TryGetValue(key,out m))
                     {
                         m=new Material(finishes[cloth[i]]);
                         m.color=Color.Lerp(Paint(cloth[i]),Paint(series%2==0?"271932":"FFE0A1"),
                             series%4==0?.44f:series%4==1?.04f:.24f);
-                        m.SetFloat("_Spine",edition*10+volume);
+                        m.SetFloat("_Spine",(series%5+1)*10+volume);
                         bindings.Add(key,m);
                     }
                     book.GetComponent<Renderer>().sharedMaterial=m;
@@ -56,7 +63,7 @@ public partial class Shop
     void FocusBook()
     {
         GameObject next;
-        if(!items.TryGetValue(target,out next) || target.Length!=7) next=null;
+        if(!items.TryGetValue(target,out next)) next=null;
         if(next==focused) return;
         if(focused!=null) focused.transform.position-=Vector3.forward*.055f;
         focused=next;
@@ -114,12 +121,12 @@ public partial class Shop
             {
                 var b=data.Stock[id];
                 float top=line+44+21*j++;
-                Text(x+426,top,535,23,b[1]+"   /   Ed. "+b[3],15,ink,false,true);
+                Text(x+426,top,535,23,b[1],15,ink,false,true);
                 if(data.Owned(id)) Text(x+962,top,98,23,"Owned",15,teal,true);
             }
         }
         Fill(x,y+560,1068,64,ink);
-        Text(x,y+560,1068,64,"Left / Right   Turn page       1–4   Copy or erase section       "+notes.Length+" new books on clipboard       E   Close",18,amber,true);
+        Text(x,y+560,1068,64,"Left / Right   Pages      1–4   Copy or erase      Q   Supply notes      Tab   Clipboard      E   Close",18,amber,true);
     }
 
     void Directory(float mid,float bottom)
@@ -139,13 +146,8 @@ public partial class Shop
             Text(a,b,43,50,((char)('A'+i)).ToString(),22,cream,true);
             Text(a+43,b,205,50,data.Subjects[i],16,cream,true);
         }
-        Vector3 pos=player.transform.position;
-        float px=x+288+pos.x*30, py=y+Mathf.Clamp(137+(-pos.z-3.2f)*55/Gap,114,546);
-        Fill(px-10,py-10,20,20,cream);
-        Fill(px-7,py-7,14,14,"ED542A");
-        Fill(px+player.transform.forward.x*15-3,py-player.transform.forward.z*15-3,6,6,"ED542A");
-        Text(x+580,y+80,360,40,"CLIPBOARD  /  "+notes.Length+" new books",19,ink,true);
-        if(notes.Length==0) Text(x+593,y+145,336,135,"Copy sections from the red semester reference at the counter. Books the student owns stay off your list.",20,ink);
+        Text(x+580,y+80,360,40,"CLIPBOARD  /  "+notes.Count(id=>!crossed.Contains(id) && !data.Bag.Contains(id))+" to collect",19,ink,true);
+        if(notes.Length==0) Text(x+593,y+145,336,135,"Press F to copy sections from the semester reference. Check Q for personal notes and cross off borrowed books here.",20,ink);
         else
         {
             int i=0;
@@ -154,12 +156,14 @@ public partial class Shop
                 var b=data.Stock[id];
                 float line=y+127+i++*70;
                 bool packed=data.Bag.Contains(id);
-                if(packed) Fill(x+579,line,369,68,"D5E8CD");
-                Text(x+583,line,363,39,b[1],16,ink,true,true);
-                Text(x+583,line+38,363,29,data.Location(id)+"   /   Ed. "+b[3]+(packed?"   Packed":""),15,packed?teal:"81432D",false,true);
+                bool skip=crossed.Contains(id);
+                if(packed || skip) Fill(x+579,line,369,68,packed && skip?"F5CFB8":skip?"E8DECA":"D5E8CD");
+                Text(x+583,line,363,39,i+".  "+b[1],16,skip?"756452":ink,true,true);
+                if(skip) Fill(x+586,line+20,350,2,"875943");
+                Text(x+583,line+38,363,29,b[2]+(packed?(skip?"   Return":"   Packed"):skip?"   Skipped":""),15,packed&&!skip?teal:"81432D",false,true);
             }
         }
         Fill(x,y+566,960,64,ink);
-        Text(x,y+566,960,64,"Orange marker = you    /    Rows from top, books from left    /    "+(notes.Length>ShopData.Capacity?"Left / Right   Pages    /    ":"")+"Tab to close",17,cream,true);
+        Text(x,y+566,960,64,"1–6   Cross off or restore      Q   Supply list      F   Reference      "+(notes.Length>ShopData.Capacity?"Left / Right   Pages    /    ":"")+"Tab   Close",17,cream,true);
     }
 }

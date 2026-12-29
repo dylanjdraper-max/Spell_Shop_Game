@@ -16,6 +16,7 @@ public partial class Shop : MonoBehaviour
     int referencePage, clipboardPage;
     string[][] semester;
     readonly HashSet<string> copied=new HashSet<string>();
+    readonly HashSet<string> crossed=new HashSet<string>();
     string[] notes=new string[0];
 
     const string SaveKey="BookTerm.v1";
@@ -61,7 +62,7 @@ public partial class Shop : MonoBehaviour
     string Inspect(string id)
     {
         var row=data.Stock[id];
-        return data.Location(id)+"   /   "+row[2]+"\n"+row[1]+"   /   Edition "+row[3];
+        return row[2]+"\n"+row[1];
     }
 
     void ToggleSection(string[] section)
@@ -69,6 +70,7 @@ public partial class Shop : MonoBehaviour
         if(!copied.Add(section[0])) copied.Remove(section[0]);
         notes=semester.Where(c=>copied.Contains(c[0])).SelectMany(data.Reading)
             .Where(id=>!data.Owned(id)).Distinct().OrderBy(id=>id).ToArray();
+        crossed.IntersectWith(notes);
         clipboardPage=0;
     }
 
@@ -96,6 +98,7 @@ public partial class Shop : MonoBehaviour
                 if(previous!=data.Served)
                 {
                     copied.Clear();
+                    crossed.Clear();
                     notes=new string[0];
                     referencePage=clipboardPage=0;
                     foreach(var obj in items.Values) obj.SetActive(true);
@@ -117,7 +120,8 @@ public partial class Shop : MonoBehaviour
     {
         if (data.Done && Input.GetKeyDown(KeyCode.Return)) { PlayerPrefs.DeleteKey(SaveKey); PlayerPrefs.Save(); UnityEngine.SceneManagement.SceneManager.LoadScene(0); return; }
         if (!data.Done && Input.GetKeyDown(KeyCode.Q)) { page=page=="Supply list"?null:"Supply list"; return; }
-        if (!data.Done && Input.GetKeyDown(KeyCode.Tab) && (page==null || page=="Directory")) {page=page==null?"Directory":null; return;}
+        if (!data.Done && Input.GetKeyDown(KeyCode.F)) { page=page=="Course register"?null:"Course register"; return; }
+        if (!data.Done && Input.GetKeyDown(KeyCode.Tab)) {page=page==null?"Directory":null; return;}
         if (page != null)
         {
             if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Escape)) page = null;
@@ -131,7 +135,16 @@ public partial class Shop : MonoBehaviour
                         ToggleSection(semester[index]);
                 }
             }
-            else if(page=="Directory") Browse(ref clipboardPage,(notes.Length-1)/ShopData.Capacity);
+            else if(page=="Directory")
+            {
+                Browse(ref clipboardPage,(notes.Length-1)/ShopData.Capacity);
+                for(int i=0;i<ShopData.Capacity;i++)
+                {
+                    int index=clipboardPage*ShopData.Capacity+i;
+                    if(index<notes.Length && Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i)))
+                        if(!crossed.Add(notes[index])) crossed.Remove(notes[index]);
+                }
+            }
             return;
         }
         if (Input.GetKeyDown(KeyCode.Escape)) Cursor.lockState = CursorLockMode.None;
@@ -174,11 +187,16 @@ public partial class Shop : MonoBehaviour
         yield return new WaitForEndOfFrame();
         ScreenCapture.CaptureScreenshot("Shop.png");
         yield return new WaitForSeconds(.6f);
+        page="Supply list";
+        yield return new WaitForSeconds(.35f);
+        ScreenCapture.CaptureScreenshot("Supply.png");
+        yield return new WaitForSeconds(.5f);
         page="Course register";
         yield return new WaitForSeconds(.4f);
         ScreenCapture.CaptureScreenshot("Register.png");
         yield return new WaitForSeconds(1);
         foreach(var section in data.Classes(data.Student)) ToggleSection(section);
+        if(data.Student[6]!="") crossed.Add(data.Student[6]);
         page="Directory";
         yield return new WaitForSeconds(.35f);
         ScreenCapture.CaptureScreenshot("Guide.png");
@@ -244,7 +262,7 @@ public partial class Shop : MonoBehaviour
                 int count=data.Required(data.Student).Count;
                 Text(x+32,y+110,888,46,
                     ledger?"PURCHASE HISTORY    /    Previously purchased books in this semester's classes":
-                    "FOUR CLASSES    /    "+count+" new books    /    Check the red semester reference",18,"85402A",true,true);
+                    "FOUR CLASSES    /    "+count+" new books    /    Read the notes before packing",18,"85402A",true,true);
                 int i=0;
                 foreach(var c in data.Classes(data.Student))
                 {
@@ -254,7 +272,9 @@ public partial class Shop : MonoBehaviour
                     Text(x+32,line+52,300,30,"P"+data.Period(c)+"   Prof. "+c[2],17,"85402A",false,true);
                     if(!ledger)
                     {
-                        Text(x+355,line,560,92,data.Subjects[c[3][0]-'A'],20,ink,false,true);
+                        string note=data.SupplyNote(c);
+                        if(note!="") Fill(x+337,line+4,581,86,"F5DBA8");
+                        Text(x+350,line,560,92,note==""?data.Stock[c[3]][2]:note,19,note==""?ink:"792A22",note!="",true);
                         continue;
                     }
                     int j=0;
@@ -263,14 +283,14 @@ public partial class Shop : MonoBehaviour
                         if(!data.Owned(id)) continue;
                         var book=data.Stock[id];
                         float top=line+3+29*j++;
-                        Text(x+350,top,472,29,book[1]+"  /  Ed. "+book[3],16,ink,false,true);
+                        Text(x+350,top,472,29,book[1],16,ink,false,true);
                         Text(x+826,top,96,29,"Owned",16,"317557",true);
                     }
                     if(j==0) Text(x+350,line,500,90,"No previous purchases for this class",17,ink,false,true);
                 }
             }
             Fill(x,y+536,952,56,ink);
-            Text(x,y+536,952,56,data.Done?"ENTER    Play again":"E    Close document",21,amber,true);
+            Text(x,y+536,952,56,data.Done?"ENTER    Play again":"F   Semester reference       Tab   Clipboard       E   Close",21,amber,true);
             return;
         }
         Signs(scale);
@@ -304,9 +324,9 @@ public partial class Shop : MonoBehaviour
         {
             float x=mid-270+i*90;
             Fill(x,bottom-108,82,48,i==selected?amber:ink);
-            Text(x,bottom-108,82,48,(i+1)+"   "+(i<data.Bag.Count?data.Bag[i].Split('-')[0]:"-"),20,i==selected?ink:cream,true);
+            Text(x,bottom-108,82,48,(i+1)+"   "+(i<data.Bag.Count?data.Bag[i][0].ToString():"-"),20,i==selected?ink:cream,true);
         }
         Fill(0,bottom-46,mid*2,46,ink);
-        Text(mid-550,bottom-46,1100,46,"WASD  Walk    Shift  Run    Q  List    Tab  Clipboard & map    E  Interact    1-6  Select    R  Return at shelf    Esc  Mouse",18,cream,true);
+        Text(mid-550,bottom-46,1100,46,"WASD  Walk    Shift  Run    Q  List    F  Reference    Tab  Map    E  Use    1-6  Select    R  Return    Esc  Mouse",17,cream,true);
     }
 }

@@ -27,10 +27,10 @@ float4 frag(v2f i):SV_Target{
  if (_Spine>0 && i.n.z>.9){
    float2 q=i.local;
    float v=fmod(_Spine,10);
-   float edition=floor(_Spine/10);
+   float bandWidth=floor(_Spine/10);
    float stripe=abs(abs(q.y)-.383);
    if(stripe<.021 || (abs(q.y-.115)<.10 && abs(q.x)<v*.082 && frac(q.x*6.1+v*.5+.25)<.5)
-      || (q.y<-.095 && q.y>-.18 && abs(q.x)<edition*.085)) baseColor=float3(1,.79,.43);
+      || (q.y<-.095 && q.y>-.18 && abs(q.x)<bandWidth*.085)) baseColor=float3(1,.79,.43);
    baseColor*=.72+.28*smoothstep(0,.17,.5-abs(q.x));
  }
  return float4(baseColor*lerp(float3(1,1,1),lit*(.98+.02*grain),_Color.a),1);

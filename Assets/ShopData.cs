@@ -59,34 +59,31 @@ public class ShopData
     }
     public IEnumerable<string[]> Classes(string[] student)
     {
-        return student.Skip(2).Select(id=>sections[id]);
+        return student.Skip(2).Take(4).Select(id=>sections[id]);
     }
     public string Course(string[] section){return courses[section[1]][2];}
     public IEnumerable<string> Reading(string[] section){return section.Skip(3).Where(id=>id!="");}
     public bool Owned(string id){return owned[Student[0]].Contains(id);}
     public List<string> Required(string[] student)
     {
-        return Classes(student).SelectMany(Reading).Distinct().Except(owned[student[0]]).ToList();
+        return Classes(student).SelectMany(Reading).Distinct().Except(owned[student[0]]).Where(id=>id!=student[6]).ToList();
     }
-    public string Location(string id)
+    public string SupplyNote(string[] section)
     {
-        var bay=Bays[id[0]-'A'];
-        int index=bay.IndexOf(id);
-        return "Bay "+id[0]+"   /   Row "+(index/32+1)+"   /   #"+(index%32+1);
+        return Reading(section).Contains(Student[6]) ? Student[7].Replace("{book}",Stock[Student[6]][1]) : "";
     }
     public ShopData(string folder,int resume=0)
     {
-        foreach(var row in Rows(folder,"Catalogue.psv",5,'|'))
+        foreach(var row in Rows(folder,"Catalogue.psv",4,'|'))
         {
-            int bay=row[0][0]-'A', volumes=int.Parse(row[3]), editions=int.Parse(row[4]);
+            int bay=row[0][0]-'A', volumes=int.Parse(row[3]);
             if(bay==Bays.Count){Bays.Add(new List<string>()); Subjects.Add(row[2]);}
-            if(bay>=15 || Subjects[bay]!=row[2] || volumes<1 || volumes>9 || editions<1 || editions>9 ||
-                Bays[bay].Count+volumes*editions>128) throw new InvalidDataException(row[0]);
-            for(int e=1;e<=editions;e++)
+            if(bay>=15 || Subjects[bay]!=row[2] || volumes<1 || volumes>9 ||
+                Bays[bay].Count+volumes>32) throw new InvalidDataException(row[0]);
             for(int v=1;v<=volumes;v++)
             {
-                string id=row[0]+"-"+v+"-"+e;
-                Stock.Add(id,new[]{id,row[1]+(volumes>1?" Vol. "+v:""),row[2],e.ToString()});
+                string id=row[0]+"-"+v;
+                Stock.Add(id,new[]{id,row[1]+(volumes>1?" Vol. "+v:""),row[2]});
                 Bays[bay].Add(id);
                 Books.Add(id);
             }
@@ -96,7 +93,7 @@ public class ShopData
         foreach(var s in sections.Values)
             if(!courses.ContainsKey(s[1]) || s[2]=="" || s[3]=="" || Reading(s).Any(id=>!Stock.ContainsKey(id)))
                 throw new InvalidDataException(s[0]);
-        Students=Rows(folder,"Visits.csv",6);
+        Students=Rows(folder,"Visits.csv",8);
         int last=0;
         foreach(var visit in Students)
         {
@@ -105,6 +102,9 @@ public class ShopData
                 throw new InvalidDataException(string.Join(",",visit));
             last=term;
             if(!owned.ContainsKey(visit[0])) owned.Add(visit[0],new HashSet<string>());
+            if((visit[6]=="")!=(visit[7]=="") || (visit[6]!="" &&
+                (!Classes(visit).SelectMany(Reading).Contains(visit[6]) || owned[visit[0]].Contains(visit[6]))))
+                throw new InvalidDataException("Invalid loan for "+visit[0]+" term "+term);
             var order=Required(visit);
             if(order.Count<1 || order.Count>Capacity) throw new InvalidDataException("Order size: "+visit[0]+" term "+term);
             owned[visit[0]].UnionWith(order);
@@ -130,9 +130,10 @@ public class ShopData
     {
         if(Done) return "The shop is closed.";
         var list=Required(Student);
+        if(Bag.Contains(Student[6])) return "Check the student's note on the supply list. One book is on loan.";
         if(Bag.Any(Owned)) return "Already owned! Return the earlier textbook to its shelf.";
         if(Bag.Count!=list.Count) return "Pack exactly "+list.Count+" new books. Check the semester reference.";
-        if(!list.All(Bag.Contains)) return "Check the title, volume and edition in the semester reference.";
+        if(!list.All(Bag.Contains)) return "Check the titles against the supply list and semester reference.";
         string name=Student[0],term=Student[1];
         Advance();
         return Done?"Mira and Oren have graduated!":name+" is ready!    /    "+(term!=Student[1]?SchoolYear:("Next up: "+Student[0]));
