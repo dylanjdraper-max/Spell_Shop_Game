@@ -3,7 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Collections.Generic;
 
-public class ShopData
+public partial class ShopData
 {
     public const int Capacity=6;
     public readonly Dictionary<string,string[]> Stock=new Dictionary<string,string[]>();
@@ -47,6 +47,7 @@ public class ShopData
     public string SchoolYear {
         get {
             int term=int.Parse(Student[1]);
+            if(Tutorial) return "Briarwick Academy    /    Charlene Witch    /    "+(Served+1)+" of 3";
             return "Briarwick Academy    /    Year "+((term+1)/2)+"    /    "+(term%2==1?"Fall":"Spring")+"    /    Term "+term+" of 10";
         }
     }
@@ -59,7 +60,7 @@ public class ShopData
     }
     public IEnumerable<string[]> Classes(string[] student)
     {
-        return student.Skip(2).Take(4).Select(id=>sections[id]);
+        return student.Skip(2).Take(4).Where(id=>!Alpha || id!="").Select(id=>sections[id]);
     }
     public string Course(string[] section){return courses[section[1]][2];}
     public IEnumerable<string> Reading(string[] section){return section.Skip(3).Where(id=>id!="");}
@@ -116,13 +117,17 @@ public class ShopData
     }
     void Advance()
     {
-        owned[Student[0]].UnionWith(Required(Student));
+        string day=Student[1];
+        var sold=Required(Student);
+        if(Alpha) foreach(string id in sold) remaining[id]--;
+        owned[Student[0]].UnionWith(sold);
         Served++;
+        if(Alpha && !Done && Student[1]!=day) Restock();
         Bag.Clear();
     }
     public bool Take(string id)
     {
-        if(Done || Bag.Count>=Capacity || !Stock.ContainsKey(id) || Bag.Contains(id)) return false;
+        if(Done || Bag.Count>=Capacity || !Stock.ContainsKey(id) || Copies(id)<1 || Bag.Contains(id)) return false;
         Bag.Add(id);
         return true;
     }
@@ -130,12 +135,20 @@ public class ShopData
     {
         if(Done) return "The shop is closed.";
         var list=Required(Student);
+        if(Alpha && (Bag.Count!=list.Count || !list.All(Bag.Contains)))
+        {
+            if(Bag.Any(Owned)) return "I already have that one. Could you leave it out?";
+            if(Bag.Contains(Student[6])) return "That one is on loan. I can give it back after term.";
+            if(Bag.Any(id=>!list.Contains(id))) return "That doesn’t look like my list. Could you check the titles?";
+            return "I think we’re a book short. Could you check again?";
+        }
         if(Bag.Contains(Student[6])) return "Check the student's note on the supply list. One book is on loan.";
         if(Bag.Any(Owned)) return "Already owned! Return the earlier textbook to its shelf.";
         if(Bag.Count!=list.Count) return "Pack exactly "+list.Count+" new books. Check the semester reference.";
         if(!list.All(Bag.Contains)) return "Check the titles against the supply list and semester reference.";
         string name=Student[0],term=Student[1];
         Advance();
+        if(Alpha) return Done?"All ten terms complete.":"WIZVISA accepted. Next up: "+Student[0];
         return Done?"Mira and Oren have graduated!":name+" is ready!    /    "+(term!=Student[1]?SchoolYear:("Next up: "+Student[0]));
     }
 }

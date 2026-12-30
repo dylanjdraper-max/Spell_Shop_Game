@@ -102,6 +102,19 @@ public partial class Shop
             Part(s*.096f,1.57f,3.09f,.046f,.071f,.045f,"311E2A","",ball,root);
             Part(s*.252f,1.52f,3.25f,.085f,.31f,.14f,"592D29","",ball,root);
         }
+        if(data.Alpha)
+        {
+            curls=new GameObject("Charlene's curls");
+            curls.transform.SetParent(root,false);
+            foreach(int side in new[]{-1,1})
+                for(int i=0;i<9;i++)
+                    Part(side*(.255f+.035f*Mathf.Sin(i*1.8f)),1.765f-i*.056f,
+                        3.17f+.035f*Mathf.Cos(i*1.8f),.146f,.145f,.135f,
+                        i%2==0?"FFD775":"EAB354","",ball,curls.transform);
+            for(int i=-3;i<=3;i++)
+                Part(i*.07f,1.745f-.009f*i*i,3.125f,.115f,.12f,.12f,
+                    i%2==0?"FFE396":"F7BF52","",ball,curls.transform);
+        }
         Part(0,1.8f,3.4f,.94f,.032f,.91f,"24233C","",tube,root);
         for(int i=0;i<14;i++)
             Part(.0009f*i*i,1.84f+.035f*i,3.4f,.62f-.042f*i,.024f,.62f-.042f*i,i==2||i==3?gold:"393459","",tube,root);

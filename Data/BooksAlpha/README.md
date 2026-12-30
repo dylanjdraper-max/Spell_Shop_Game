@@ -1,6 +1,6 @@
 # Books alpha data | December 30, 2026
 
-This directory contains an editable candidate database outside Unity's live data folder. Do not copy these files over the four playtest tables. The existing loader expects four sections per visit, a fixed bay code and an ordered visit history. It cannot parse this schema.
+This directory contains the curriculum source. Update the matching three files in Assets/StreamingAssets/BooksAlpha together with these tables. Tests/check_rush_data.py checks parity. The runtime adds editable sample faculty, tutorial visits and a roster. Do not copy these files over the four playtest tables. The existing loader expects four sections per visit, a fixed bay code and an ordered visit history. It cannot parse this schema.
 
 ## Sources and precedence
 
@@ -23,4 +23,4 @@ Run `python3 Tests/check_curriculum.py` from the repository root. Seed 3112, 2,5
 
 The reference run reached all 120 courses. Of 10,844 attempts, 839 exceeded capacity and five had empty orders. The 100,000 accepted orders ranged from one to six books. 79.36% contained three to five. Mean subjects studied were 10.72, with 4.28 skipped and 2.54 compulsory subjects discontinued. Mean purchases were 43.14 per career or 4.31 per semester. Students reused 10.99 previously owned volumes per career on average, counting once per later term. All 125 default volumes were purchased. The 53 alternative-only volumes require separate faculty tests. The script prints the most and least purchased titles.
 
-Before activation, assign faculty, test daily stock limits and save compatibility, and verify the three tutorial visits in Unity. Five copies should be tracked independently from the unique volume ID used for ownership.
+Before release, verify the sample faculty, stock limits, saves and tutorial in Unity. Five copies should be tracked independently from the unique volume ID used for ownership.

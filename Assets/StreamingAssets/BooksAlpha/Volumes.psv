@@ -1,0 +1,267 @@
+id|title|subject|collection|origin|sourceTitle|replacementId|fullStock
+A07-1|Constellations of the Known World|Astronomy|active|existing|Constellations of the Known World||5
+A05-1|Eastern Zodiac|Astronomy|reserve|existing|Eastern Zodiac||0
+A04-1|Star Mapping|Astronomy|active|existing|Star Mapping||5
+A09-1|The Astronomer's Observation Journal|Astronomy|active|existing|The Astronomer's Observation Journal||5
+A08-1|The Celestial Sphere|Astronomy|active|existing|The Celestial Sphere||5
+A02-1|The Night Sky|Astronomy|active|existing|The Night Sky||5
+A06-1|Western Zodiac|Astronomy|reserve|existing|Western Zodiac||0
+B10-1|A Hundred Ways to Save an Afternoon|Charms / Daily Magic|active|existing|A Hundred Ways to Save an Afternoon||5
+B08-1|A Modern Guide to Domestic Magic|Charms / Daily Magic|active|existing|A Modern Guide to Domestic Magic||5
+B04-1|Cleaning and Repair Charms|Charms / Daily Magic|active|existing|Cleaning and Repair Charms||5
+B02-1|Household Magic|Charms / Daily Magic|retired|existing|Household Magic|B08-1|0
+B03-1|Magical Cooking|Charms / Daily Magic|retired|existing|Magical Cooking|B07-1|0
+B05-1|Personal and Family Magic|Charms / Daily Magic|active|existing|Personal and Family Magic||5
+B06-1|Practical Charms|Charms / Daily Magic|active|existing|Practical Charms||5
+B09-1|Spellcasting Without a Fuss|Charms / Daily Magic|active|existing|Spellcasting Without a Fuss||5
+B07-1|The Enchanted Kitchen|Charms / Daily Magic|reserve|existing|The Enchanted Kitchen||0
+C05-1|Advanced Counter Magic|Defence and Counter Magic|active|existing|Advanced Counter Magic||5
+C02-1|Counterspells|Defence and Counter Magic|active|existing|Counterspells||5
+C03-1|Curses and Their Remedies|Defence and Counter Magic|active|existing|Curses and Their Remedies||5
+C11-1|Emergency Counterspells and Safe Retreat|Defence and Counter Magic|active|existing|Emergency Counterspells and Safe Retreat||5
+C01-1|Introduction to Defensive Magic|Defence and Counter Magic|active|existing|Introduction to Defensive Magic||5
+C08-1|Magical Containment|Defence and Counter Magic|active|existing|Magical Containment||5
+C06-1|Principles of Counter Magic|Defence and Counter Magic|active|existing|Principles of Counter Magic||5
+C07-1|Recognizing Dangerous Enchantments|Defence and Counter Magic|active|existing|Recognizing Dangerous Enchantments||5
+C09-1|The Anatomy of a Curse|Defence and Counter Magic|active|existing|The Anatomy of a Curse||5
+C04-1|Wards and Barriers|Defence and Counter Magic|active|existing|Wards and Barriers||5
+C10-1|When Protective Magic Fails|Defence and Counter Magic|active|existing|When Protective Magic Fails||5
+D06-1|A Field Guide to Wild Magical Flora|Herbology|active|existing|A Field Guide to Wild Magical Flora||5
+D14-1|Alchemist's Garden|Herbology|active|existing|Alchemist's Garden||5
+S033-1|Farmer's Enchantments|Herbology|active|workshop|Farmer's Enchantments||5
+S034-1|From Seed to Spell|Herbology|active|workshop|From Seed to Spell||5
+S035-1|Grafting for Magical Woodwork|Herbology|reserve|workshop|Grafting for Magical Woodwork||0
+D13-1|Growing Under Unusual Conditions|Herbology|reserve|existing|Growing Under Unusual Conditions||0
+D11-1|Herbs of the Healing Garden|Herbology|active|existing|Herbs of the Healing Garden||5
+D07-1|Plants of the Night|Herbology|active|existing|Plants of the Night||5
+D01-1|Practical Herbology Vol. 1|Herbology|active|existing|Practical Herbology Vol. 1||5
+D01-2|Practical Herbology Vol. 2|Herbology|active|existing|Practical Herbology Vol. 2||5
+D01-3|Practical Herbology Vol. 3|Herbology|active|existing|Practical Herbology Vol. 3||5
+D01-4|Practical Herbology Vol. 4|Herbology|active|existing|Practical Herbology Vol. 4||5
+D01-5|Practical Herbology Vol. 5|Herbology|active|existing|Practical Herbology Vol. 5||5
+S040-1|Seasons of Change|Herbology|active|workshop|Seasons of Change||5
+D05-1|The Cultivation of Magical Plants|Herbology|retired|existing|The Cultivation of Magical Plants|S034-1|0
+S042-1|The Fruits of Magic|Herbology|retired|workshop|The Fruits of Magic|S033-1|0
+D04-1|The Greenhouse Handbook|Herbology|active|existing|The Greenhouse Handbook||5
+D03-1|The Illustrated Guide to Magical Plants|Herbology|retired|existing|The Illustrated Guide to Magical Plants|D06-1|0
+S045-1|The language of Leaves|Herbology|active|workshop|The language of Leaves||5
+D09-1|Trees of Magical Significance|Herbology|reserve|existing|Trees of Magical Significance||0
+D10-1|Flowers and Their Magical Properties|Herbology|reserve|existing|Flowers and Their Magical Properties||0
+D02-1|Principles of Magical Botany|Herbology|reserve|existing|Principles of Magical Botany||0
+D08-1|The Enchanted Garden|Herbology|reserve|existing|The Enchanted Garden||0
+D12-1|The Seasonal Herbarium|Herbology|retired|existing|The Seasonal Herbarium|S040-1|0
+E04-1|A History of Magical Education|History of Magic|active|existing|A History of Magical Education||5
+E11-1|A History of Magical Government|History of Magic|active|existing|A History of Magical Government||5
+S053-1|A People's History of Spellcasting|History of Magic|active|workshop|A People's History of Spellcasting||5
+S054-1|An Inconvenient History of Magic|History of Magic|active|workshop|An Inconvenient History of Magic||5
+E09-1|Magic Before the Wand|History of Magic|active|existing|Magic Before the Wand||5
+E07-1|Primary Sources in Magical History|History of Magic|active|existing|Primary Sources in Magical History||5
+E02-1|The First Spellcasters|History of Magic|active|existing|The First Spellcasters||5
+S058-1|The Missing Century|History of Magic|reserve|workshop|The Missing Century||0
+E05-1|The Rise of Magical Cities|History of Magic|active|existing|The Rise of Magical Cities||5
+E12-1|A Chronology of Magical History|History of Magic|reserve|existing|A Chronology of Magical History||0
+E08-1|Ancient Magical Civilizations|History of Magic|retired|existing|Ancient Magical Civilizations|E02-1|0
+E03-1|Magic Through the Ages|History of Magic|retired|existing|Magic Through the Ages|S053-1|0
+E06-1|The Age of Wandmakers|History of Magic|reserve|existing|The Age of Wandmakers||0
+E10-1|The First Magical Kingdoms|History of Magic|retired|existing|The First Magical Kingdoms|E02-1|0
+E01-1|World History of Magic|History of Magic|retired|existing|World History of Magic|S053-1|0
+F07-1|2026 Rev. Standards Potion Safety and Storage|Potions|active|existing|2026 Rev. Standards Potion Safety and Storage||5
+S067-1|Beneath the Boiling Point|Potions|active|workshop|Beneath the Boiling Point||5
+S068-1|Discovering the Unbrewed|Potions|active|workshop|Discovering the Unbrewed||5
+S069-1|Flask, Vial, or Ampule: Doses Matter|Potions|active|workshop|Flask, Vial, or Ampule: Doses Matter||5
+S070-1|Liquid Arts|Potions|active|workshop|Liquid Arts||5
+F01-1|Practical Potions Vol. 1|Potions|active|existing|Practical Potions Vol. 1||5
+F01-2|Practical Potions Vol. 2|Potions|active|existing|Practical Potions Vol. 2||5
+S072-1|Spoonful of Sorcery|Potions|active|workshop|Spoonful of Sorcery||5
+F11-1|The Art of Distillation|Potions|active|existing|The Art of Distillation||5
+F03-1|The Brewer's Handbook|Potions|active|existing|The Brewer's Handbook||5
+F05-1|The Illustrated Catalogue of Potion Reactions|Potions|active|existing|The Illustrated Catalogue of Potion Reactions||5
+F10-1|The Potion Ingredient Index|Potions|active|existing|The Potion Ingredient Index||5
+F12-1|The Shelf Life of Magic|Potions|active|existing|The Shelf Life of Magic||5
+S078-1|The Unfortunate Adventures of an Amateur Alchemist|Potions|reserve|workshop|The Unfortunate Adventures of an Amateur Alchemist||0
+S079-1|The Viscosity of Magic|Potions|active|workshop|The Viscosity of Magic||5
+F08-1|Alchemical Tools and Laboratory Apparatus|Potions|retired|existing|Alchemical Tools and Laboratory Apparatus|F04-1|0
+F09-1|Potions and Their Effects|Potions|reserve|existing|Potions and Their Effects||0
+F06-1|Potions for Everyday Use|Potions|retired|existing|Potions for Everyday Use|S072-1|0
+F02-1|Principles of Potion Brewing|Potions|retired|existing|Principles of Potion Brewing|F03-1|0
+F14-1|The Alchemist's Measurement Tables|Potions|retired|existing|The Alchemist's Measurement Tables|S069-1|0
+F13-1|The Potion Maker's Formula Book|Potions|reserve|existing|The Potion Maker's Formula Book||0
+F04-1|The Potion Maker's Laboratory|Potions|active|existing|The Potion Maker's Laboratory||5
+S087-1|A Little Less Human|Transfiguration|active|workshop|A Little Less Human||5
+S088-1|An Object of Uncertain Identity|Transfiguration|active|workshop|An Object of Uncertain Identity||5
+G01-1|Practical Transfiguration Vol. 1|Transfiguration|active|existing|Practical Transfiguration Vol. 1||5
+G01-2|Practical Transfiguration Vol. 2|Transfiguration|active|existing|Practical Transfiguration Vol. 2||5
+G07-1|Reversing a Transformation|Transfiguration|active|existing|Reversing a Transformation||5
+S091-1|Teapot to Tortoise|Transfiguration|retired|workshop|Teapot to Tortoise|S092-1|0
+S092-1|The Inconvenience of Being a Teapot|Transfiguration|reserve|workshop|The Inconvenience of Being a Teapot||0
+G10-1|The Limits of Transfiguration|Transfiguration|active|existing|The Limits of Transfiguration||5
+S094-1|The Shape of Otherwise|Transfiguration|active|workshop|The Shape of Otherwise||5
+G06-1|The Transformation of Living Things|Transfiguration|active|existing|The Transformation of Living Things||5
+S096-1|The Trouble with Tails|Transfiguration|retired|workshop|The Trouble with Tails|S087-1|0
+S097-1|Toad to Toadstool|Transfiguration|active|workshop|Toad to Toadstool||5
+S098-1|Wood Would Be Glass|Transfiguration|active|workshop|Wood Would Be Glass||5
+G02-1|Principles of Magical Transformation|Transfiguration|retired|existing|Principles of Magical Transformation|S094-1|0
+G08-1|The Art of Disguise and Appearance|Transfiguration|active|existing|The Art of Disguise and Appearance||5
+G03-1|The Changing Shape of Things|Transfiguration|retired|existing|The Changing Shape of Things|S098-1|0
+G05-1|The Nature of Form|Transfiguration|retired|existing|The Nature of Form|S094-1|0
+S103-1|The Original Article|Transfiguration|active|workshop|The Original Article||5
+G04-1|The Transfigurer's Workbook|Transfiguration|reserve|existing|The Transfigurer's Workbook||0
+S105-1|Thimble to Thestral|Transfiguration|reserve|workshop|Thimble to Thestral||0
+G09-1|Transforming Complex Objects|Transfiguration|reserve|existing|Transforming Complex Objects||0
+S107-1|A House with Other Ideas|Rune Magic / Enchanting|reserve|workshop|A House with Other Ideas||0
+S108-1|Carved in Sorcery|Rune Magic / Enchanting|active|workshop|Carved in Sorcery||5
+H08-1|Layered and Compound Enchantments|Rune Magic / Enchanting|active|existing|Layered and Compound Enchantments||5
+H04-1|Making Magical Objects|Rune Magic / Enchanting|retired|existing|Making Magical Objects|S116-1|0
+H01-1|Reading and Writing Runes|Rune Magic / Enchanting|active|existing|Reading and Writing Runes||5
+S112-1|Rune for Improvement|Rune Magic / Enchanting|reserve|workshop|Rune for Improvement||0
+H09-1|Testing and Repairing Enchantments|Rune Magic / Enchanting|active|existing|Testing and Repairing Enchantments||5
+S114-1|The Architecture of the Impossible|Rune Magic / Enchanting|active|workshop|The Architecture of the Impossible||5
+S115-1|The Artificer's Apprentice|Rune Magic / Enchanting|active|workshop|The Artificer's Apprentice||5
+S116-1|The Enchantment of Ordinary Things|Rune Magic / Enchanting|active|workshop|The Enchantment of Ordinary Things||5
+S117-1|The Grammar of Magic|Rune Magic / Enchanting|active|workshop|The Grammar of Magic||5
+S118-1|The Written and the Wrought|Rune Magic / Enchanting|retired|workshop|The Written and the Wrought|S108-1|0
+H11-1|Why Your Runes Aren't Working|Rune Magic / Enchanting|active|existing|Why Your Runes Aren't Working||5
+S120-1|Between the Lines|Rune Magic / Enchanting|retired|workshop|Between the Lines|S117-1|0
+H10-1|Enchantments for the Modern Home|Rune Magic / Enchanting|reserve|existing|Enchantments for the Modern Home||0
+H03-1|Inscriptions on Wood, Stone and Metal|Rune Magic / Enchanting|retired|existing|Inscriptions on Wood, Stone and Metal|S108-1|0
+H06-1|Runic Inscriptions in Architecture|Rune Magic / Enchanting|retired|existing|Runic Inscriptions in Architecture|S114-1|0
+H02-1|Runic Patterns and Arrangements|Rune Magic / Enchanting|retired|existing|Runic Patterns and Arrangements|S117-1|0
+S125-1|The Art of Imbuement|Rune Magic / Enchanting|retired|workshop|The Art of Imbuement|S116-1|0
+H05-1|The Craft of Magical Jewellery|Rune Magic / Enchanting|reserve|existing|The Craft of Magical Jewellery||0
+H07-1|The Design of Magical Instruments|Rune Magic / Enchanting|reserve|existing|The Design of Magical Instruments||0
+S128-1|The Inscribed World|Rune Magic / Enchanting|reserve|workshop|The Inscribed World||0
+I05-1|A Guide to Birth Charts|Astromancy / Astrology|active|existing|A Guide to Birth Charts||5
+S130-1|Mercury Made Me Do It|Astromancy / Astrology|reserve|workshop|Mercury Made Me Do It||0
+I01-1|Practical Astromancy|Astromancy / Astrology|active|existing|Practical Astromancy||5
+I10-1|Reading the Cards|Astromancy / Astrology|active|existing|Reading the Cards||5
+S133-1|Shuffle at Your Own Risk|Astromancy / Astrology|reserve|workshop|Shuffle at Your Own Risk||0
+I08-1|The Art of Divination|Astromancy / Astrology|active|existing|The Art of Divination||5
+I09-1|The Illustrated Guide to Tarot|Astromancy / Astrology|active|existing|The Illustrated Guide to Tarot||5
+S136-1|The Inconvenience of Knowing Tomorrow|Astromancy / Astrology|active|workshop|The Inconvenience of Knowing Tomorrow||5
+I12-1|The Limitations of Prophecy|Astromancy / Astrology|active|existing|The Limitations of Prophecy||5
+I11-1|The Major and Minor Arcana|Astromancy / Astrology|active|existing|The Major and Minor Arcana||5
+S139-1|The Moon in All Her Moods|Astromancy / Astrology|active|workshop|The Moon in All Her Moods||5
+S140-1|Tomorrow, Give or Take a Tuesday|Astromancy / Astrology|reserve|workshop|Tomorrow, Give or Take a Tuesday||0
+S141-1|A Celestial State of Mind|Astromancy / Astrology|reserve|workshop|A Celestial State of Mind||0
+S142-1|A Most Uncertain Future|Astromancy / Astrology|reserve|workshop|A Most Uncertain Future||0
+S143-1|Fate, Fortune and Fine Print|Astromancy / Astrology|reserve|workshop|Fate, Fortune and Fine Print||0
+I13-1|On the Unreliability of Omens|Astromancy / Astrology|reserve|existing|On the Unreliability of Omens||0
+I02-1|Principles of Astrology|Astromancy / Astrology|reserve|existing|Principles of Astrology||0
+S146-1|The Art of Reading Nothing|Astromancy / Astrology|reserve|workshop|The Art of Reading Nothing||0
+I06-1|The Astrologer's Almanac|Astromancy / Astrology|reserve|existing|The Astrologer's Almanac||0
+I03-1|The Astrologer's Handbook|Astromancy / Astrology|reserve|existing|The Astrologer's Handbook||0
+S149-1|The Horoscope of an Unremarkable Man|Astromancy / Astrology|reserve|workshop|The Horoscope of an Unremarkable Man||0
+I04-1|The Houses of the Zodiac|Astromancy / Astrology|active|existing|The Houses of the Zodiac||5
+I07-1|The Interpretation of Celestial Omens|Astromancy / Astrology|reserve|existing|The Interpretation of Celestial Omens||0
+S152-1|The Many Faces of Fortune|Astromancy / Astrology|reserve|workshop|The Many Faces of Fortune||0
+S153-1|The Perils of Premonition|Astromancy / Astrology|reserve|workshop|The Perils of Premonition||0
+S154-1|The Probability of Prophecy|Astromancy / Astrology|reserve|workshop|The Probability of Prophecy||0
+S155-1|The Stars Have Other Plans|Astromancy / Astrology|reserve|workshop|The Stars Have Other Plans||0
+S156-1|The Things the Stars Won't Tell You|Astromancy / Astrology|reserve|workshop|The Things the Stars Won't Tell You||0
+S157-1|The Unfortunate Accuracy of Aunt Agatha|Astromancy / Astrology|reserve|workshop|The Unfortunate Accuracy of Aunt Agatha||0
+S158-1|Yesterday's Prophecies|Astromancy / Astrology|reserve|workshop|Yesterday's Prophecies||0
+S159-1|A Catalogue of Questionable Creatures|Magical Creatures|reserve|workshop|A Catalogue of Questionable Creatures||0
+J02-1|A Field Guide to Magical Wildlife|Magical Creatures|active|existing|A Field Guide to Magical Wildlife||5
+S161-1|A Good Egg, Generally|Magical Creatures|active|workshop|A Good Egg, Generally||5
+J04-1|Dragons of the Known World|Magical Creatures|active|existing|Dragons of the Known World||5
+S163-1|Of Fang, Feather and Fin|Magical Creatures|reserve|workshop|Of Fang, Feather and Fin||0
+S164-1|The Care and Keeping of the Uncooperative|Magical Creatures|active|workshop|The Care and Keeping of the Uncooperative||5
+J07-1|The Care of Winged Creatures|Magical Creatures|active|existing|The Care of Winged Creatures||5
+S166-1|The Extraordinary Ordinary Beast|Magical Creatures|active|workshop|The Extraordinary Ordinary Beast||5
+S167-1|The Field Notes of a Reluctant Naturalist|Magical Creatures|active|workshop|The Field Notes of a Reluctant Naturalist||5
+J01-1|The Illustrated Bestiary|Magical Creatures|active|existing|The Illustrated Bestiary||5
+S169-1|The Inadequacy of Fences|Magical Creatures|active|workshop|The Inadequacy of Fences||5
+S170-1|The Unfortunate Consequences of Petting Everything|Magical Creatures|active|workshop|The Unfortunate Consequences of Petting Everything||5
+S171-1|A Herd Unaccounted For|Magical Creatures|reserve|workshop|A Herd Unaccounted For||0
+J05-1|Creatures of the Deep|Magical Creatures|reserve|existing|Creatures of the Deep||0
+J10-1|Creatures of the Night|Magical Creatures|reserve|existing|Creatures of the Night||0
+J08-1|Eggs, Nests and Young|Magical Creatures|active|existing|Eggs, Nests and Young||5
+J09-1|Rare and Endangered Magical Species|Magical Creatures|reserve|existing|Rare and Endangered Magical Species||0
+J03-1|The Care of Magical Animals|Magical Creatures|active|existing|The Care of Magical Animals||5
+J06-1|The World Beneath Our Feet|Magical Creatures|reserve|existing|The World Beneath Our Feet||0
+S178-1|The Zoology of the Impossible|Magical Creatures|reserve|workshop|The Zoology of the Impossible||0
+K10-1|A Dictionary of Magical Illnesses|Healing Magic|active|existing|A Dictionary of Magical Illnesses||5
+K04-1|A Guide to Magical Diagnosis|Healing Magic|active|existing|A Guide to Magical Diagnosis||5
+K03-1|Anatomy for Magical Healers|Healing Magic|active|existing|Anatomy for Magical Healers||5
+K05-1|Healing Charms and Their Applications|Healing Magic|reserve|existing|Healing Charms and Their Applications||0
+K01-1|Practical Healing Magic|Healing Magic|active|existing|Practical Healing Magic||5
+K07-1|Restorative Magic|Healing Magic|reserve|existing|Restorative Magic||0
+K06-1|The Care of the Injured Spellcaster|Healing Magic|reserve|existing|The Care of the Injured Spellcaster||0
+K02-1|The Healer's Handbook|Healing Magic|active|existing|The Healer's Handbook||5
+K09-1|Treating the Effects of Spellcasting|Healing Magic|active|existing|Treating the Effects of Spellcasting||5
+K11-1|Healing Injuries of Magical Origin|Healing Magic|active|existing|Healing Injuries of Magical Origin||5
+K08-1|The Art of Healing by Touch|Healing Magic|reserve|existing|The Art of Healing by Touch||0
+L09-1|A Guide to Protective Circles|Spirit Studies|active|existing|A Guide to Protective Circles||5
+L13-1|ABC, 123, Ouija|Spirit Studies|active|existing|ABC, 123, Ouija||5
+L02-1|An Introduction to Summoning|Spirit Studies|active|existing|An Introduction to Summoning||5
+L01-1|Spirits and the Unseen World|Spirit Studies|active|existing|Spirits and the Unseen World||5
+L12-1|Summoning Without an Invitation|Spirit Studies|reserve|existing|Summoning Without an Invitation||0
+L07-1|The Ethics of Summoning|Spirit Studies|active|existing|The Ethics of Summoning||5
+L06-1|The Geography of the Spirit World|Spirit Studies|reserve|existing|The Geography of the Spirit World||0
+L03-1|The Illustrated Guide to Spiritual Entities|Spirit Studies|active|existing|The Illustrated Guide to Spiritual Entities||5
+L11-1|Things That Linger|Spirit Studies|active|existing|Things That Linger||5
+L04-1|A Catalogue of Lesser Spirits|Spirit Studies|reserve|existing|A Catalogue of Lesser Spirits||0
+L10-1|Ancestral Spirits and Traditions|Spirit Studies|reserve|existing|Ancestral Spirits and Traditions||0
+L08-1|Summoning and Dismissal|Spirit Studies|active|existing|Summoning and Dismissal||5
+M02-1|Air Magic|Elemental Magic|active|existing|Air Magic||5
+M01-1|Earth Magic|Elemental Magic|active|existing|Earth Magic||5
+M03-1|Fire Magic|Elemental Magic|active|existing|Fire Magic||5
+M11-1|Fire Without Smoke|Elemental Magic|active|existing|Fire Without Smoke||5
+M10-1|Harnessing the Air|Elemental Magic|active|existing|Harnessing the Air||5
+M15-1|Practical Elemental Safety|Elemental Magic|active|existing|Practical Elemental Safety||5
+M08-1|Shifting Sand and Stone|Elemental Magic|active|existing|Shifting Sand and Stone||5
+M07-1|The Art of Earth Shaping|Elemental Magic|active|existing|The Art of Earth Shaping||5
+M06-1|The Elementalist's Handbook|Elemental Magic|active|existing|The Elementalist's Handbook||5
+M05-1|The Four Elements and Their Interactions|Elemental Magic|active|existing|The Four Elements and Their Interactions||5
+M13-1|The Magic of Ice and Steam|Elemental Magic|active|existing|The Magic of Ice and Steam||5
+M04-1|Water Magic|Elemental Magic|active|existing|Water Magic||5
+M12-1|Water in Motion|Elemental Magic|active|existing|Water in Motion||5
+M09-1|Wind and Weather Magic|Elemental Magic|active|existing|Wind and Weather Magic||5
+N06-1|A Field Guide to Enchanted Landscapes|Magical Geology|active|existing|A Field Guide to Enchanted Landscapes||5
+N05-1|Faults, Fissures and Magical Currents|Magical Geology|active|existing|Faults, Fissures and Magical Currents||5
+N07-1|Magical Fossils|Magical Geology|active|existing|Magical Fossils||5
+N01-1|Magical Geology|Magical Geology|active|existing|Magical Geology||5
+N03-1|Metals of Magical Significance|Magical Geology|active|existing|Metals of Magical Significance||5
+N04-1|Stones That Store Spells|Magical Geology|active|existing|Stones That Store Spells||5
+N08-1|The Deep Earth|Magical Geology|active|existing|The Deep Earth||5
+O10-1|Comparative Magical Languages Vol. 1|Magical Languages|active|existing|Comparative Magical Languages Vol. 1||5
+O10-2|Comparative Magical Languages Vol. 2|Magical Languages|active|existing|Comparative Magical Languages Vol. 2||5
+O10-3|Comparative Magical Languages Vol. 3|Magical Languages|active|existing|Comparative Magical Languages Vol. 3||5
+O03-1|Elvish Verse and Prose|Magical Languages|active|existing|Elvish Verse and Prose||5
+O04-1|Learning Dwarvish Vol. 1|Magical Languages|active|existing|Learning Dwarvish Vol. 1||5
+O04-2|Learning Dwarvish Vol. 2|Magical Languages|active|existing|Learning Dwarvish Vol. 2||5
+O04-3|Learning Dwarvish Vol. 3|Magical Languages|active|existing|Learning Dwarvish Vol. 3||5
+O01-1|Learning Elvish Vol. 1|Magical Languages|active|existing|Learning Elvish Vol. 1||5
+O01-2|Learning Elvish Vol. 2|Magical Languages|active|existing|Learning Elvish Vol. 2||5
+O01-3|Learning Elvish Vol. 3|Magical Languages|active|existing|Learning Elvish Vol. 3||5
+O07-1|Learning Faerie Vol. 1|Magical Languages|active|existing|Learning Faerie Vol. 1||5
+O07-2|Learning Faerie Vol. 2|Magical Languages|active|existing|Learning Faerie Vol. 2||5
+O07-3|Learning Faerie Vol. 3|Magical Languages|active|existing|Learning Faerie Vol. 3||5
+O11-1|Lost Languages of the Magical World|Magical Languages|reserve|existing|Lost Languages of the Magical World||0
+O06-1|Reading Dwarven Inscriptions|Magical Languages|active|existing|Reading Dwarven Inscriptions||5
+O05-1|The Dwarvish Dictionary|Magical Languages|active|existing|The Dwarvish Dictionary||5
+O02-1|The Elvish Dictionary|Magical Languages|active|existing|The Elvish Dictionary||5
+O08-1|The Faerie Dictionary|Magical Languages|active|existing|The Faerie Dictionary||5
+O09-1|The Language of the Fae|Magical Languages|active|existing|The Language of the Fae||5
+P004-1|Still Water, False Images: A Scryer's Fieldbook|Astromancy / Astrology|active|proposed-new|||5
+A01-1|First Light: A Student’s Guide to the Heavens|Astronomy|active|proposed-rename|Introduction to Astronomy||5
+A03-1|Suns, Satellites and the Spaces Between|Astronomy|active|proposed-rename|Stars and Moons||5
+P021-1|A Thread Back Home: Seeking Charms and Magical Traces|Charms / Daily Magic|active|proposed-new|||5
+B01-1|Small Spells, Steady Hands|Charms / Daily Magic|active|proposed-rename|Introduction to Charms||5
+P028-1|A Thought That Isn't Yours: Resisting Compulsion|Defence and Counter Magic|active|proposed-new|||5
+M14-1|Where Fire Meets Water|Elemental Magic|active|proposed-rename|When Elements Collide||5
+N02-1|Facets of Magic|Magical Geology|active|proposed-rename|Crystals and Gemstones||5
+P105-1|A Faerie Never Said That: Bargains and Double Meanings|Magical Languages|active|proposed-new|||5
+P106-1|Across the Veil: A Parallel Reader|Magical Languages|active|proposed-new|||5
+P107-1|Celestial Script and Grammar|Magical Languages|active|proposed-new|||5
+P108-1|Celestial and Demonic: A Parallel Primer|Magical Languages|active|proposed-new|||5
+P112-1|Conversations Above and Below|Magical Languages|active|proposed-new|||5
+P113-1|Demonic Script and Grammar|Magical Languages|active|proposed-new|||5
+P115-1|Infernal Contracts in the Original|Magical Languages|active|proposed-new|||5
+P125-1|Names and Houses of the Elvish Court|Magical Languages|active|proposed-new|||5
+P127-1|The Celestial Hymnal|Magical Languages|active|proposed-new|||5
+P129-1|The Dwarvish Reader: Songs and Chronicles|Magical Languages|active|proposed-new|||5
+P141-1|Remedies by the Measure: Restorative Brewing|Potions|active|proposed-new|||5
+P151-1|If, Unless, Until: The Conditional Enchantment|Rune Magic / Enchanting|active|proposed-new|||5
+P169-1|The Fine Print of a Haunting: Pacts with Spirits|Spirit Studies|active|proposed-new|||5
+L05-1|When the Unseen Answers|Spirit Studies|active|proposed-rename|The Art of Spirit Communication||5
