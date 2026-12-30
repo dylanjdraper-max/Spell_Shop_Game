@@ -19,12 +19,13 @@ public partial class Shop : MonoBehaviour
     readonly HashSet<string> crossed=new HashSet<string>();
     string[] notes=new string[0];
 
-    const string SaveKey="BookTerm.v1";
+
     bool preview;
     void Start()
     {
         preview=System.Environment.GetCommandLineArgs().Contains("-shopPreview");
-        data = new ShopData(Application.streamingAssetsPath,preview?0:PlayerPrefs.GetInt(SaveKey,0));
+        try { OpenCampaign(); }
+        catch(System.Exception ex) { problem=ex.Message; Debug.LogException(ex); return; }
         player = gameObject.AddComponent<CharacterController>();
         player.radius = .29f;
         player.height = 1.8f;
@@ -40,7 +41,7 @@ public partial class Shop : MonoBehaviour
         ShowStudent();
         Debug.Log("Spell Shop ready: "+data.Served+" visits completed, "+items.Count+" books on the shelves.");
         Cursor.lockState = CursorLockMode.Locked;
-        Tell(data.Done?"Five years complete. Both students have graduated.":data.Student[0]+"    /    "+data.SchoolYear);
+        Tell(data.Done?"Five years complete. All students have graduated.":data.Student[0]+"    /    "+data.SchoolYear);
         if (preview) StartCoroutine(Preview());
     }
 
@@ -48,8 +49,9 @@ public partial class Shop : MonoBehaviour
     {
         pupil.SetActive(!data.Done);
         if(data.Done) return;
-        semester=data.Students.Where(s=>s[1]==data.Student[1]).SelectMany(data.Classes)
-            .Distinct().OrderBy(data.Course).ThenBy(c=>c[2]).ToArray();
+        semester=data.DirectorySections().ToArray();
+        detail=-1;
+        if(curls!=null) curls.SetActive(data.Tutorial);
         bool mira=data.Student[0]=="Mira Finch";
         pupil.GetComponent<Renderer>().material.color=Paint(mira?"343157":"216765");
         float growth=1f+.045f*((int.Parse(data.Student[1])-1)/2);
@@ -62,7 +64,7 @@ public partial class Shop : MonoBehaviour
     string Inspect(string id)
     {
         var row=data.Stock[id];
-        return row[2]+"\n"+row[1];
+        return row[2]+(data.Alpha?"   /   "+data.Copies(id)+" in stock":"")+"\n"+row[1];
     }
 
     void ToggleSection(string[] section)
@@ -94,6 +96,7 @@ public partial class Shop : MonoBehaviour
             case "Counter":
             case "Student":
                 int previous=data.Served;
+                string day=data.Student[1];
                 Tell(data.Submit());
                 if(previous!=data.Served)
                 {
@@ -101,10 +104,14 @@ public partial class Shop : MonoBehaviour
                     crossed.Clear();
                     notes=new string[0];
                     referencePage=clipboardPage=0;
-                    foreach(var obj in items.Values) obj.SetActive(true);
+                    foreach(var item in items) item.Value.SetActive(data.Copies(item.Key)>0);
                     selected=0;
                     if(!preview){PlayerPrefs.SetInt(SaveKey,data.Served); PlayerPrefs.Save();}
-                    if(!data.Done) page="Supply list";
+                    if(!data.Done)
+                    {
+                        if(data.Alpha && day!=data.Student[1]) StartCoroutine(Delivery());
+                        else page="Supply list";
+                    }
                 }
                 ShowStudent();
                 break;
@@ -118,24 +125,27 @@ public partial class Shop : MonoBehaviour
 
     void Update()
     {
+        if(data==null || delivery>0) return;
         if (data.Done && Input.GetKeyDown(KeyCode.Return)) { PlayerPrefs.DeleteKey(SaveKey); PlayerPrefs.Save(); UnityEngine.SceneManagement.SceneManager.LoadScene(0); return; }
         if (!data.Done && Input.GetKeyDown(KeyCode.Q)) { page=page=="Supply list"?null:"Supply list"; return; }
         if (!data.Done && Input.GetKeyDown(KeyCode.F)) { page=page=="Course register"?null:"Course register"; return; }
-        if (!data.Done && Input.GetKeyDown(KeyCode.Tab)) {page=page==null?"Directory":null; return;}
+        if (!data.Done && Input.GetKeyDown(KeyCode.Tab)) {page=page=="Directory"?null:"Directory"; return;}
         if (page != null)
         {
             if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Escape)) page = null;
             else if(page=="Course register")
             {
+                if(Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.RightArrow)) detail=-1;
                 Browse(ref referencePage,(semester.Length-1)/PageSize);
                 for(int i=0;i<PageSize;i++)
                 {
                     int index=referencePage*PageSize+i;
+                    if(data.Alpha && index<semester.Length && Input.GetKeyDown((KeyCode)((int)KeyCode.F1+i))) detail=detail==index?-1:index;
                     if(index<semester.Length && Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i)))
                         ToggleSection(semester[index]);
                 }
             }
-            else if(page=="Directory")
+            else if(page=="Directory" || (data.Alpha && page=="Supply list"))
             {
                 Browse(ref clipboardPage,(notes.Length-1)/ShopData.Capacity);
                 for(int i=0;i<ShopData.Capacity;i++)
@@ -239,11 +249,13 @@ public partial class Shop : MonoBehaviour
     }
     void OnGUI()
     {
+        if(problem!=null) { GUI.Label(new Rect(25,25,Screen.width-50,180),problem); return; }
         if (data==null) return;
         float scale=Mathf.Min(Screen.width/1120f,Screen.height/720f);
         float mid=Screen.width/scale/2;
         float bottom=Screen.height/scale;
         GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
+        if(data.Alpha && page=="Supply list" && !data.Done){ SchedulePage(mid,bottom); return; }
         if(page=="Directory"){ Directory(mid,bottom); return; }
         if(page=="Course register"){ Reference(mid,bottom); return; }
         if(page!=null || data.Done)

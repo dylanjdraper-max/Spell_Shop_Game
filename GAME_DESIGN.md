@@ -2,13 +2,13 @@
 
 The player runs an inherited magical bookstore. They learn the shelves, get to know returning students and spot small differences between reading lists. Keep the counter cozy, the text legible and the work intellectually engaging. Finish the books loop before starting wand fitting or potion kits.
 
-## What runs today
+## Original campaign (Legacy Campaign in the Inspector)
 
 [Play instructions](README.md) describe the current Unity scene. Mira Finch and Oren Greaves visit Briarwick Academy twice a year for five years. The prototype loads Catalogue.psv, Courses.csv, Sections.csv and Visits.csv from Assets/StreamingAssets. Its 57 courses and 186 orderable volumes remain the playable baseline. It uses a separate packing clipboard, restores shelves after each sale and records completed visits under BookTerm.v1. See the [original playtest design](Docs/Design/playtest-2026-12-29.md).
 
 ## Approved books alpha
 
-The [December 29 handoff](Docs/Design/2026-12-29-walk-and-design.md) and [decision register](Docs/Design/2026-12-29-decisions.json) preserve the original workshop statuses. The December 30 assignment confirms five copies per active volume for this alpha and specifies the following tutorial. The [curriculum snapshot](Data/BooksAlpha/README.md) is staged for integration. The Unity scene still uses the playtest data.
+The [December 29 handoff](Docs/Design/2026-12-29-walk-and-design.md) and [decision register](Docs/Design/2026-12-29-decisions.json) preserve the original workshop statuses. The December 30 assignment confirms five copies per active volume for this alpha and specifies the following tutorial. The new default reads the [books alpha tables](Assets/StreamingAssets/BooksAlpha) and uses a separate SchoolRush.v1 save. The original files and BookTerm.v1 remain available in legacy mode. See [verification steps](README.md) before treating this implementation as playtested.
 
 ### Charlene Witch
 

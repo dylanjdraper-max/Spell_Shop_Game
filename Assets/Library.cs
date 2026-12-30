@@ -39,8 +39,8 @@ public partial class Shop
                 for(int col=0;col<count;col++)
                 {
                     string id=data.Bays[i][col*4+row];
-                    int series=int.Parse(id.Substring(1,2));
-                    int volume=id[4]-'0';
+                    int series=int.Parse(id.Split('-')[0].Substring(1));
+                    int volume=id[id.Length-1]-'0';
                     float height=.335f+.022f*(series%5);
                     float bx=center+(count*.5f-.5f-col)*.272f;
                     var book=Part(bx,y+.033f+height/2,z+.295f,.254f,height,.302f,cloth[i],id);
@@ -91,7 +91,7 @@ public partial class Shop
         Fill(x-4,y-4,1076,632,gold);
         Fill(x,y,1068,624,cream);
         Fill(x,y,1068,74,"692038");
-        Text(x+16,y,360,74,"Semester reference",27,cream,true,true);
+        Text(x+16,y,360,74,data.Alpha?"Faculty directory":"Semester reference",27,cream,true,true);
         Text(x+380,y,672,74,data.SchoolYear,19,amber,true);
         Fill(x,y+74,314,486,"F3DEB6");
         Text(x+14,y+76,290,48,data.Student[0]+"   /   Schedule",18,ink,true,true);
@@ -114,7 +114,7 @@ public partial class Shop
             Fill(x+314,line,754,2,"D5BB91");
             Fill(x+333,line+11,36,36,marked?teal:ink);
             Text(x+333,line+11,36,36,i.ToString(),21,cream,true);
-            Text(x+382,line+5,660,46,data.Course(c)+"   /   P"+data.Period(c)+"   Prof. "+c[2],18,ink,true,true);
+            Text(x+382,line+5,660,46,data.Course(c)+(data.Alpha?"   /   Prof. ":"   /   P"+data.Period(c)+"   Prof. ")+c[2],18,ink,true,true);
             Text(x+323,line+49,100,54,marked?"Copied":"Copy",17,marked?teal:"85402A",true);
             int j=0;
             foreach(string id in data.Reading(c))
@@ -126,6 +126,18 @@ public partial class Shop
             }
         }
         Fill(x,y+560,1068,64,ink);
+        if(data.Alpha)
+        {
+            Text(x,y+560,1068,64,"Arrows   Pages     1–4   Copy / erase     F1–F4   Course details     Q   Schedule     E   Close",17,amber,true);
+            if(detail>=0 && detail<semester.Length)
+            {
+                var c=semester[detail];
+                Fill(x+12,y+120,295,426,cream);
+                Text(x+24,y+125,270,100,data.Course(c),21,ink,true);
+                Text(x+24,y+230,270,300,data.Description(c),18,ink);
+            }
+            return;
+        }
         Text(x,y+560,1068,64,"Left / Right   Pages      1–4   Copy or erase      Q   Supply notes      Tab   Clipboard      E   Close",18,amber,true);
     }
 
@@ -145,6 +157,13 @@ public partial class Shop
             Fill(a,b,43,50,cloth[i]);
             Text(a,b,43,50,((char)('A'+i)).ToString(),22,cream,true);
             Text(a+43,b,205,50,data.Subjects[i],16,cream,true);
+        }
+        if(data.Alpha)
+        {
+            Text(x+590,y+96,320,300,"Match the letters and colors above each shelf. Aim at a spine to read the title.",21,ink);
+            Fill(x,y+566,960,64,ink);
+            Text(x,y+566,960,64,"Q   Schedule      F   Faculty      Tab   Close",18,cream,true);
+            return;
         }
         Text(x+580,y+80,360,40,"CLIPBOARD  /  "+notes.Count(id=>!crossed.Contains(id) && !data.Bag.Contains(id))+" to collect",19,ink,true);
         if(notes.Length==0) Text(x+593,y+145,336,135,"Press F to copy sections from the semester reference. Check Q for personal notes and cross off borrowed books here.",20,ink);

@@ -1,4 +1,28 @@
-# The Spell Shop
+# The Spell Shop | Books alpha
+
+Open this branch in Unity 6000.0.62f1. Open Assets/Shop.unity and inspect Shopkeeper. Leave Legacy Campaign off for the new campaign. Select Spell Shop > Play in Editor. Rebuild with Spell Shop > Build Windows game before using a desktop shortcut. The build menu uses the existing project build script.
+
+## Acceptance checks
+
+1. Read Charlene’s first request. Check that blonde curls are visible at the counter. Close with E, use Tab for the shelf map, walk with WASD and aim at a spine. Press E to take the astronomy book and E at the counter to deliver. R returns a selected item near its shelf.
+2. Open F. Browse faculty with arrows, read course details with F1–F4 and copy readings with 1–4. Q opens the working schedule. Test Fox’s supplement with the shared primary. The order must stay open. Return the wrong supplement and bring Bell’s.
+3. Restart Play Mode. Charlene should return with four classes. Check the crystal for three past purchases. Deliver only the two Elvish books and one Defence book. Watch the morning delivery and serve the first regular student.
+4. Check a loan note and skip the borrowed book with 1–6 on Q. Verify that checkout uses the bag independently of notes. Check stock after sales, between terms and after restarting. Test 1280×720 and 1920×1080 for text clipping.
+5. Exit Play Mode. Toggle Legacy Campaign to test the original Mira and Oren campaign. Its checkpoint uses BookTerm.v1. The new mode saves after each sale, reconstructs ownership from a seed and verifies its visit history before resuming. Unfinished bags reset on exit. Restore the matching content if the signature check fails.
+
+The sample roster uses four returning students per semester rush. Professor assignments, new dialogue and the two additional names are provisional. An alternate list has a one-in-four chance where available. Eligible loans have a one-in-five chance. The Inspector preference applies to new campaigns. The stock count represents copies behind one selectable spine. Each rush starts fully stocked. The new presentation and generated campaign still need a Unity playtest.
+
+## Tests
+
+Run python3 Tests/check_rush_data.py and python3 Tests/check_curriculum.py. With a C# compiler, run these commands from the repository root.
+
+    csc /out:Rush.exe Assets\ShopData.cs Assets\Academy.cs Tests\Rush.cs
+    Rush.exe
+    csc /out:Orders.exe Assets\ShopData.cs Assets\Academy.cs Tests\Orders.cs
+    Orders.exe
+
+## Legacy campaign
+
 
 Follow Mira Finch and Oren Greaves through five years at Briarwick Academy. Each fall and spring they bring four classes to the counter. Look for differences in their Charms assignments on the very first visit.
 
@@ -29,7 +53,7 @@ Edit UTF-8 files in Assets/StreamingAssets or the built player's SpellShop_Data/
 
 Open the project in Unity 6000.0.62f1 and choose Spell Shop > Play in Editor. Use Spell Shop > Build Windows game to refresh the Windows player. The local build project is D:\Unity\SpellShop. Sync changed assets there before rebuilding. See [current design decisions](GAME_DESIGN.md). Run the rules tests from a Developer Command Prompt at the repository root.
 
-    csc /out:Orders.exe Assets\ShopData.cs Tests\Orders.cs
+    csc /out:Orders.exe Assets\ShopData.cs Assets\Academy.cs Tests\Orders.cs
     Orders.exe
 
 The -shopPreview player flag ignores saved progress, captures screenshots, checks shelf access and exits.
