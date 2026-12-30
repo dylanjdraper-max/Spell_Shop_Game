@@ -1,23 +1,39 @@
 # The Spell Shop
 
-## Current playtest
+The player runs an inherited magical bookstore. They learn the shelves, get to know returning students and spot small differences between reading lists. Keep the counter cozy, the text legible and the work intellectually engaging. Finish the books loop before starting wand fitting or potion kits.
 
-The player runs an inherited magical shop. The pleasure of the job comes from getting to know returning students, learning the shelves and spotting a small difference that matters. Keep the counter cozy and the work intellectually demanding. Finish the books loop before starting wand fitting.
+## What runs today
 
-Mira and Oren each visit in fall and spring for five years. Each term has four classes including a continuing language. The students share early foundations and take different paths later. The fifteen color-coded departments help players learn the physical shop. Course titles, textbook titles, and occasional volumes are separate pieces of information.
+[Play instructions](README.md) describe the current Unity scene. Mira Finch and Oren Greaves visit Briarwick Academy twice a year for five years. The prototype loads Catalogue.psv, Courses.csv, Sections.csv and Visits.csv from Assets/StreamingAssets. Its 57 courses and 186 orderable volumes remain the playable baseline. It uses a separate packing clipboard, restores shelves after each sale and records completed visits under BookTerm.v1. See the [original playtest design](Docs/Design/playtest-2026-12-29.md).
 
-## A visit
+## Approved books alpha
 
-1. Read the student's schedule and personal notes with Q. Look for the teacher as well as the class. Mira and Oren need different Charms supplements.
-2. Consult the school's semester reference with F. It lists each section represented in the current visits. Students in the same section share a teacher, meeting period and reading list. Each section uses one primary book and up to two supplements.
-3. Copy sections to the shopkeeper's clipboard. Correct mistakes freely. A shared book appears once and previous purchases stay off the list. On Tab, cross off any books the student can borrow. Loans expire after one visit. The crystal shows earlier purchases that apply this term.
-4. Find the department on the static map and inspect spines to find the right title. The clipboard gives no shelf coordinates. Returning a book removes its packed mark. Checkout checks the actual bag against the student's needs, independent of the clipboard.
-5. An incorrect order stays open with no penalty. A correct order records ownership and advances the visit. Only completed visits persist.
+The [December 29 handoff](Docs/Design/2026-12-29-walk-and-design.md) and [decision register](Docs/Design/2026-12-29-decisions.json) preserve the original workshop statuses. The December 30 assignment confirms five copies per active volume for this alpha and specifies the following tutorial. The [curriculum snapshot](Data/BooksAlpha/README.md) is staged for integration. The Unity scene still uses the playtest data.
 
-## Boundaries and open decisions
+### Charlene Witch
 
-The schedule uses authored visits. Periods are assigned per term, starting with the most widely shared sections and choosing the earliest period free for the teacher and all enrolled students. There is no fixed daily period limit. The timetable is a prototype. The five-year structure supersedes the [seven-year exploration](Docs/School-Life.md).
+Give Charlene recognizable blonde curls visible at the counter. Keep instructions short, contextual and available to reread. Use three visits.
 
-Use the [class workshop](Docs/Class-Workshop.md) to plan the next curriculum pass. Future work includes course prerequisites, compulsory and elective classifications, generated students with consistent histories and individually recognizable books. The permanent merchant register is still a design question. Decide what player notes should survive a visit before adding it. The current clipboard clears on successful checkout.
+1. Charlene names one book. Teach inspection, retrieval and counter delivery without requiring a lookup.
+2. Introduce the Charms reference. Bell and Fox share *Small Spells, Steady Hands*. Bell adds *A Hundred Ways to Save an Afternoon*. Fox adds *Spellcasting Without a Fuss*. Stock both alternatives. Let the player identify the assigned professor without an objective marker.
+3. Present four classes with teachers and reading requirements. Carry a purchase forward so Charlene already owns at least one required book. Include a shared text if it helps the lesson. Start ordinary generated orders immediately afterward, with recurring authored customers mixed in.
 
-Use the [play and testing instructions](README.md) and keep the existing save order stable when changing course labels. The creative workshops supply candidate names. Sample teachers, schedules and reading assignments remain editable playtest material.
+### A school rush
+
+- Start with one school. Play semester-start rushes. Expand available classes and books through progression. Introduce temporary rules through consistent notices and returning customers.
+- Each morning, show a short magical delivery that restores five copies per volume. Check total scheduled demand including authored visits against available stock. No routine procurement.
+- The student's physical schedule doubles as the working list throughout retrieval. Include personal notes and loan information. Organize the academic reference by school, faculty and classes. Show course descriptions and section readings. Timetable details add flavor. Never double-book faculty.
+- Keep first-person movement, keyboard interaction, six inventory slots and physical book handling. Use distinctive marks shared by the shelves and reference, alongside legible labels and color. Avoid revealing entire shelf contents.
+- Deposit all carried books at the counter. Check the actual submission independently of markings. A missing, extra, incorrect, owned or borrowed book blocks checkout. Give a supportive student response and allow correction without penalty. Record only completed purchases. Use WIZVISA and save at day end.
+
+### Academic rules
+
+Use ten semesters with four classes apiece. Continue one language pathway for ten distinct classes. Require two classes each in Astronomy, Charms, Defence, Elemental Magic, Potions and Transfiguration. The other 18 are electives beginning in Year 2. Respect term windows and completed prerequisites. A3 and A4 are independent after A2. Astromancy requires A2 and therefore A1.
+
+Allow simultaneous classes in a subject after foundational study. Avoid repeat enrollments. Initially give eligible courses in previously chosen elective subjects four times the usual weight, adjustable in the Inspector. Compulsory study alone grants no bonus.
+
+Each professor assigns one primary and up to two supplements per section and term. Share the same list across students in that section. Count a shared volume once, subtract permanent purchases and exclude temporary loans for their visit only. Keep individual volumes distinct. Omit edition mechanics.
+
+### Integration boundaries
+
+Protect BookTerm.v1. Its visit index reconstructs ownership from the original visits and assignments. Keep the legacy campaign available until migration or a separate save format has been tested. Generated students need persistent identities and histories. Keep approved content separate from proposed titles, faculty assignments and unlock details. Magical Art remains under review.
