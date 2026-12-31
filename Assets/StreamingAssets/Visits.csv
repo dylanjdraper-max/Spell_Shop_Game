@@ -1,21 +1,55 @@
 name,term,language,class2,class3,class4,borrowed,note
-Mira Finch,1,EL1,sky,ch_B,def,B10-1,My sister lent me {book}. Please leave it out.
-Oren Greaves,1,DW1,sky,ch_F,def,O05-1,I can borrow {book} from home this term.
-Mira Finch,2,EL1,pot,el,trans,F07-1,Our lab has a copy of {book}. Skip that one.
-Oren Greaves,2,DW1,pot,el,trans,F10-1,My bench partner is sharing {book} with me.
-Mira Finch,3,EL2,stars,home,wards,,
-Oren Greaves,3,DW2,stars,home,wards,B10-1,I can borrow {book} from the library.
-Mira Finch,4,EL2,fire,brew,shape,,
-Oren Greaves,4,DW2,fire,brew,shape,,
-Mira Finch,5,EL3,plants,maps,heal,D04-1,The greenhouse lends us {book} this term.
-Oren Greaves,5,DW3,plants,stone,runes,N01-1,I borrowed {book} from the geology club.
-Mira Finch,6,EL3,trees,wind,heal,,
-Oren Greaves,6,DW3,gem,craft,wind,,
-Mira Finch,7,EL4,zodiac,garden,wild,,
-Oren Greaves,7,DW4,stone,craft,guard,,
-Mira Finch,8,EL4,omen,root,flight,,
-Oren Greaves,8,DW4,metal,repair,spirits,,
-Mira Finch,9,EL5,tarot,grow,guard,I10-1,Gran is lending me {book}. Please skip it.
-Oren Greaves,9,DW5,history,water,repair,,
-Mira Finch,10,EL5,forest,dream,flight,,
-Oren Greaves,10,DW5,spirits,history,flight,J02-1,Mira is sharing {book} with me.
+Mira Finch,1,EL1,sky,ch_B,def,,
+Oren Greaves,1,DW1,sky,ch_F,def,,
+Sylvie Moss,1,FA1,sky,ch_B,def,,
+Kit Hollow,1,CD1,sky,ch_F,def,,
+Nell Brook,1,EL1,sky,ch_B,def,,
+Pip Alder,1,FA1,sky,ch_F,def,,
+Ivo Vale,1,DW1,sky,ch_B,def,,
+Ada Wren,1,CD1,sky,ch_F,def,,
+Bram West,1,EL1,sky,ch_B,def,,
+Mira Finch,2,EL1,pot,el,trans,,
+Oren Greaves,2,DW1,pot,el,trans,,
+Sylvie Moss,2,FA1,pot,el,trans,,
+Kit Hollow,2,CD1,pot,el,trans,,
+Nell Brook,2,EL1,pot,el,trans,,
+Pip Alder,2,FA1,pot,el,trans,,
+Ivo Vale,2,DW1,pot,el,trans,,
+Ada Wren,2,CD1,pot,el,trans,,
+Bram West,2,EL1,pot,el,trans,,
+Mira Finch,3,EL2,stars,wards,plants,,Gift|D04-1|Passed down by her sister.
+Oren Greaves,3,DW2,stars,wards,stone,N04-1,On loan — {book}. Borrowed from school for this term only.
+Sylvie Moss,3,FA2,stars,wards,plants,,
+Kit Hollow,3,CD2,stars_D,history,wards_V,,
+Nell Brook,3,EL2,stars,heal,anatomy,,
+Pip Alder,3,FA2,stars_D,wild,plants,J02-1,On loan — {book}. Borrowed from school for this term only.
+Ivo Vale,3,DW2,stars,history,stone,,
+Ada Wren,3,CD2,stars_D,wind,brew,,
+Bram West,3,EL2,stars,anatomy,heal,,
+Mira Finch,4,EL2,home,shape,wild,,
+Oren Greaves,4,DW2,fire,brew,runes,M03-1,On loan — {book}. Borrowed from school for this term only.
+Sylvie Moss,4,FA2,home,stable,anatomy,,
+Kit Hollow,4,CD2,wind,brew,pantry,F16-1,On loan — {book}. Borrowed from school for this term only.
+Nell Brook,4,EL2,stable,home,wards,,
+Pip Alder,4,FA2,shape,stable,fire,,
+Ivo Vale,4,DW2,wards_V,runes,shape,,
+Ada Wren,4,CD2,water,pantry,wards,,
+Bram West,4,EL2,history,home,wards_V,E09-1,On loan — {book}. Borrowed from school for this term only.
+Mira Finch,5,EL3,maps,living,speech,G06-1,On loan — {book}. Borrowed from school for this term only.
+Oren Greaves,5,DW3,metal,craft,guard,,
+Sylvie Moss,5,FA3,beastheal,flight,forest,J07-1,On loan — {book}. Borrowed from school for this term only.
+Kit Hollow,5,CD3,weather,law,spirits,,
+Nell Brook,5,EL3,revive,beastheal,injury,,
+Pip Alder,5,FA3,living,forest,flight,,
+Ivo Vale,5,DW3,law,sources,craft,H04-1,On loan — {book}. Borrowed from school for this term only.
+Ada Wren,5,CD3,maps_D,weather,deep,,
+Bram West,5,EL3,injury,sources,spirits,,
+Mira Finch,6,EL3,trees,reverse,garden,,
+Oren Greaves,6,DW3,gem,repair,seal,N02-1,On loan — {book}. Borrowed from school for this term only.
+Sylvie Moss,6,FA3,root,revive,speech,,
+Kit Hollow,6,CD3,bottle,court,seal,E10-1,On loan — {book}. Borrowed from school for this term only.
+Nell Brook,6,EL3,deep,speech,spirits,,
+Pip Alder,6,FA3,reverse,garden,trees,,
+Ivo Vale,6,DW3,court,repair,metal,,
+Ada Wren,6,CD3,bottle,omen,dream,I01-1,On loan — {book}. Borrowed from school for this term only.
+Bram West,6,EL3,revive,law,seal,,

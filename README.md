@@ -1,35 +1,117 @@
+# The Spell Shop 0.0.2 | Books playtest
+
+Use `Builds/Playtest-0.0.2/SpellShop.exe` locally. The desktop shortcut still points to a different build. Baseline 50cd501 is preserved. Source targets Unity 6000.0.62f1 and Assets/Shop.unity. No package, scene or baked artwork changes.
+
+## First day
+
+1. At the office desk use E on the teal Compendium or the letter. A/D flips pages and E closes. E on the red sign starts service. Turn right toward the counter. H then Enter starts optional practice. T returns from practice.
+2. Take the sheet with E. Q reopens it. F opens the Academic Guide. S/P sorts by subject/professor. A/D turns pages. 1-6 copies sections to Tab. L checks ownership. Mark temporary loans yourself.
+3. Take up to six different volumes with E. At the counter E deposits the entire load. C opens the stack. A/D selects a book, R retrieves it. Press 1, scroll and R near the original shelf to return it. Enter near the counter submits. Wrong orders stay editable.
+4. After three visits, use the red ledger left of the counter. L opens records, A/D browses visits, L returns. Closing the report with Enter, Escape or E advances one morning. The final totals screen retains the original replay control.
+5. F12 toggles read-only diagnostics in the development player. F9 then Enter resets this profile.
+
+## Implementation checklist against the December 30 handoff
+
+- A, partial. ShopValidation and Sections.csv now validate six playable terms. The same four offline table headers remain. Year 1 uses the existing history assignments. Availability starts with the earliest offering year. Unassigned books stay sealed. Progress and ShopSave use Saves/Books-v2.txt with backup, separate from 0.0.1. No automatic v1 conversion. Drafts include the counter. Keep roster and content stable because the campaign reconstructs past visits using the current tables.
+- B, playable. ShopData, Shop, Practice and Library handle the six-book limit, separate twelve-volume counter, duplicate blocking, corrections, guide and clipboard. Each numbered volume has its own ID. Existing authored assignments remain intact.
+- C, playable. WorkingDay and Shop add the desk, physical opening sign, bell, automatic closure, ledger and next morning. The office is a placeholder alcove. Arrivals and departures are instantaneous.
+- D/E, partial. Nine authored students return through six terms over eighteen days. The register shows each served visit with courses, teachers and distributions. Year 2 opens on day 7 and Year 3 on day 13. The Compendium shows authorized volumes, cover, department and stock. No procedural cohorts, mixed years, grades, clubs, alumni, narrative events, independent historical snapshots or Years 4-5 yet.
+- F/G/H. Temporary shelf seals and closed department doors. Final art, lore, browsing, Sandbox and expanded merchandise remain pending. Practice is isolated and retains full shelf access.
+- Next milestone. Add stable student IDs and immutable academic records before introducing a second incoming cohort. Define cohort sizes and graduation rules before implementing outcomes. Production import, safe reload, full developer console and save migrations remain open.
+
+## Repeatable checks
+
+Run `./Tools/Check.ps1` for Orders and Integrity. Includes a temporary data-only seven-volume assignment, recovery, all visits and stock checks. The test volume stays outside production. For a fresh player run `./Tools/BuildPlayer.ps1 -Development -Output Builds/AnotherPlaytest`. Omit -Development to exclude F12. Use a new output folder. Run the resulting player from that folder with `-shopPreview -logFile preview.log`, then `./Tools/VerifyPreview.ps1 -Log Builds/AnotherPlaytest/preview.log` from the source root. Preview uses fixed movement steps for repeatability and temporarily exposes all spines to test physical access. It skips live saves. Hidden preview images can be black. Check UI and sound interactively. A full Editor export and continuous manual playthrough remain unverified.
+
+---
+
+# Archived 0.0.1 instructions
+
+The remainder documents the earlier build only.
+
 # The Spell Shop
+**0.0.1 pre-alpha | Books | 30 December 2026**
 
-Follow Mira Finch and Oren Greaves through five years at Briarwick Academy. Each fall and spring they bring four classes to the counter. Look for differences in their Charms assignments on the very first visit.
+This is the development baseline for The Spell Shop. Launch Windows/SpellShop.exe from the extracted release. The original desktop shortcut still opens the earlier D drive copy.
 
-## Play on Windows
+[Game](#game) · [Rules](#rules) · [Content](#content) · [Assets](#assets) · [Development](#development) · [Open questions](#open-questions) · [Change log](#change-log)
 
-Open The Spell Shop desktop shortcut or D:\Unity\SpellShop\Builds\Windows\SpellShop.exe. Click to capture the mouse. Escape releases it.
+## Game
 
-1. Press E on the white letter or Q to see the current list. Read highlighted notes about loans. Press E to close.
-2. Open the red semester reference on the left with E or press F anywhere. Match the student's courses, professors and periods against both pages. Use the left and right arrows to turn pages. Press 1–4 to copy a numbered section to your clipboard or press the same key again to erase it. Close with E. The crystal on the right shows past purchases used this term.
-3. Turn around. Walk with WASD and run with Shift. Open Tab to check the clipboard and shelf map. Owned books stay off the list, shared texts appear once and packed books turn green. Press 1–6 on the clipboard to cross off a borrowed book or restore it. Use the department to start your search. Q, F and Tab switch directly between documents.
-4. Aim at a spine and read the title and any volume number. E takes it. Select with 1–6 and press R near its shelf to return it.
-5. Press E at the counter to submit. Rejected orders stay in your bag. Accepted orders save locally and open the next list. The current unfinished bag resets on exit. Press Enter after graduation to replay.
+Run an inherited magical bookshop. A student arrives with a timetable. Work out what their particular teachers require, check what the student already has, and fetch the right volumes from two floors of shelves. The interesting part is spotting the small differences between familiar orders.
 
-## Prototype data
+The campaign follows nine Briarwick students from Year 2 fall through Year 3 spring. Four semesters give 36 visits over 12 days. The school is planned for five years. This build plays two. Finish the book loop before adding wand fitting or potion kits.
 
-Start with the [class workshop](Docs/Class-Workshop.md) to compare courses and plan changes.
+## Rules
 
-[Curriculum Workshop](https://docs.google.com/spreadsheets/d/1D9VMbsNuj0O7nLOnp3-ZGTV-aSbksgSD2cWcJEEmFnc/edit) supplied the original titles. The playtest now uses 172 titles and 186 physical books. [Master Course Catalogue](https://docs.google.com/document/d/1Iq6NYLhaqbcJM8ggmCoTNLpCnO9ILl-wHrUOhc0D0sk/edit) guides the rules. Teachers, class schedules and reading lists are playtest examples. Books only. Earlier CSV files remain for reference.
+1. Take the class list at the counter with E or left-click. Q reopens it. L opens purchase history. Each student takes four classes, including a language.
+2. Open the catalogue with F. Match teacher, class and period. S and P sort by subject or professor. A/D turns pages. Keys 1–6 copy or erase a section. Each section assigns one primary text and up to two supplements.
+3. Tab opens the clipboard and map. Shared requirements count once. Previous purchases and family copies stay off the shopping list. Cross off temporary loans manually with 1–6. A loan lasts one visit. Mira’s family copy of *The Greenhouse Handbook* remains hers.
+4. Walk with WASD, run with Shift, jump with Space. E takes a book. Hold V to inspect it. Choose books with 1 or items with 2, then scroll to select. Carry seven books and ten items including the list. R returns the selected book near its shelf.
+5. Use E at the counter. Wrong quantities, duplicates, missing or incorrect titles, owned books and borrowed copies block checkout. Correct the stack and try again. Successful checkout clears the clipboard and adds purchased books to the student’s history.
+6. After three students the ledger flags volumes with two or fewer copies left. Enter opens the next day with five copies of each volume. At the final report Enter replays the campaign.
 
-Edit UTF-8 files in Assets/StreamingAssets or the built player's SpellShop_Data/StreamingAssets. Keep headers and column order. Avoid delimiters inside fields.
+Charlene’s three practice orders teach a single title, teacher-specific texts and volume selection, then prior ownership and a school loan. H opens help and Enter starts practice. N skips a lesson. T restores the campaign. F9 and Enter reset the game. Escape cancels reset or releases the mouse.
 
-- Catalogue.psv uses pipes so titles can include commas. Group by bay A–O, up to 32 books each. O01-1 is series O01, volume 1.
-- Courses.csv maps class IDs to departments and titles.
-- Sections.csv links a teacher and class to a primary text and up to two supplements. Reuse the section ID for students with identical requirements.
-- Visits.csv orders the ten terms. Names identify students. Assign four sections per visit and one to six distinct new books. For a loan, fill both borrowed and note. Use {book} to insert the title. A borrowed book is excluded for this visit only. The save stores completed visits and reconstructs ownership from this schedule. Change SaveKey in Shop.cs when replacing an active campaign.
+## Content
+
+Edit the four tables below. Their rows are the full playable catalogue, cast, orders and supply notes. Keep IDs and visit order stable because saved progress reconstructs ownership from them.
+
+| Source | What it controls |
+| --- | --- |
+| [Catalogue.psv](Assets/StreamingAssets/Catalogue.psv) | 186 titles in 15 departments, 200 volumes, 1,000 physical books. The pipe delimiter allows commas in titles. |
+| [Courses.csv](Assets/StreamingAssets/Courses.csv) | 73 courses and department assignments. |
+| [Sections.csv](Assets/StreamingAssets/Sections.csv) | 77 teaching sections, 20 teachers, reading lists and applicable years. Vale and Dusk can assign different books for the same class. |
+| [Visits.csv](Assets/StreamingAssets/Visits.csv) | 18 Year 1 history rows, then 36 playable visits. Keep the same nine students in order each term. |
+
+Returning students are Mira Finch, Oren Greaves, Sylvie Moss, Kit Hollow, Nell Brook, Pip Alder, Ivo Vale, Ada Wren and Bram West. Charlene has a separate practice draft. For a loan, fill both borrowed and note. Use `{book}` in the note to insert the title. A permanent family copy uses `Gift|volume ID|provenance` in the note with borrowed empty.
+
+[ShopData.cs](Assets/ShopData.cs) resolves orders, history, stock and checkout text. [Practice.cs](Assets/Practice.cs) handles practice and guidance. [Shop.cs](Assets/Shop.cs) handles interaction, interface and progress. [ShopValidation.cs](Assets/ShopValidation.cs) checks the four tables and roster before serving students.
+
+## Assets
+
+[Shop.unity](Assets/Shop.unity) is the entry scene. [Room.cs](Assets/Room.cs) and [Library.cs](Assets/Library.cs) build the counter hall, gallery and shelves. A–G and O are downstairs. H–N are upstairs. All departments are accessible. Keep every spine reachable.
+
+[Resources](Assets/Resources) contains Bindings.bytes, BookCloth.shader and ShopSurface.shader. Keep Unity metadata paired with each asset. [Bindings.cs](Tools/Bindings.cs) regenerates the illustrations from the catalogue. Run it only for intentional art changes on a working branch. It replaces the binding pack and writes a sample sheet under Builds.
+
+Art direction from the visual workshop is cozy semi-realism, an eclectic shop, varied publishers, subtle magic and warm heritage colors. The [creative register](https://docs.google.com/document/d/1jt5o16aTzW8Ja6p2gU6cGx_ekBEbE4m1YlIwMphoQuw/edit) favors recurring vignettes and grounded humor. Final dialogue and dedicated soundtrack files are [MISSING].
 
 ## Development
 
-Open the project in Unity 6000.0.62f1 and choose Spell Shop > Play in Editor. Use Spell Shop > Build Windows game to refresh the Windows player. The local build project is D:\Unity\SpellShop. Sync changed assets there before rebuilding. See [current design decisions](GAME_DESIGN.md). Run the rules tests from a Developer Command Prompt at the repository root.
+### Start here
 
-    csc /out:Orders.exe Assets\ShopData.cs Tests\Orders.cs
-    Orders.exe
+Work in the Source folder or the local SpellShop-Master checkout. Use Unity 6000.0.62f1. The Git tag v0.0.1-prealpha identifies the release. Start new work on a branch from this tag. Preserve the tested Windows folder as a reference.
 
-The -shopPreview player flag ignores saved progress, captures screenshots, checks shelf access and exits.
+- Run `./Tools/Check.ps1` from the project root on Windows. It builds the standalone C# tests using the .NET Framework compiler. Tests cover all visits, the tutorial, stock, teacher schedules, bindings, save recovery and nine invalid data cases.
+- For a full build, open Assets/Shop.unity and use **Spell Shop > Build Windows game**. Output goes to Builds/Windows. Use this route for asset, shader, scene, package or player setting changes.
+- For script and table changes only, run `./Tools/BuildPlayer.ps1 -Template ../Windows` from the extracted Source folder. In the local checkout the default template is Builds/VerifiedPlayer. Set -Editor to the Unity Editor directory if installed elsewhere. Use a fresh relative -Output path. This compiles the managed scripts against the existing Windows Mono player libraries. It does not rebake Unity assets.
+- Run the newly built SpellShop.exe with `-shopPreview -logFile preview.log` in its own writable folder. After it exits, run `./Tools/VerifyPreview.ps1 -Log <path-to-log>` from Source. The preview writes diagnostic screenshots, exercises a temporary save and ignores live progress.
+
+### Saves and compatibility
+
+[Progress.cs](Assets/Progress.cs) connects gameplay to [ShopSave.cs](Assets/ShopSave.cs). On Windows, extract the entire game to a writable folder. Keep the Saves directory beside SpellShop.exe. The first launch without a save reads prior BookTerm.v3 preferences when available. Subsequent saves use Saves/Books-v1.txt and an adjacent .bak file. The original preferences remain untouched. The editor uses its own persistent data directory.
+
+Keep the whole Saves folder when changing builds. Close the game before copying it. Run one player per folder at a time. If the main file is missing or fails structural validation, the game tries the backup. If both files fail validation, the game protects them from writes. A structurally valid file with an invalid individual draft can still lose that draft. Use the same student order and identifiers for compatible releases.
+
+### Verification boundary
+
+The release uses the tested Unity Windows player with a freshly compiled Assembly-CSharp.dll and all four checked tables. Unity Editor previously crashed during startup. The Windows player was tested independently. A fresh full Editor export and a manual start-to-finish playthrough remain unverified. The original D drive player and remote branches are unchanged.
+
+## Open questions
+
+| Decision | Working rule |
+| --- | --- |
+| Should the shop switch to the [185-volume pathway proposal](https://docs.google.com/spreadsheets/d/1q1TrjoJxaFCodcAQzHokfKUv8u_NhLBMGMDBb-UqC-o/edit)? | Keep the tested 200. The proposal assigns 128 by default and reserves 57 for teacher choices. A title mapping and migration are [MISSING]. |
+| Which courses enter the next campaign? | Preserve authored visits. Treat the [school plan](https://docs.google.com/spreadsheets/d/1XVHeRu996DBU7cZ_1N43x7aklUU_5Id9Rdg__mCfyr0/edit), [workshop](https://docs.google.com/spreadsheets/d/1D9VMbsNuj0O7nLOnp3-ZGTV-aSbksgSD2cWcJEEmFnc/edit) and [course shortlist](https://docs.google.com/document/d/1Iq6NYLhaqbcJM8ggmCoTNLpCnO9ILl-wHrUOhc0D0sk/edit) as planning sources. |
+| When should generated rushes, new notices and temporary rules enter play? | Test them separately with stable histories, teacher schedules and stock limits. The [walk-and-design notes](https://github.com/dylanjdraper-max/Spell_Shop_Game/blob/d6d06abccad4aafa8ef2c125958749eb15da41f3/Docs/Design/2026-12-29-walk-and-design.md) describe future work. |
+| Should merchant notes persist between customers? | Keep the current per-visit clipboard until decided. |
+
+## Change log
+
+**0.0.1 pre-alpha, 30 December 2026** · Separated file storage, save coordination and table validation from interaction code. Added portable saves with backup recovery. Added negative data tests, binding checks, save replay and player log verification. Preserved the four gameplay tables, scene and artwork from 5aa32c2. The packaged player passed 12 preview checks and reopened a practice save. All 37 disk checkpoints restored.
+
+**30 December 2026** · Matched the Unity project to the 4:10 p.m. session using Player-prev.log, ShopUpdate.log and PreviewUpdate.log. Preserved the tested scripts, scene, settings, illustrations, order tests and generator. Consolidated the original README and GAME_DESIGN into this guide. Older workshop documents remain in the source archive.
+
+Checked ShopData.Rows usage and excluded Books.csv, Curriculum.csv, Schools.csv, Students.csv and Wands.csv with their metadata. Removed the accidental local RushSource974 folder by owner request. Its generated campaign and preview changes are outside this baseline. The original working files, desktop player and remote branches remain unchanged.
+
+The rules suite completed 36 visits, 161 sales and 68 distinct volumes sold. The copied player loaded 200 bindings, passed three Charlene checks, restored the campaign, reported 1,000 accessible spines and restocked from 987 to 1,000. Runtime and editor scripts compiled separately. The full editor build still needs confirmation.

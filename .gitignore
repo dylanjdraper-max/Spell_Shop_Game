@@ -13,3 +13,5 @@
 *.pdb
 *.unitypackage
 .DS_Store
+
+/Saves/
