@@ -96,7 +96,7 @@ public partial class Shop
             if(Button(x+80,y+390,488,58,"Keep my campaign     /     Esc",true)) resetPrompt=false;
         }else{
             string[] names={"New Campaign","Continue Campaign","Development"};
-            string[] details={"Begin your first morning at the shop",save.Started?"Day "+(1+Mathf.Max(0,save.Served-(save.Closing?1:0))/3)+"     /     "+save.Served+" students served":"No campaign saved","All books unlocked    /    F1 opens developer tools"};
+            string[] details={"Begin your first morning at the shop",save.Started?"Day "+(1+Mathf.Max(0,save.Served-(save.Closing?1:0))/3)+"     /     "+save.Served+" students served":"No campaign saved","F1   Developer tools     /     F2   Architect Mode"};
             for(int i=0;i<3;i++){
                 float top=y+184+i*105;
                 bool disabled=(i==1&&!save.Started)||(i<2&&protectSave);
@@ -110,6 +110,6 @@ public partial class Shop
                 if(!disabled && GUI.Button(rect,"",GUIStyle.none)) Choose(i+1);
             }
         }
-        Text(x+25,y+513,598,45,protectSave?"Save protected. Check the Saves folder.":pending!=0?"Opening the shop...":"PRE-ALPHA     /     0.0.3",14,amber,true);
+        Text(x+25,y+513,598,45,protectSave?"Save protected. Check the Saves folder.":pending!=0?"Opening the shop...":"PRE-ALPHA     /     0.0.4",14,amber,true);
     }
 }

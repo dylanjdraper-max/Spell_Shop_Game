@@ -45,7 +45,7 @@ public partial class Shop : MonoBehaviour
     void Start()
     {
         preview=System.Environment.GetCommandLineArgs().Contains("-shopPreview");
-        Debug.Log("The Spell Shop 0.0.3 pre-alpha");
+        Debug.Log("The Spell Shop 0.0.4 pre-alpha");
         LoadProgress();
         Application.targetFrameRate=60;
         if(!preview){
@@ -83,7 +83,8 @@ public partial class Shop : MonoBehaviour
         pitch = 13.5f;
         Application.targetFrameRate=60;
         Library();
-        if(development) IndexObjects();
+        IndexObjects();
+        InitPlan();
         string draft=save.Draft;
         professorSort=save.ProfessorSort;
         string practiceDraft=save.Practice;
@@ -113,7 +114,7 @@ public partial class Shop : MonoBehaviour
     void ShowStudent()
     {
         RefreshCarry();
-        sign.transform.rotation=Quaternion.Euler(0,AtDesk?0:180,0);
+        sign.transform.localRotation=Quaternion.Euler(0,AtDesk?0:180,0);
         pupil.SetActive(!AtDesk && !data.Done);
         if(pupil.activeSelf) bell.Play();
         if(data.Done || data.Closing) return;
@@ -234,7 +235,7 @@ public partial class Shop : MonoBehaviour
     void LateUpdate()
     {
         if(stack==null) return;
-        stack.SetActive(page==null && !data.Done);
+        stack.SetActive(!architect && page==null && !data.Done);
         float sway=player.enabled?Mathf.Clamp01(player.velocity.magnitude/4):0;
         stack.transform.localPosition=new Vector3(Mathf.Min(.121f,.071f*eyes.aspect),
             -.038f-.0005f*data.Bag.Count+.002f*sway*Mathf.Sin(Time.time*10),.194f);
@@ -275,7 +276,7 @@ public partial class Shop : MonoBehaviour
 
     void Update()
     {
-        if(preview || Menus() || data==null) return;
+        if(preview || ArchitectInput() || Menus() || data==null) return;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD || SPELLSHOP_DEV
         if(Input.GetKeyDown(KeyCode.F12)){diagnostics=!diagnostics;return;}
         if(diagnostics) return;
@@ -402,15 +403,15 @@ public partial class Shop : MonoBehaviour
     {
         var seen=new HashSet<Vector2Int>();
         var queue=new Queue<Vector2Int>();
-        queue.Enqueue(new Vector2Int(0,floor==0?0:-59));
+        queue.Enqueue(floor==2?new Vector2Int(17,-63):new Vector2Int(0,floor==0?0:-59));
         var steps=new[]{Vector2Int.left,Vector2Int.right,Vector2Int.up,Vector2Int.down};
         while(queue.Count>0)
         {
             var cell=queue.Dequeue();
             if(seen.Contains(cell) || Mathf.Abs(cell.x)>40 || cell.y< -98 || cell.y>18) continue;
-            var foot=new Vector3(cell.x*.25f,Loft*floor,cell.y*.25f);
-            if(Mathf.Abs(foot.x+StairX)<1.56f && foot.z< -13.3f && foot.z> -22.3f) continue;
-            if(Mathf.Abs(foot.x-StairX)<1.56f && foot.z> -5.6f && foot.z<3.4f) continue;
+            var foot=new Vector3(cell.x*.25f,LevelHeight(floor),cell.y*.25f);
+            if(floor<2 && Mathf.Abs(foot.x+StairX)<1.56f && foot.z< -13.3f && foot.z> -22.3f) continue;
+            if(floor<2 && Mathf.Abs(foot.x-StairX)<1.56f && foot.z> -5.6f && foot.z<3.4f) continue;
             RaycastHit ground;
             if(!Physics.Raycast(foot+Vector3.up*.15f,Vector3.down,out ground,.25f) || ground.collider.name!="Floor") continue;
             if(Physics.CheckCapsule(foot+Vector3.up*.35f,foot+Vector3.up*1.5f,.3f)) continue;
@@ -670,6 +671,7 @@ public partial class Shop : MonoBehaviour
         Debug.Log("Next morning: "+(Preparing && !pupil.activeSelf && !sheet.activeSelf && data.Day==2));
         Debug.Log("Overnight restock: day "+data.Day+", shelves "+items.Values.Count(o=>o.activeSelf));
         CheckDevelopment();
+        CheckArchitect();
         Application.Quit();
     }
 
@@ -755,6 +757,7 @@ public partial class Shop : MonoBehaviour
         float mid=Screen.width/scale/2;
         float bottom=Screen.height/scale;
         GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
+        if(architect){ArchitectGUI(mid,bottom);return;}
         if(choosing || paused){Front(mid,bottom);return;}
         if(data==null) return;
         if(panel){DevPanel(mid,bottom);return;}

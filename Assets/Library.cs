@@ -6,6 +6,8 @@ public partial class Shop
 {
     // Local shelf fronts face +Z. The directory projects these same floor coordinates.
     Transform buildingBay;
+    readonly Transform[] shelfRoots=new Transform[16];
+    Vector3 ShelfCenter(int i){return shelfRoots[i].position;}
     static readonly Vector2[] bays={
         new Vector2(3.35f,-5.6f), new Vector2(-10.05f,1.85f), new Vector2(-10.05f,-4.1f),
         new Vector2(3.35f,-13.3f), new Vector2(-10.05f,-10.05f), new Vector2(10.05f,-9),
@@ -119,13 +121,13 @@ public partial class Shop
             float x=bays[i].x, z=bays[i].y, level=Upstairs(i)?Loft:0;
             if(RoundBay(i))
             {
-                buildingBay=new GameObject(data.Subjects[Subject(i)]).transform;
+                buildingBay=shelfRoots[i]=new GameObject(data.Subjects[Subject(i)]).transform;
                 Pillar(i,level);
                 buildingBay.position=Vector3.right*x;
                 buildingBay=null;
                 continue;
             }
-            buildingBay=new GameObject(data.Subjects[i]).transform;
+            buildingBay=shelfRoots[i]=new GameObject(data.Subjects[i]).transform;
             buildingBay.position=new Vector3(x,level,z);
             int offset=0;
             Part(x,level+1.25f,z,5.64f,2.5f,.27f,trim,"Shelf");
@@ -172,12 +174,12 @@ public partial class Shop
     {
         for(int i=0;i<bays.Length;i++)
         {
-            float level=Upstairs(i)?Loft:0;
+            float level=ShelfCenter(i).y>=Loft?Loft:0;
             if(Mathf.Abs(eyes.transform.position.y-level-1.55f)>1.2f) continue;
-            var sign=new Vector3(bays[i].x,level+2.46f,bays[i].y);
+            var sign=ShelfCenter(i)+Vector3.up*1.2f*shelfRoots[i].localScale.y;
             bool pillar=RoundBay(i);
             var front=pillar?Vector3.ProjectOnPlane(eyes.transform.position-sign,Vector3.up).normalized:
-                Quaternion.Euler(0,Facing(i),0)*Vector3.forward;
+                shelfRoots[i].forward;
             sign+=front*(pillar?1.52f:.38f);
             Vector3 delta=eyes.transform.position-sign;
             if(Vector3.Dot(delta,front)<.1f || delta.magnitude>6 || Physics.Linecast(eyes.transform.position,sign)) continue;
@@ -270,12 +272,13 @@ public partial class Shop
             int index=0;
             for(int i=0;i<bays.Length;i++)
             {
-                if(Upstairs(i)!=(floor==1)) continue;
-                float a=x+98-bays[i].x*6.25f,b=top+37-bays[i].y*7.05f;
+                if((ShelfCenter(i).y>=Loft)!=(floor==1)) continue;
+                float a=x+98-ShelfCenter(i).x*6.25f,b=top+37-ShelfCenter(i).z*7.05f;
                 if(!RoundBay(i))
                 {
-                    bool rear=Facing(i)==0;
-                    Fill(a-(rear?16:9),b-(rear?9:17),rear?32:18,rear?18:34,cloth[i]);
+
+                    var matrix=GUI.matrix; GUIUtility.RotateAroundPivot(shelfRoots[i].eulerAngles.y,new Vector2(a,b));
+                    Fill(a-16,b-9,32,18,cloth[i]);GUI.matrix=matrix;
                 }
                 else for(int dy=-10;dy<=10;dy++)
                 {

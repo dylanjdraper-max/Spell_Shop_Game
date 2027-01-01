@@ -1,3 +1,27 @@
+# The Spell Shop 0.0.4 | Architect Mode
+
+Open Builds/Playtest-0.0.4/SpellShop.exe and choose **3 Development**. Press **F2** in the world to edit. The campaign stays separate. F2 returns to a playable session with the changes in place. Esc closes tools or cancels a drag. Return to mode selection via the pause menu.
+
+### Edit a room
+
+1. Aim at a shelf or furnishing. Left click selects it. Hold and drag across the floor. The gold box frames the selection. Press Y before dragging to raise it. Press Y again to release the axis.
+2. Use R or Shift+R to rotate, X/Y/Z to constrain, + or - to resize, and G to change snapping. The grid uses quarter-unit steps. Hold Shift for fine movement. The mouse wheel moves a selection in perspective and zooms from above.
+3. Tab or right click opens the design desk. Object provides position, rotation, scale, finish, locking and reset controls. Click the finish name to cycle. For subject fixtures, cycle the destination bay then swap to move both shelves with their books. Check the routes after changing shelf sizes.
+4. Choose Catalogue and search for a piece. It appears at the center ray on the current floor. Ctrl+D duplicates and Delete removes an addition. The 21 required groups are protected. Duplicating a fixture creates a decorative counterpart. The stock, registration and gameplay actions stay with the original.
+5. Ctrl+Z undoes, Ctrl+Y redoes. History holds 48 changes in memory. F2 playtests. Re-enter the editor with F2 to keep working.
+
+### Views
+
+V cycles walking, free flight, overhead perspective and orthographic plan. WASD moves or pans. Q and E lower and raise the flying camera. Shift speeds movement. Use 1, 2 or 3 for floor isolation and I to toggle it. Tab opens the same controls under Camera.
+
+### Layouts and recovery
+
+Ctrl+S saves the current named design, initially Workshop. Use Tab > Layouts to save under another name, load, restore the original, check routes or set a default. JSON files live under Layouts next to the player. Saving a matching name replaces the draft and retains the last copy as .bak. Share a named JSON file to hand off a design. No campaign or inventory data is included. The default is a separate _Default.json snapshot loaded on the next Campaign or Development start. To revert, restore the original and set it as default again. If necessary, move _Default.json out of Layouts while the game is closed.
+
+Validation samples starting points, the three floor routes, landings, desk items, bed, sign and all 1,000 book spines. It cannot guarantee every object is collision-free. Inspect stairs, door clearances and sightlines before accepting a layout. Keep stock on the two sales floors. The directory follows subject locations. Custom additions do not redraw the underlying building plan. The original structure, counter, roof and floor openings are fixed. Added stairs require open space above. Extra merchandise displays are scenery, and light fixtures use the current graybox rendering.
+
+F1 scenarios include a copy of the layout. Loading a scenario replaces the session design. Save your work separately before changing modes. The 0.0.3 instructions below describe the original implementation. The new build keeps the same campaign format.
+
 # The Spell Shop 0.0.3 | Books pre-alpha
 
 Launch the Windows player in `Builds/Playtest-0.0.3`. The 0.0.2 playtest remains separate. The three menu choices support mouse clicks and number keys. Escape closes a document first, then opens Pause. Return to mode selection from Pause. Starting over requires confirmation when a campaign exists. F9 then Enter resets the campaign.

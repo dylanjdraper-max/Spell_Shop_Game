@@ -7,7 +7,7 @@ public partial class Shop
 {
     bool flying, inspect;
     int toolTab,term,studentIndex,quantity,subjectIndex,slot,objectIndex;
-    string feedback="Choose a visit or change the shop. F1 returns to play.";
+    string feedback="F1 returns to play. Press F2 there to design the shop.";
     readonly List<Transform> props=new List<Transform>();
     PoseData[] originals;
     [System.Serializable] class PoseData {
@@ -23,6 +23,7 @@ public partial class Shop
         public Vector3 location;
         public float yaw,pitch;
         public PoseData[] layout;
+        public string design;
     }
 
     void IndexObjects(){
@@ -95,7 +96,7 @@ public partial class Shop
             if(write){
                 var file=new Scenario{pennant=save.Pennant,served=data.Served,closing=data.Closing,prep=morning,amount=quantity,
                     sold=data.TodayCopies(),order=data.TestOrder,locked=data.LockedSubjects.ToArray(),location=transform.position,yaw=yaw,pitch=pitch,
-                    layout=Layout(),flight=flying,draft=data.Closing || data.Done?"":data.Snapshot(copied,crossed)};
+                    design=CapturePlan(),layout=Layout(),flight=flying,draft=data.Closing || data.Done?"":data.Snapshot(copied,crossed)};
                 System.IO.Directory.CreateDirectory(Path.GetDirectoryName(path));
                 File.WriteAllText(path+".tmp",JsonUtility.ToJson(file,true));
                 if(File.Exists(path)) File.Replace(path+".tmp",path,path+".bak");
@@ -114,7 +115,9 @@ public partial class Shop
                 ReplaceVisit(next,file.prep);
                 copied.UnionWith(c);crossed.UnionWith(x);
                 if(!data.Done) notes=data.Checklist(copied);
-                for(int i=0;i<props.Count;i++) file.layout[i].Apply(props[i]);
+                if(!string.IsNullOrEmpty(file.design)) ApplyPlan(file.design);
+                else {ApplyPlan(originalPlan);for(int i=0;i<props.Count;i++) file.layout[i].Apply(props[i]);}
+                ForgetHistory();
                 ReturnToFloor(file.location,file.yaw,file.pitch);
                 if(file.flight) Fly(true);
                 quantity=file.amount;term=Mathf.Min(5,data.Served/9);studentIndex=data.Served%9;
@@ -124,7 +127,7 @@ public partial class Shop
     }
     void DevHud(float mid,float bottom){
         Fill(14,bottom-205,240,34,ink);
-        Text(14,bottom-205,240,34,"F1   /   DEVELOPMENT"+(flying?"   /   FLY":""),14,amber,true);
+        Text(14,bottom-205,240,34,"F1 Tools    F2 Architect"+(flying?"   /   FLY":""),14,amber,true);
         if(!inspect) return;
         RaycastHit hit;
         string info="Player   "+transform.position.ToString("F2");
@@ -203,6 +206,7 @@ public partial class Shop
                     for(int k=0;k<3;k++) foreach(int side in new[]{-1,1}){
                         string action=new[]{"Move","Rotate","Size"}[k];
                         if(Button(x+55+k*295+(side+1)*70,row,134,46,action+(side>0?" +":" -"))){
+                            Remember();
                             if(k==0)t.position+=axis*side*.2f;
                             if(k==1)t.Rotate(axis,side*15,Space.World);
                             if(k==2)t.localScale=Vector3.Max(Vector3.one*.2f,Vector3.Min(Vector3.one*4,t.localScale+axis*side*.1f));
@@ -210,7 +214,7 @@ public partial class Shop
                     }
                 }
                 Text(x+477,y,460,50,"Position   "+t.position.ToString("F2"),16);
-                if(Action(6,"Reset selected object")) originals[objectIndex].Apply(t);
+                if(Action(6,"Reset selected object")){Remember(); originals[objectIndex].Apply(t);}
                 Text(x,y+297,943,49,"Rotation  "+t.eulerAngles.ToString("F0")+"     /     Scale  "+t.localScale.ToString("F1"),16);
             }
         }else{

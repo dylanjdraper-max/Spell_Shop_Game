@@ -5,7 +5,7 @@ public partial class Shop
 {
     void CheckDevelopment(){
         development=true;
-        IndexObjects();
+
         Debug.Log("Editable groups: "+props.Count);
         term=5;studentIndex=8;quantity=9;Spawn(false);
         bool ok=data.Served==53 && data.TestOrder.Length==9 && data.Books.All(data.Unlocked);
