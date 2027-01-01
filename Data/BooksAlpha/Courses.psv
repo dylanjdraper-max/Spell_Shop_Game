@@ -1,0 +1,121 @@
+id|subject|title|enrollment|firstTerm|lastTerm|prerequisite|languagePath|description
+A1|Astronomy|Introduction to Astronomy|Required|1|1|||The structure of the heavens, celestial bodies and fundamental astronomical observation.
+A2|Astronomy|Stars and Moons|Required|3|3|A1||The varieties, characteristics, behavior and relationships of stars and moons.
+A3|Astronomy|Mapping the Moving Heavens|Elective|5|6|A2||Celestial chartmaking that accounts for changing stellar positions and constellations.
+A4|Astronomy|Beyond the Known Heavens|Elective|7|8|A2||Exploring uncharted celestial regions and the limits of astronomical observation.
+B1|Charms / Daily Magic|Introduction to Charms|Required|1|1|||Casting, maintaining and dismissing everyday charms with precision and reliability.
+B2|Charms / Daily Magic|Magic in Everyday Life|Required|3|3|B1||Practical magical solutions to ordinary problems at home, at school and in public.
+B3|Charms / Daily Magic|Hearth Magic|Elective|4|10|B2||Enchanted fireplaces, self-warming rooms, lighting and household comforts.
+B4|Charms / Daily Magic|The Art of Undoing|Elective|4|10|B2||Breaking misplaced charms, untangling enchantments and correcting accidental magic.
+B5|Charms / Daily Magic|The Self-Keeping House|Elective|6|10|B3||Animating and coordinating household implements to perform domestic chores.
+B6|Charms / Daily Magic|Finding What Is Lost|Elective|6|10|B4||Recovering misplaced belongings through seeking charms, sympathetic connections and magical traces.
+B7|Charms / Daily Magic|Glamours and Disguises|Elective|7|10|B2||Temporarily altering outward appearance without physically transforming the subject.
+C1|Defence and Counter Magic|Introduction to Counter Magic|Required|1|1|||Recognizing hostile and accidental magic and learning fundamental defensive responses.
+C2|Defence and Counter Magic|Shieldcraft|Required|4|4|C1||Conjuring and maintaining magical barriers against spells and supernatural forces.
+C3|Defence and Counter Magic|Hexes, Jinxes and Curses|Elective|5|10|C2||Distinguishing forms of harmful magic, their symptoms, characteristics and countermeasures.
+C4|Defence and Counter Magic|The Art of Warding|Elective|5|10|C2||Establishing protective boundaries around people, possessions and vulnerable places.
+C5|Defence and Counter Magic|Spellbreaking|Elective|6|10|C3||Identifying the structure of active spells and dismantling them.
+C6|Defence and Counter Magic|Cursed Objects|Elective|7|10|C4||Identifying, understanding and containing dangerous cursed possessions.
+C7|Defence and Counter Magic|The Bewitched Mind|Elective|8|10|C5||Recognizing and resisting supernatural compulsions, deception and memory interference.
+D1|Herbology|Growing Arts|Elective|3|10|||Foundational practical plant care, planting and safe handling
+D2|Herbology|Field Herbology|Elective|4|10|D1||Wild plant identification, habitats and specimen fieldwork
+D3|Herbology|Nocturnal Botany|Elective|5|10|D2||Night-growing and darkness-adapted flora
+D4|Herbology|Alchemical Herbology|Elective|5|10|D1||Growing, identifying and harvesting botanical potion ingredients
+D5|Herbology|The Fourfold Harvest|Elective|6|10|D1||Seasonal crop planning, harvesting and food production
+D6|Herbology|The Language of Plants|Elective|7|10|D3||Plant signaling, responsiveness and communication
+E1|History of Magic|The First Age of Magic|Elective|3|10|||Earliest magical societies and emergence of magical practice
+E2|History of Magic|Before the Wand|Elective|4|10|E1||Pre-wand spellcasting tools, methods and transmission of techniques
+E3|History of Magic|Guilds, Crowns, and Councils|Elective|5|10|E1||Professional guilds, monarchies, councils and political institutions
+E4|History of Magic|The Making of the Modern World|Elective|7|10|E3||Historical transformations shaping contemporary magical society
+F1|Potions|Introduction to Alchemy|Required|2|2|||Introductory theory, terminology, safety and basic substance classification.
+F2|Potions|The Brewing Arts|Required|4|4|F1||Hands-on execution of established recipes, workflow and consistent results.
+F3|Potions|The Art of Extraction|Elective|5|10|F2||Recovering desired magical constituents from solid or complex raw materials.
+F4|Potions|Domestic Alchemy|Elective|5|10|F2||Preparing useful household mixtures for cleaning, maintenance and daily living.
+F5|Potions|The Reactive Arts|Elective|6|10|F3||Ingredient interactions, reaction pathways and interpreting reaction evidence.
+F6|Potions|Alchemical Remedies|Elective|7|10|F3||Formulating and preparing restorative substances; not diagnosis or patient treatment.
+F7|Potions|Experimental Alchemy|Elective|8|10|F5||Controlled laboratory experimentation, testing hypotheses and validating results.
+G1|Transfiguration|Introduction to Transfiguration|Required|2|2|||foundational terminology, safe spellwork and simple transformations. Earlier Year 1 proposal not finalized.
+G2|Transfiguration|Shape and Substance|Required|5|5|G1||Distinguishing changes to outward form from changes to underlying material.
+G3|Transfiguration|Restoration and Reversal|Elective|6|10|G2||Intentional restoration of an altered subject to its original state.
+G4|Transfiguration|Material Transfiguration|Elective|6|10|G2||Converting one physical material into another.
+G5|Transfiguration|The Living Form|Elective|6|10|G2||Foundational anatomy and safe principles for transforming living organisms.
+G6|Transfiguration|The Altered Self|Elective|8|10|G5||Self-directed transformation, control and safe restoration.
+G7|Transfiguration|The Boundaries of Transformation|Elective|9|10|G4||Limits, constraints and ethical boundaries of transformative magic.
+H1|Rune Magic / Enchanting|Introduction to Runes|Elective|3|10|||Foundational runic literacy, basic symbols and safe introductory inscription. Earlier year proposal not finalized.
+H2|Rune Magic / Enchanting|Introduction to Enchanting|Elective|3|10|||Foundations of embedding persistent magical properties into objects. Earlier year proposal not finalized.
+H3|Rune Magic / Enchanting|Runic Composition|Elective|4|10|H1||Constructing functional multi-rune inscriptions for a specified purpose.
+H4|Rune Magic / Enchanting|The Artificer's Workshop|Elective|4|10|H2||Hands-on construction and assembly of enchanted artifacts.
+H5|Rune Magic / Enchanting|Runic Architecture|Elective|6|10|H3||Integrating inscriptions into buildings and structural systems.
+H6|Rune Magic / Enchanting|Conditional Sorcery|Elective|7|10|H4||Designing magical effects that activate under defined circumstances.
+I1|Astromancy / Astrology|Introduction to Astromancy|Elective|4|10|A2||Broad survey of celestial magic, astrology and divination, their capabilities and limitations; foundation rather than specialist practice.
+I2|Astromancy / Astrology|Natal Astrology|Elective|5|10|I1||Interpreting birth charts and individual celestial circumstances using established chartwork.
+I3|Astromancy / Astrology|The Tarot|Elective|5|10|I1||Dedicated card-reading practice: spreads, arcana, interpretation and reconciliation of conflicting cards.
+I4|Astromancy / Astrology|Scrying|Elective|6|10|I1||Practicing visionary divination using reflective or other appropriate mediums; interpretation and verification of impressions.
+I5|Astromancy / Astrology|The Ethics of Foreknowledge|Elective|8|10|I1||Responsibilities, consent, discretion and consequences when sharing or acting on predictive information.
+J1|Magical Creatures|Introduction to Magical Creatures|Elective|3|10|||Identifying, classifying and understanding the extraordinary animals of the magical world.
+J2|Magical Creatures|Beastkeeping|Elective|4|10|J1||Feeding, housing, handling and everyday care of domesticated magical animals.
+J3|Magical Creatures|Tracks, Trails and Traces|Elective|4|10|J1||Identifying magical wildlife through tracks, remains and magical signatures.
+J4|Magical Creatures|Eggs, Nests and Hatchlings|Elective|5|10|J2||Extraordinary reproductive habits and development of magical animals.
+J5|Magical Creatures|Dragonology|Elective|6|10|J2||Dragon varieties, physiology, behavior and natural habitats.
+J6|Magical Creatures|Dangerous Beasts|Elective|7|10|J3||Recognizing hazardous species, understanding behavior and safe observation.
+K1|Healing Magic|Introduction to Healing Magic|Elective|3|10|||Fundamental restorative spells, magical medicine and the responsibilities of healers.
+K2|Healing Magic|Anatomy for Healers|Elective|4|10|K1||The structure of the body and its interaction with magical forces.
+K3|Healing Magic|Magical Diagnosis|Elective|5|10|K2||Identifying fictional illnesses, injuries and magical disturbances with specialized magical instruments and spells.
+K4|Healing Magic|Curse Afflictions|Elective|6|10|K3||Treating the lasting physical consequences of curses and harmful enchantments.
+L1|Spirit Studies|Introduction to Spirit Studies|Elective|3|10|||Classifying spiritual entities and understanding relationships with the physical world.
+L2|Spirit Studies|Ghosts and Apparitions|Elective|4|10|L1||Spectral manifestations, characteristics and relationships with the living.
+L3|Spirit Studies|Introduction to Summoning|Elective|5|10|L1||Principles of inviting spiritual entities into communication or manifestation.
+L4|Spirit Studies|The Art of Spirit Communication|Elective|5|10|L2||Traditional methods of exchanging information with nonphysical entities.
+L5|Spirit Studies|Pacts and Covenants|Elective|7|10|L3||The symbolism, nature and consequences of agreements between spellcasters and spiritual beings.
+M1|Elemental Magic|Elemental Equilibrium|Required|2|2|||The balance between elemental forces within natural environments and magical systems.
+M2|Elemental Magic|When Elements Collide|Required|5|5|M1||Interactions, conflicts and unexpected effects when elements meet.
+M3|Elemental Magic|The Art of Earthshaping|Elective|6|10|M2||Reshaping stone, terrain and natural formations through earth magic.
+M4|Elemental Magic|Windweaving|Elective|6|10|M2||Precisely directing, shaping and sustaining currents of air.
+M5|Elemental Magic|The Everlasting Flame|Elective|6|10|M2||Enchanted fires capable of sustaining themselves under extraordinary conditions.
+M6|Elemental Magic|Raincalling|Elective|6|10|M2||Influencing rainfall, precipitation and atmospheric water through elemental magic.
+M7|Elemental Magic|The Watershaper's Art|Elective|7|10|M6||Creating intricate, sustained forms from flowing water.
+M8|Elemental Magic|The Elementalist's Art|Elective|9|10|M2||Coordinating multiple elements within one magical application.
+N1|Magical Geology|Introduction to Magical Geology|Elective|3|10|||Identifying geological formations, minerals and the earth's natural magical properties.
+N2|Magical Geology|Geological Fieldcraft|Elective|4|10|N1||Exploring magical landscapes, locating deposits and documenting extraordinary formations.
+N3|Magical Geology|Crystals and Gemstones|Elective|4|10|N1||Crystalline structures, precious stones and their distinctive magical properties.
+N4|Magical Geology|Ley Lines and Magical Currents|Elective|6|10|N2||Naturally occurring pathways of magical energy and their relationship to geological features.
+EL1|Magical Languages|Introduction to Elvish|Language|1|1||EL|Foundational vocabulary, pronunciation and everyday Elvish expressions.
+EL2|Magical Languages|Elvish Script|Language|2|2|EL1|EL|Reading and writing traditional and contemporary Elvish lettering.
+EL3|Magical Languages|Elvish Grammar and Composition|Language|3|3|EL2|EL|Sentence structure and accurate written expression.
+EL4|Magical Languages|Conversational Elvish|Language|4|4|EL3|EL|Fluency in practical discussions and everyday encounters.
+EL5|Magical Languages|Elvish Names and Lineages|Language|5|5|EL4|EL|Naming conventions, ancestral titles and their linguistic significance.
+EL6|Magical Languages|Elvish Poetry and Verse|Language|6|6|EL5|EL|Reading and interpreting poetic traditions and literary expression.
+EL7|Magical Languages|The Speech of the Court|Language|7|7|EL6|EL|Formal Elvish language, ceremonial expressions and diplomatic etiquette.
+EL8|Magical Languages|Elvish Folklore|Language|8|8|EL7|EL|Traditional tales, myths and oral histories in their original language.
+EL9|Magical Languages|The Art of Elvish Translation|Language|9|9|EL8|EL|Translating texts while preserving idiom, cultural meaning and literary nuance.
+EL10|Magical Languages|Elvish Literature|Language|10|10|EL9|EL|Significant fictional, historical and scholarly works in their original language.
+DW1|Magical Languages|Introduction to Dwarvish|Language|1|1||DW|Foundational vocabulary, pronunciation and everyday Dwarvish expressions.
+DW2|Magical Languages|Dwarvish Script|Language|2|2|DW1|DW|Reading and writing Dwarvish characters and orthographic conventions.
+DW3|Magical Languages|Dwarvish Grammar and Composition|Language|3|3|DW2|DW|Sentence structure and accurate written expression.
+DW4|Magical Languages|Conversational Dwarvish|Language|4|4|DW3|DW|Fluency in ordinary conversation and practical communication.
+DW5|Magical Languages|Words of Stone and Steel|Language|5|5|DW4|DW|Specialized vocabulary of craftsmanship, geology and material culture.
+DW6|Magical Languages|Dwarvish Inscriptions|Language|6|6|DW5|DW|Reading historical inscriptions, commemorative monuments and engraved texts.
+DW7|Magical Languages|Dwarvish Trade and Diplomacy|Language|7|7|DW6|DW|Commercial negotiations, agreements and formal exchanges.
+DW8|Magical Languages|The Songs of the Deep|Language|8|8|DW7|DW|Reading narrative verse, historical songs and oral traditions.
+DW9|Magical Languages|Dwarvish Chronicles|Language|9|9|DW8|DW|Historical accounts, genealogies and records in Dwarvish.
+DW10|Magical Languages|The Art of Dwarvish Translation|Language|10|10|DW9|DW|Translating texts while accounting for cultural and contextual meaning.
+FA1|Magical Languages|Introduction to Faerie|Language|1|1||FA|Foundational vocabulary, pronunciation and everyday communication.
+FA2|Magical Languages|Faerie Script|Language|2|2|FA1|FA|Reading and writing traditional Faerie characters and symbolic conventions.
+FA3|Magical Languages|Faerie Grammar and Composition|Language|3|3|FA2|FA|Linguistic structure and written expression.
+FA4|Magical Languages|Conversational Faerie|Language|4|4|FA3|FA|Practical communication and conversational conventions.
+FA5|Magical Languages|The Language of Names|Language|5|5|FA4|FA|Names, titles and their potential magical significance.
+FA6|Magical Languages|The Language of Bargains|Language|6|6|FA5|FA|Interpreting promises, agreements and obligations expressed in Faerie.
+FA7|Magical Languages|Words of Courtesy|Language|7|7|FA6|FA|Linguistic subtleties of hospitality, formal encounters and etiquette.
+FA8|Magical Languages|Faerie Riddles|Language|8|8|FA7|FA|Interpreting riddles, wordplay, ambiguity and indirect expression.
+FA9|Magical Languages|Faerie Folklore and Verse|Language|9|9|FA8|FA|Traditional stories, poems and supernatural legends in their original language.
+FA10|Magical Languages|The Art of Faerie Translation|Language|10|10|FA9|FA|Translating expressions whose literal wording differs from their intended meaning.
+CD1|Magical Languages|Introduction to Celestial and Demonic Languages|Language|1|1||CD|Fundamentals of both spiritual language traditions and their historical relationships.
+CD2|Magical Languages|Celestial Script|Language|2|2|CD1|CD|Reading and writing Celestial characters and symbolic conventions.
+CD3|Magical Languages|Demonic Script|Language|3|3|CD2|CD|Reading and writing Demonic characters and symbolic conventions.
+CD4|Magical Languages|Celestial Grammar|Language|4|4|CD3|CD|Structural understanding and accurate expression in Celestial languages.
+CD5|Magical Languages|Demonic Grammar|Language|5|5|CD4|CD|Demonic sentence structure, conventions and contextual meanings.
+CD6|Magical Languages|Celestial Conversation|Language|6|6|CD5|CD|Communication appropriate to encounters with Celestial beings.
+CD7|Magical Languages|Demonic Conversation|Language|7|7|CD6|CD|Communication appropriate to encounters with Demonic entities.
+CD8|Magical Languages|Celestial Hymns and Liturgies|Language|8|8|CD7|CD|Ceremonial texts, sacred literature and traditional expressions in Celestial languages.
+CD9|Magical Languages|Infernal Contracts|Language|9|9|CD8|CD|Interpreting the language of supernatural agreements and obligations.
+CD10|Magical Languages|Translation Across the Veil|Language|10|10|CD9|CD|Translating both spiritual language traditions into ordinary languages and comparing their conventions.
