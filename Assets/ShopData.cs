@@ -44,7 +44,21 @@ public partial class ShopData
     }
     readonly Dictionary<string,int> access=new Dictionary<string,int>();
     public int Year {get{return (int.Parse(Students[Math.Max(0,Served-(Closing || Done?1:0))][1])+1)/2;}}
-    public bool Unlocked(string id){return Practicing || (access.ContainsKey(id) && access[id]<=Year);}
+    public readonly HashSet<string> LockedSubjects=new HashSet<string>();
+    public bool Development;
+    public string[] TestOrder;
+    public void Restock(){if(Development) sales.Clear();}
+    public string[] TodayCopies(){return sales.SelectMany(p=>Enumerable.Repeat(p.Key,p.Value)).ToArray();}
+    public void RestoreCopies(string[] ids){
+        if(!Development || ids.Any(id=>!Stock.ContainsKey(id)) || ids.GroupBy(id=>id).Any(g=>g.Count()>Copies)) throw new InvalidDataException();
+        sales.Clear();
+        foreach(var id in ids) sales[id]=SoldToday(id)+1;
+    }
+    public void EmptyHands(){
+        if(!Development) return;
+        ClearOrder(); carried.Clear();
+    }
+    public bool Unlocked(string id){return Development ? Stock.ContainsKey(id) && !LockedSubjects.Contains(Stock[id][2]) : Practicing || (access.ContainsKey(id) && access[id]<=Year);}
     public const string ClassList="Class list";
     readonly List<string> carried=new List<string>();
     public int ItemCount {get{return carried.Count;}}
@@ -219,6 +233,7 @@ public partial class ShopData
     }
     public List<string> Required(string[] student)
     {
+        if(Development && TestOrder!=null && !Done && student==Student) return TestOrder.ToList();
         return Classes(student).SelectMany(Reading).Distinct().Except(owned[student[0]]).Where(id=>id!=student[6]).ToList();
     }
     readonly Dictionary<string,Dictionary<string,string>> gifts=new Dictionary<string,Dictionary<string,string>>();
@@ -318,6 +333,7 @@ public partial class ShopData
     {
         var order=Required(Student);
         Distributed.Add(order.ToArray());
+        TestOrder=null;
         foreach(string id in order) sales[id]=SoldToday(id)+1;
         owned[Student[0]].UnionWith(order);
         Served++;

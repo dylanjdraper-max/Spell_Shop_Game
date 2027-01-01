@@ -3,7 +3,7 @@
 param(
     [switch]$Development,
     [string]$Template = 'Builds\VerifiedPlayer',
-    [string]$Output = 'Builds\Windows-0.0.2',
+    [string]$Output = 'Builds\Playtest-0.0.3',
     [string]$Editor = 'D:\Unity\6000.0.62f1\Editor'
 )
 $ErrorActionPreference = 'Stop'

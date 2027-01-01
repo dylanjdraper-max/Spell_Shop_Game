@@ -5,7 +5,15 @@ $lines=Get-Content -LiteralPath $Log
 $failures=$lines | Where-Object {$_ -match 'Exception|: False|Pickup failed|Crash!!!|Cannot save|Error:'}
 if ($failures) { throw ($failures -join [Environment]::NewLine) }
 $checks=@(
-    'The Spell Shop 0.0.2 pre-alpha'
+    'The Spell Shop 0.0.3 pre-alpha'
+    'Scenario restored: True'
+    'Subject lock: True'
+    'Phase and flight: True'
+    'Home Bed: True'
+    'Home Register: True'
+    'Home Calendar: True'
+    'Home Letter: True'
+    'Home Compendium: True'
     'Illustrated bindings loaded: 200'
     'Save and recovery check: True'
     'Morning sign: True'
@@ -24,6 +32,7 @@ $checks=@(
     'Overnight restock: day 2, shelves 95'
 )
 if (@($lines | Where-Object {$_ -eq 'Stair traversal: True'}).Count -ne 4) { throw 'Check both staircases.' }
+if (@($lines | Where-Object {$_ -match '^Spiral leg [01]: True'}).Count -ne 2) {throw 'Check spiral staircase.'}
 foreach ($check in $checks) {
     if ($lines -notcontains $check) { throw "Missing preview checkpoint $check" }
 }

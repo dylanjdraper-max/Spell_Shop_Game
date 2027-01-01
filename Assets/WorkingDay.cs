@@ -21,7 +21,7 @@ public partial class Shop
     AudioSource bell;
     readonly List<GameObject> pile=new List<GameObject>();
     int record, volume, selected;
-    bool NearCounter {get{return Mathf.Abs(transform.position.x)<2.4f && Mathf.Abs(transform.position.z-2.5f)<3.1f;}}
+    bool NearCounter {get{return transform.position.y<3 && Mathf.Abs(transform.position.x)<2.4f && Mathf.Abs(transform.position.z-2.5f)<3.1f;}}
 
     readonly Dictionary<string,GameObject> seals=new Dictionary<string,GameObject>();
     void SyncSeals()
@@ -36,6 +36,7 @@ public partial class Shop
                     .36f,.3f,"493237","Sealed");
                 seal.transform.rotation=items[CopyKey(id,2)].transform.rotation;
                 seal.GetComponent<Collider>().enabled=false;
+                seal.transform.SetParent(first.parent,true);
                 seals.Add(id,seal);
             }
             seal.SetActive(!data.Unlocked(id));
@@ -51,15 +52,23 @@ public partial class Shop
             Part(x,1.35f,4.49f,1.08f,.13f,.06f,gold);
             Part(x,1.28f,4.42f,.21f,.26f,.1f,oak);
         }
-        Part(-4.6f,.5f,2.5f,3.4f,1,1.1f,trim,"Desk");
-        Part(-4.6f,1,2.5f,3.55f,.09f,1.2f,oak,"Desk");
-        Part(-5.6f,1.14f,2.25f,.72f,.18f,.55f,teal,"Compendium");
-        Part(-4.6f,1.09f,2.25f,.64f,.09f,.5f,cream,"Letter");
-        Part(-3.6f,1.14f,2.25f,.72f,.18f,.55f,"812F43","Review");
-        Part(-4.6f,1.25f,3.4f,3.6f,2.5f,.1f,trim,"Partition");
-        Part(-6.36f,1.25f,1.6f,.1f,2.5f,3.6f,trim,"Partition");
-        sign=Part(-4.6f,1.65f,3.25f,1.4f,.53f,.1f,teal,"Shop sign");
-        Part(-4.6f,1.65f,3.19f,1.31f,.45f,.02f,"8B3232","",PrimitiveType.Cube,sign.transform);
+        Group("Entrance");
+        Part(0,1.44f,-24.64f,2.95f,2.88f,.26f,trim,"Front door");
+        foreach(int side in new[]{-1,1}){
+            float x=side*.67f;
+            Part(x,1.38f,-24.48f,1.29f,2.72f,.14f,teal,"Front door");
+            Part(x,1.93f,-24.38f,1.08f,1.28f,.07f,"6194A400");
+            Part(x,1.93f,-24.32f,.045f,1.28f,.05f,gold);
+            Part(x,2.06f,-24.32f,1.1f,.05f,.05f,gold);
+            Part(x,.67f,-24.38f,1.08f,.91f,.07f,trim);
+            Part(side*.18f,1.14f,-24.27f,.14f,.14f,.14f,gold,"",ball);
+            Part(side*.28f,2.01f,-24.22f,.028f,.88f,.028f,gold).transform.Rotate(0,0,side*32);
+        }
+        sign=Part(0,1.64f,-24.17f,1.36f,.53f,.1f,teal,"Shop sign");
+        Part(0,1.64f,-24.105f,1.32f,.49f,.025f,"993443","",PrimitiveType.Cube,sign.transform);
+        foreach(int side in new[]{-1,1})
+            Part(0,1.64f+side*.19f,-24.08f,1.21f,.021f,.02f,gold,"",PrimitiveType.Cube,sign.transform);
+        buildingBay=null;
         if(FindFirstObjectByType<AudioListener>()==null) eyes.gameObject.AddComponent<AudioListener>();
         bell=gameObject.AddComponent<AudioSource>();
         var samples=new float[22050];
@@ -74,24 +83,23 @@ public partial class Shop
     void Morning()
     {
         morning=true;
-        MoveTo(new Vector3(-4.6f,1,.42f),0,0);
+        flying=false;
+        MoveTo(bedside,-64,11);
         ShowStudent();
         Tell("Morning   /   E on the red sign to open. Read the letter or teal book first if you like.");
     }
 
     void DeskAction()
     {
-        if(data.Closing){
-            if(target=="Review" || target=="Desk"){page="Report";record=data.Served-1;}
-            return;
-        }
-        if(target=="Shop sign"){
+        if(target=="Bed" && data.Closing){page="Report"; record=data.Served-1;return;}
+        if(target=="Shop sign" && Preparing){
             morning=false;
             ShowStudent();
             SaveDraft();
-            Tell("Open   /   "+data.Student[0]+" is waiting at the counter to your right.");
+            Tell("Open   /   "+data.Student[0]+" is waiting across the hall.");
+            return;
         }
-        if(target=="Letter" || target=="Compendium"){
+        if(new[]{"Letter","Compendium","Register","Calendar"}.Contains(target)){
             page=target; record=Mathf.Max(0,data.Served-1); volume=0;
         }
     }
@@ -115,7 +123,7 @@ public partial class Shop
         if(lesson!=data.Lesson) ResetPractice();
         else if(previous!=data.Served){
             ResetCounter();
-            if(data.Closing) Tell("Thank you!   /   Closed. Read the red ledger at the desk left of the counter.");
+            if(data.Closing) Tell("Thank you!   /   Evening. Return upstairs to sleep.");
         }
     }
 
@@ -129,9 +137,19 @@ public partial class Shop
         if(morning) Morning();
     }
 
+    string recordParent;
     bool OfficeInput()
     {
         bool exit=Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.E);
+        if(page=="Register" || page=="Calendar"){
+            if(page=="Calendar" && Input.GetKeyDown(KeyCode.P)){
+                save.Pennant=(save.Pennant+1)%((development?6:data.Served/9)+1);
+                DisplayAward(); Persist();
+            }
+            if(exit) page=null;
+            if(page=="Register" && data.Served>0 && Input.GetKeyDown(KeyCode.L)){recordParent=page;page="Records";}
+            return true;
+        }
         if(page=="Stack"){
             if(exit || Input.GetKeyDown(KeyCode.C)) page=null;
             else if(data.Counter.Count>0){
@@ -145,14 +163,15 @@ public partial class Shop
             return true;
         }
         if(page=="Report"){
-            if(Input.GetKeyDown(KeyCode.L)){page="Records";return true;}
-            if(exit || Input.GetKeyDown(KeyCode.Return)){
+            if(Input.GetKeyDown(KeyCode.L)){recordParent=page;page="Records";return true;}
+            if(exit) page=null;
+            if(Input.GetKeyDown(KeyCode.Return)){
                 FinishReview();
             }
             return true;
         }
         if(page=="Records"){
-            if(exit || Input.GetKeyDown(KeyCode.L)) page=data.Closing?"Report":"Compendium";
+            if(exit || Input.GetKeyDown(KeyCode.L)) page=recordParent;
             else Browse(ref record,data.Served-1);
             return true;
         }
@@ -160,7 +179,7 @@ public partial class Shop
             if(exit) page=null;
             else if(page=="Compendium"){
                 Browse(ref volume,data.Books.Count(data.Unlocked)-1);
-                if(data.Served>0 && Input.GetKeyDown(KeyCode.L)) page="Records";
+                if(data.Served>0 && Input.GetKeyDown(KeyCode.L)){recordParent=page;page="Records";}
             }
             return true;
         }
@@ -174,7 +193,7 @@ public partial class Shop
     bool DeskGUI(float mid,float bottom)
     {
         if(page=="Report"){DayReport(mid,bottom);return true;}
-        if(page=="Records" || page=="Compendium" || page=="Letter" || page=="Stack"){
+        if(page=="Register" || page=="Calendar" || page=="Records" || page=="Compendium" || page=="Letter" || page=="Stack"){
             float x=mid-455,y=bottom/2-300;
             Fill(0,0,mid*2,bottom,"08121EDD");
             Fill(x-4,y-4,918,608,gold);Fill(x,y,910,600,cream);Fill(x,y,910,80,ink);
@@ -185,6 +204,23 @@ public partial class Shop
                 for(int i=0;i<data.Counter.Count;i++){
                     if(i==selected) Fill(x+25,y+90+i*36,860,36,"F0D097");
                     Text(x+40,y+90+i*36,830,36,data.Stock[data.Counter[i]][1],18,ink,i==selected,true);
+                }
+            }else if(page=="Register"){
+                title="Student register";
+                int i=0;
+                foreach(var group in data.Students.GroupBy(v=>v[0])){
+                    int visits=data.Students.Take(data.Served).Count(v=>v[0]==group.Key);
+                    Text(x+60,y+92+46*i++,790,42,group.Key+"     /     "+visits+" visits completed",20,ink,true,true);
+                }
+                if(data.Served>0) foot="L   Visit history      E   Close";
+            }else if(page=="Calendar"){
+                foot=development || data.Served>=9?"P   Choose pennant     /     "+(save.Pennant==0?"None":"Term "+save.Pennant)+"       E   Close":"Earn a pennant each term     /     E   Close";
+                title="Academic calendar    /    Day "+data.Day;
+                for(int i=0;i<6;i++){
+                    float row=y+110+65*i;
+                    bool current=(data.Day-1)/3==i;
+                    Fill(x+40,row,830,53,current?teal:"EAD8B7");
+                    Text(x+40,row,830,53,"Year "+(i/2+1)+(i%2==0?"     Fall":"     Spring")+"          Days "+(3*i+1)+" to "+(3*i+3)+"          "+(current?"Current term":""),20,current?cream:ink,true);
                 }
             }else if(page=="Records"){
                 var v=data.Students[record];
@@ -199,9 +235,10 @@ public partial class Shop
                 foot="A / D   Earlier or later visit      L   Back";
             }else if(page=="Letter"){
                 title="Briarwick Academy   /   Authorization";
-                Text(x+65,y+125,780,300,data.SchoolYear+"\n\nThe school authorizes you to supply books through Year "+data.Year+".\n\n"+data.Books.Count(data.Unlocked)+" volumes are available. Three students are expected today.\n\nTurn the sign above this desk to begin.",22,ink,false,true);
+                Text(x+65,y+125,780,300,"Day "+data.Day+"   /   Briarwick Academy"+"\n\nThe school authorizes you to supply books through Year "+data.Year+".\n\n"+data.Books.Count(data.Unlocked)+" volumes are available. Three students are expected today.\n\nThe shop entrance is beneath the clock.",22,ink,false,true);
             }else{
                 var ids=data.Books.Where(data.Unlocked).ToArray();
+                if(ids.Length==0){Text(x,y+130,910,98,"All subjects are locked. E to close.",21,ink,true);return true;}
                 string id=ids[volume];
                 title="Merchant's Compendium   /   "+(volume+1)+" of "+ids.Length;
                 var art=bindings[id].mainTexture;
@@ -215,13 +252,19 @@ public partial class Shop
             return true;
         }
         if(!AtDesk) return false;
-        Fill(mid-420,14,840,68,ink);
-        Text(mid-420,14,840,68,data.Closing?"CLOSED   /   E at the red ledger left of the counter to review Day "+data.Day:
-            "DAY "+data.Day+"    /    Morning     /     Teal book: Compendium     /     Letter: authorization     /     Red sign: open",17,cream,true);
+        string action=target=="Shop sign" && Preparing?"E   Flip sign to open":target=="Bed"?(data.Closing?"E   Review the day and sleep":"Bed   /   Rest after closing"):
+            target=="Letter"?"E   Read correspondence":target=="Compendium"?"E   Browse Compendium":target=="Register"?"E   Student register":target=="Calendar"?"E   Academic calendar":"";
+        string route=transform.position.y>Home?"Descend the spiral and head downstairs":transform.position.y>Loft?"Take either staircase down":"Flip the sign beneath the clock";
+        if(transform.position.y>Home && transform.position.z>-16.1f && Mathf.Abs(transform.position.x)<2.8f)
+            route="Desk    /    Compendium     Letter     Students     Calendar";
+        if(data.Closing) route=transform.position.y>Home?"Use the bed to review and sleep":"Take the central spiral upstairs to bed";
+        Fill(mid-358,18,716,49,ink);
+        Text(mid-358,18,716,49,"DAY "+data.Day+(data.Closing?"    /    Evening":"    /    Morning")+"     /     "+route,17,cream,true);
         Fill(mid-3,bottom/2-3,6,6,cream);
-        string action=data.Closing?"Review the red ledger at the office desk":target=="Shop sign"?"Flip sign to OPEN":target=="Letter"?"Read school letter":target=="Compendium"?"Browse Compendium":"Aim at the sign above the desk to open";
-        Fill(mid-310,bottom-100,620,54,ink);
-        Text(mid-310,bottom-100,620,54,Cursor.lockState==CursorLockMode.Locked?"E    /    "+action:"Click to resume",19,amber,true);
+        if(action!=""){
+            Fill(mid-230,bottom-100,460,54,ink);
+            Text(mid-230,bottom-100,460,54,action,19,amber,true);
+        }
         return true;
     }
 }

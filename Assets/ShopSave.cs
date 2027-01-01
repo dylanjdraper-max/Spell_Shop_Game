@@ -5,7 +5,7 @@ using System.IO;
 public sealed class ShopSave
 {
     const string Header = "SpellShop/2";
-    public int Served;
+    public int Served, Pennant;
     public bool Closing, ProfessorSort, Started;
     public string Draft = "", Practice = "";
 
@@ -19,13 +19,15 @@ public sealed class ShopSave
     {
         var lines = File.ReadAllLines(path);
         int served;
-        if (lines.Length != 8 || lines[0] != Header || lines[7] != "END" ||
+        if ((lines.Length != 8 && lines.Length != 9) || lines[0] != Header || lines[lines.Length-1] != "END" ||
             !int.TryParse(lines[1], out served) || served < 0 || served > ShopData.VisitCount)
             throw new InvalidDataException("Incomplete or incompatible shop save");
         var state = new ShopSave {
             Served = served, Closing = Flag(lines[2]), Started = Flag(lines[3]),
             ProfessorSort = Flag(lines[4]), Draft = lines[5], Practice = lines[6]
         };
+        if(lines.Length==9 && (!int.TryParse(lines[7],out state.Pennant) || state.Pennant<0 || state.Pennant>6))
+            throw new InvalidDataException("Invalid display choice");
         if (state.Closing && (served == 0 || served % ShopData.PerDay != 0))
             throw new InvalidDataException("Invalid closing report");
         return state;
@@ -52,7 +54,7 @@ public sealed class ShopSave
         try
         {
             File.WriteAllLines(temp, new[] { Header, Served.ToString(), Closing ? "1" : "0",
-                Started ? "1" : "0", ProfessorSort ? "1" : "0", Draft, Practice, "END" });
+                Started ? "1" : "0", ProfessorSort ? "1" : "0", Draft, Practice, Pennant.ToString(), "END" });
             Read(temp);
             if (File.Exists(path)) File.Replace(temp, path, preserveBackup ? null : path + ".bak");
             else File.Move(temp, path);

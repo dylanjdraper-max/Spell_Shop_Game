@@ -12,7 +12,7 @@ public partial class Shop
     void LoadProgress()
     {
         save = new ShopSave();
-        if (preview) return;
+        if (preview || development) return;
         string root = Application.isEditor ? Application.persistentDataPath :
             Path.GetDirectoryName(Application.dataPath);
         savePath = Path.Combine(root, "Saves", "Books-v2.txt");
@@ -56,7 +56,7 @@ public partial class Shop
 
     bool Persist()
     {
-        if (preview) return true;
+        if (preview || development) return true;
         if (!protectSave)
         {
             try

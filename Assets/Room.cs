@@ -183,8 +183,7 @@ public partial class Shop
         Rail(-StairX,-13.3f,3,false,Loft);
         Rail(-6.85f,-17.8f,9,true,Loft);
         Rail(-9.85f,-17.8f,9,true,Loft);
-        Part(0,Roof+.1f,-10,21,.2f,30,"302336","Ceiling");
-        for(int j=0;j<8;j++) Part(0,Roof-.18f,4-j*4,21,.36f,.22f,trim);
+        Residence();
         foreach(int s in new[]{-1,1})
         {
             float end=s==1?5:-25;
@@ -227,6 +226,7 @@ public partial class Shop
         Part(0,8.55f,-9.5f,3,.055f,3,gold,"",tube);
         Part(0,8.62f,-9.5f,2.87f,.048f,2.87f,trim,"",tube);
         for(int i=0;i<8;i++) Pendant(1.4f*Mathf.Cos(i*Mathf.PI/4),8.3f,-9.5f+1.4f*Mathf.Sin(i*Mathf.PI/4));
+        var clock=Group("Entrance clock");
         // A clock on the rear wall gives the central aisle a landmark.
         Part(0,3.5f,-24.68f,4.6f,.095f,4.6f,trim,"",tube).transform.Rotate(90,0,0);
         Part(0,3.5f,-24.53f,4.36f,.08f,4.36f,gold,"",tube).transform.Rotate(90,0,0);
@@ -239,6 +239,8 @@ public partial class Shop
         Part(.55f,3.82f,-24.25f,.09f,1.55f,.05f,gold).transform.Rotate(0,0,-60);
         Part(-.39f,3.74f,-24.2f,.14f,1.08f,.05f,gold).transform.Rotate(0,0,60);
         Part(0,3.5f,-24.14f,.35f,.35f,.12f,"FFDF9B00","",ball);
+        clock.position=Vector3.up*1.74f;
+        buildingBay=null;
         foreach(int side in new[]{-1,1})
         {
             Part(side*4.6f,3.62f,-24.57f,1.48f,4.55f,.09f,"852F43");

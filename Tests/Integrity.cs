@@ -140,12 +140,12 @@ static class Integrity
             string path = Path.Combine(dir, "test.txt");
             bool recovered;
             Require(ShopSave.Load(path, out recovered) == null, "new profile");
-            var save = new ShopSave { Started = true, Draft = snapshot, ProfessorSort = true };
+            var save = new ShopSave { Started = true, Draft = snapshot, ProfessorSort = true, Pennant = 2 };
             save.Write(path);
             save.Practice = "0|Charlene|2|||||0|0|0";
             save.Write(path);
             var check = ShopSave.Load(path, out recovered);
-            Require(!recovered && check.Practice == save.Practice && check.Draft == snapshot && check.ProfessorSort, "practice isolation");
+            Require(!recovered && check.Practice == save.Practice && check.Draft == snapshot && check.ProfessorSort && check.Pennant == 2, "practice isolation");
             save.Write(path);
             File.WriteAllText(path, "interrupted");
             check = ShopSave.Load(path, out recovered);

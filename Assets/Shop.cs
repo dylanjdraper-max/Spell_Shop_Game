@@ -45,8 +45,23 @@ public partial class Shop : MonoBehaviour
     void Start()
     {
         preview=System.Environment.GetCommandLineArgs().Contains("-shopPreview");
-        Debug.Log("The Spell Shop 0.0.2 pre-alpha");
+        Debug.Log("The Spell Shop 0.0.3 pre-alpha");
         LoadProgress();
+        Application.targetFrameRate=60;
+        if(!preview){
+            Pointer(true);
+            var backdrop=gameObject.AddComponent<Camera>();
+            backdrop.clearFlags=CameraClearFlags.SolidColor;
+            backdrop.backgroundColor=Paint(ink);
+            return;
+        }
+        choosing=false;
+        StartWorld();
+    }
+    void StartWorld()
+    {
+        var backdrop=GetComponent<Camera>();
+        if(backdrop!=null) Destroy(backdrop);
         if(!preview && !resetHandled && System.Environment.GetCommandLineArgs().Contains("-freshShop"))
         {
             ClearCampaign();
@@ -54,6 +69,7 @@ public partial class Shop : MonoBehaviour
         }
 
         data = new ShopData(Application.streamingAssetsPath,save.Served, save.Closing);
+        data.Development=development;
         player = gameObject.AddComponent<CharacterController>();
         player.radius = .29f;
         player.height = 1.8f;
@@ -67,6 +83,7 @@ public partial class Shop : MonoBehaviour
         pitch = 13.5f;
         Application.targetFrameRate=60;
         Library();
+        if(development) IndexObjects();
         string draft=save.Draft;
         professorSort=save.ProfessorSort;
         string practiceDraft=save.Practice;
@@ -87,7 +104,10 @@ public partial class Shop : MonoBehaviour
         if(morning) Morning();
         if(!preview && !data.Done && !data.Closing && (practiceDraft!="" ||
             System.Environment.GetCommandLineArgs().Contains("-shopPractice"))) StartPractice(practiceDraft);
+        if(data.Closing) MoveTo(new Vector3(0,1,0),180,0);
+        if(!preview && !development && !save.Started){save.Started=true; Persist();}
         if (preview) StartCoroutine(Preview());
+        else Pointer(false);
     }
 
     void ShowStudent()
@@ -255,12 +275,12 @@ public partial class Shop : MonoBehaviour
 
     void Update()
     {
-        if(preview || data==null) return;
+        if(preview || Menus() || data==null) return;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD || SPELLSHOP_DEV
         if(Input.GetKeyDown(KeyCode.F12)){diagnostics=!diagnostics;return;}
         if(diagnostics) return;
 #endif
-        if(Input.GetKeyDown(KeyCode.F9)) {confirmNew=!confirmNew;return;}
+        if(!development && Input.GetKeyDown(KeyCode.F9)) {confirmNew=!confirmNew;return;}
         if(confirmNew)
         {
             if(Input.GetKeyDown(KeyCode.Escape)) confirmNew=false;
@@ -270,7 +290,7 @@ public partial class Shop : MonoBehaviour
             }
             return;
         }
-        if(page!="Report" && page!="Records" && Input.GetKeyDown(KeyCode.H)) {page=page=="Help"?null:"Help";return;}
+        if((page==null || page=="Help") && Input.GetKeyDown(KeyCode.H)) {page=page=="Help"?null:"Help";return;}
         if(data.Practicing && (Input.GetKeyDown(KeyCode.N) || Input.GetKeyDown(KeyCode.T)))
         {
             data.EndPractice(Input.GetKeyDown(KeyCode.T));
@@ -279,15 +299,15 @@ public partial class Shop : MonoBehaviour
         }
         if(page=="Help")
         {
-            if(!data.Practicing && !data.Closing && !data.Done && Input.GetKeyDown(KeyCode.Return)) StartPractice();
+            if(!data.Practicing && !data.Closing && !data.Done && Input.GetKeyDown(KeyCode.Return)){if(flying) Fly(false);StartPractice();}
             else if(Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.E)) page=null;
             return;
         }
         if(OfficeInput()) return;
-        if(page!=null || Cursor.lockState!=CursorLockMode.Locked) {walking=Vector3.zero; Walk(Vector3.zero);}
+        if(!flying && (page!=null || Cursor.lockState!=CursorLockMode.Locked)) {walking=Vector3.zero; Walk(Vector3.zero);}
         if (data.Done && !data.Closing && Input.GetKeyDown(KeyCode.Return))
         {
-            if (ClearCampaign()) UnityEngine.SceneManagement.SceneManager.LoadScene(0);
+            UnityEngine.SceneManagement.SceneManager.LoadScene(0);
             return;
         }
         if (!AtDesk && !data.Done && (Input.GetKeyDown(KeyCode.Q) ||
@@ -344,7 +364,10 @@ public partial class Shop : MonoBehaviour
         transform.rotation = Quaternion.Euler(0,yaw,0);
         eyes.transform.localRotation = Quaternion.Euler(pitch,0,0);
         var move = new Vector3(Input.GetAxisRaw("Horizontal"),0,Input.GetAxisRaw("Vertical"));
-        Walk(transform.TransformDirection(Vector3.ClampMagnitude(move,1))*(Input.GetKey(KeyCode.LeftShift)?5.7f:3.4f),Input.GetKeyDown(KeyCode.Space));
+        if(development && flying){
+            float lift=(Input.GetKey(KeyCode.Space)?1:0)-(Input.GetKey(KeyCode.LeftControl)?1:0);
+            transform.position+=(eyes.transform.TransformDirection(move)+Vector3.up*lift)*Time.deltaTime*(Input.GetKey(KeyCode.LeftShift)?12:5);
+        }else Walk(transform.TransformDirection(Vector3.ClampMagnitude(move,1))*(Input.GetKey(KeyCode.LeftShift)?5.7f:3.4f),Input.GetKeyDown(KeyCode.Space));
         RaycastHit hit;
         target = Physics.Raycast(eyes.transform.position,eyes.transform.forward,out hit,3.2f)
             ? hit.collider.name : "";
@@ -379,7 +402,7 @@ public partial class Shop : MonoBehaviour
     {
         var seen=new HashSet<Vector2Int>();
         var queue=new Queue<Vector2Int>();
-        queue.Enqueue(new Vector2Int(0,floor==0?0:-68));
+        queue.Enqueue(new Vector2Int(0,floor==0?0:-59));
         var steps=new[]{Vector2Int.left,Vector2Int.right,Vector2Int.up,Vector2Int.down};
         while(queue.Count>0)
         {
@@ -407,6 +430,9 @@ public partial class Shop : MonoBehaviour
         yield return new WaitForEndOfFrame();
         ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(Application.dataPath,"../Morning.png"));
         yield return new WaitForSeconds(.4f);
+        CheckResidence();
+        MoveTo(doorway,180,0);
+        Physics.SyncTransforms();
         RaycastHit signHit;
         target=Physics.Raycast(eyes.transform.position,eyes.transform.forward,out signHit,3.2f)?signHit.collider.name:"";
         Debug.Log("Morning sign: "+(Preparing && !pupil.activeSelf && !sheet.activeSelf && target=="Shop sign"));
@@ -632,7 +658,7 @@ public partial class Shop : MonoBehaviour
             SubmitStack();
             yield return null;
         }
-        target="Review";
+        target="Bed";
         Use();
         Debug.Log("Ledger opened: "+(page=="Report" && !pupil.activeSelf && data.Distributed.Count==3));
         Debug.Log("Daily close: "+data.Closing+", sold "+data.DailySold+", shelves "+items.Values.Count(o=>o.activeSelf));
@@ -643,6 +669,7 @@ public partial class Shop : MonoBehaviour
         FinishReview();
         Debug.Log("Next morning: "+(Preparing && !pupil.activeSelf && !sheet.activeSelf && data.Day==2));
         Debug.Log("Overnight restock: day "+data.Day+", shelves "+items.Values.Count(o=>o.activeSelf));
+        CheckDevelopment();
         Application.Quit();
     }
 
@@ -662,7 +689,7 @@ public partial class Shop : MonoBehaviour
         GUI.Label(new Rect(x,y,w,h),text,style);
     }
     static readonly string[] keys={"WASD","Shift","Space","E","R","Wheel","Q","F","Tab","Esc"};
-    static readonly string[] actions={"Walk","Run","Jump","Use","Return","Cycle","Class list","Catalogue","Map","Mouse"};
+    static readonly string[] actions={"Walk","Run","Jump","Use","Return","Cycle","Class list","Catalogue","Map","Pause"};
     void Controls(float mid,float y)
     {
         Fill(0,y,mid*2,46,ink);
@@ -724,11 +751,15 @@ public partial class Shop : MonoBehaviour
 
     void OnGUI()
     {
-        if (data==null) return;
         float scale=Mathf.Min(Screen.width/1120f,Screen.height/720f);
         float mid=Screen.width/scale/2;
         float bottom=Screen.height/scale;
         GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
+        if(choosing || paused){Front(mid,bottom);return;}
+        if(data==null) return;
+        if(panel){DevPanel(mid,bottom);return;}
+        if(development && page==null) DevHud(mid,bottom);
+        if(development && data.TestOrder!=null && page==ShopData.ClassList){TestList(mid,bottom);return;}
         if(confirmNew)
         {
             Fill(0,0,mid*2,bottom,"08121ECC");
@@ -804,7 +835,7 @@ public partial class Shop : MonoBehaviour
             }
             if(data.Practicing) Guide(x+64,y+360,824,154);
             Fill(x,y+536,952,56,ink);
-            Text(x,y+536,952,56,data.Done?"ENTER    Play again":"Q   Class list      F   Catalogue      L   History      Tab   Clipboard      E   Close",20,amber,true);
+            Text(x,y+536,952,56,data.Done?"ENTER    Main menu":"Q   Class list      F   Catalogue      L   History      Tab   Clipboard      E   Close",20,amber,true);
             return;
         }
         Signs(scale);
@@ -832,7 +863,7 @@ public partial class Shop : MonoBehaviour
         else if(target=="Course register") prompt="E  /  Left click    Course catalogue";
         else if(target=="Class list") prompt="E  /  Left click    Pick up class list";
         else if(target=="Ledger") prompt="E  /  Left click    Purchase history";
-        if(Cursor.lockState!=CursorLockMode.Locked) prompt="Click to resume     /     F9   New game";
+        if(Cursor.lockState!=CursorLockMode.Locked) prompt="Click to resume     /     Esc   Pause";
         if(prompt!="")
         {
             int h=prompt.Contains("\n")?84:48;

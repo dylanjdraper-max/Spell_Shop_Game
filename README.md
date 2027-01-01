@@ -1,3 +1,29 @@
+# The Spell Shop 0.0.3 | Books pre-alpha
+
+Launch the Windows player in `Builds/Playtest-0.0.3`. The 0.0.2 playtest remains separate. The three menu choices support mouse clicks and number keys. Escape closes a document first, then opens Pause. Return to mode selection from Pause. Starting over requires confirmation when a campaign exists. F9 then Enter resets the campaign.
+
+## Campaign
+
+The morning begins beside the bed. Aim at a desk item and use E. From left to right, the volumes and letter open the Compendium, correspondence, student register and calendar. Use L for completed visits from the register. Each completed term earns a pennant. P cycles the calendar's display selection. The pennant hangs opposite the desk.
+
+Follow the spiral down to the gallery. The side stairs lead to the sales floor. The red sign hangs on the double doors below the clock. E opens the shop. Walk to the other end for the counter. H displays controls and optional practice. Three students per day, nine returning students, six terms. The evening starts after the third checkout. Return to the quarters and use the bed. Enter confirms sleep on the report, E or Escape returns to the evening.
+
+## Development
+
+F1 opens five tabs while walking outside practice. All 200 volumes are available initially. Campaign writes are disabled. Escape returns from a panel or pauses play.
+
+- Students selects a term and visitor. Random draws from that term. Authored difficulty preserves the original academic rules. A count of 1 to 12 generates a direct test requisition, trimming readings or adding available titles. Use Q for the exact list after taking the sheet. The answer key shows locked requirements.
+- Shop toggles subject access, clears hands and counter, refills stock, or advances to the next phase. Advancing through service simulates the remaining visits.
+- Travel moves between three levels and the front door. Flight bypasses collision. Space rises, Ctrl descends, Shift accelerates. Inspection shows instance IDs and coordinates.
+- Objects adjusts 21 groups, including shelves, bedroom furniture and entrance fixtures. Aim at a group with inspection on or cycle the selector. Translation uses 0.2 units, rotation 15 degrees and scaling 0.1 per click. Reset restores the selected group. Edits are experimental and can block routes. The printed floor map represents the original layout.
+- Scenarios stores five manual snapshots in the player's Scenarios directory. They include the active order, inventory, layout, location and locks. Historical visits are reconstructed from the authored roster. Use one build per set of snapshots.
+
+## Verification
+
+Run Tools/Check.ps1 and Tools/BuildPlayer.ps1 -Development from this project. The build reuses the verified Unity Mono player for script-only updates. Pick an unused output directory for subsequent builds. Use -shopPreview -logFile preview.log and run Tools/VerifyPreview.ps1 on that log. Preview exercises physical routes, stock, checkout, sleep and developer scenarios without writing a campaign.
+
+## Earlier build notes
+
 # The Spell Shop 0.0.2 | Books playtest
 
 Use `Builds/Playtest-0.0.2/SpellShop.exe` locally. The desktop shortcut still points to a different build. Baseline 50cd501 is preserved. Source targets Unity 6000.0.62f1 and Assets/Shop.unity. No package, scene or baked artwork changes.

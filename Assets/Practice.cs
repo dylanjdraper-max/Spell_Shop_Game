@@ -20,7 +20,7 @@ public partial class Shop
             if(value=="Ledger") readHistory=true;
             if(value=="Directory") readMap=true;
             if(!preview && (openPage=="Course register")!=(value=="Course register"))
-                Cursor.lockState=value=="Course register"?CursorLockMode.None:CursorLockMode.Locked;
+                Pointer(value=="Course register");
             openPage=value;
         }
     }
