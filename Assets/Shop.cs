@@ -30,7 +30,7 @@ public partial class Shop : MonoBehaviour
         foreach(var pair in items)
         {
             string id=TitleId(pair.Key);
-            pair.Value.SetActive(data.Unlocked(id) && !data.Counter.Contains(id) && pair.Key[6]-'0'>=data.SoldToday(id));
+            pair.Value.SetActive(data.Unlocked(id) && pair.Key[6]-'0'>=data.SoldToday(id)+(data.Counter.Contains(id)?1:0));
         }
         foreach(string id in data.Bag)
         {
@@ -45,7 +45,7 @@ public partial class Shop : MonoBehaviour
     void Start()
     {
         preview=System.Environment.GetCommandLineArgs().Contains("-shopPreview");
-        Debug.Log("The Spell Shop 0.0.5 pre-alpha");
+        Debug.Log("The Spell Shop 0.0.6 pre-alpha");
         LoadProgress();
         Application.targetFrameRate=60;
         if(!preview){
@@ -70,6 +70,7 @@ public partial class Shop : MonoBehaviour
 
         data = new ShopData(Application.streamingAssetsPath,save.Served, save.Closing);
         data.Development=development;
+        if(!development) save.Pennant=data.Served/9;
         player = gameObject.AddComponent<CharacterController>();
         player.radius = .29f;
         player.height = 1.8f;
@@ -156,6 +157,7 @@ public partial class Shop : MonoBehaviour
     }
     void Use()
     {
+        if(target=="Compendium"){ToggleCompendium();return;}
         if(AtDesk){DeskAction();return;}
         switch (target)
         {
@@ -250,6 +252,10 @@ public partial class Shop : MonoBehaviour
         notes=new string[0];
         referencePage=clipboardPage=0;
         if(data.Closing) morning=false;
+        if(!development && !data.Practicing && save.Pennant!=data.Served/9){
+            save.Pennant=data.Served/9;
+            DisplayAward();
+        }
         SyncStock();
         if(!preview)
         {
@@ -280,7 +286,7 @@ public partial class Shop : MonoBehaviour
     {
         if(preview || ArchitectInput() || Menus() || data==null) return;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD || SPELLSHOP_DEV
-        if(Input.GetKeyDown(KeyCode.F12)){diagnostics=!diagnostics;return;}
+        if(development && Input.GetKeyDown(KeyCode.F12)){diagnostics=!diagnostics;return;}
         if(diagnostics) return;
 #endif
         if(!development && Input.GetKeyDown(KeyCode.F9)) {confirmNew=!confirmNew;return;}
@@ -426,7 +432,16 @@ public partial class Shop : MonoBehaviour
     System.Collections.IEnumerator Preview()
     {
         Application.runInBackground=true;
+        Choose(3);
+        Debug.Log("Mode gate: "+(pending==(DeveloperBuild?3:0) && !development && !data.Development));
+        Debug.Log("Menu options: "+(DeveloperBuild?3:2));
+        pending=0;
         CheckSaveRoundTrip();
+        target="Compendium";
+        Use();
+        bool upstairs=page=="Compendium" && Vector3.Distance(transform.position,bedside)<.2f;
+        ToggleCompendium();
+        Debug.Log("Upstairs exploration: "+(upstairs && page==null && Preparing && !pupil.activeSelf && data.Served==0));
         while (!UnityEngine.Rendering.SplashScreen.isFinished) yield return null;
         yield return new WaitForSeconds(1);
         until=Time.time+5;
@@ -643,6 +658,13 @@ public partial class Shop : MonoBehaviour
             target="Counter";
             Use();
             Debug.Log("Counter staged: "+(pile.Count==6 && data.Bag.Count==0 && data.Served==0));
+            var staged=data.Counter.ToArray();
+            Debug.Log("Staged shelf copies: "+(staged.Length==6 && staged.All(id=>items.Count(p=>TitleId(p.Key)==id && p.Value.activeSelf)==4)));
+            ToggleCompendium();
+            yield return null;
+            bool browsing=page=="Compendium" && data.Unlocked(staged[0]) && pupil.activeSelf;
+            ToggleCompendium();
+            Debug.Log("Live Compendium: "+(browsing && page==null && data.Counter.SequenceEqual(staged) && data.HasList));
             SubmitStack();
             Debug.Log("Next class list on counter: "+(data.Served==1 && sheet.activeSelf && !data.HasList && page==null));
         }
@@ -737,18 +759,20 @@ public partial class Shop : MonoBehaviour
         Fill(x,y,830,96,ink);
         Text(x,y+8,830,29,"BRIARWICK   /   CLOSING LEDGER",16,amber,true);
         Text(x,y+36,830,48,"Day "+data.Day+" complete",30,cream,true);
-        string[] values={"3",data.DailySold.ToString(),(data.Books.Count(data.Unlocked)*ShopData.Copies-data.DailySold).ToString()};
-        string[] labels={"Customers served","Books distributed","Copies remaining"};
+        string[] values={"3",data.DailySold.ToString(),data.Served.ToString()};
+        string[] labels={"Customers served","Books distributed","Total visits"};
         for(int i=0;i<3;i++)
         {
             Text(x+15+i*267,y+107,266,52,values[i],33,teal,true);
             Text(x+15+i*267,y+159,266,33,labels[i],18,ink,true);
         }
         Fill(x+34,y+201,762,2,"D5BB91");
-        Text(x,y+206,830,42,"LOW STOCK    /    Two copies or fewer",17,"85402A",true);
-        string[] low=data.LowStock.Select(id=>data.Stock[id][1]+"   ("+data.Available(id)+")").ToArray();
-        Text(x+24,y+247,782,130,low.Length==0?"No low-stock titles":string.Join("\n",low),17,ink);
-        Text(x,y+385,830,41,data.Done?"Final term complete":"All titles return to five copies overnight.",17,teal,true);
+        Text(x,y+206,830,42,"TODAY'S VISITORS",17,teal,true);
+        for(int i=0;i<ShopData.PerDay;i++){
+            int visit=data.Served-ShopData.PerDay+i;
+            Text(x,y+250+i*43,830,40,data.Students[visit][0]+"    /    "+data.Distributed[visit].Length+" books",20,ink,true);
+        }
+        Text(x,y+385,830,41,data.Done?"Final term complete":"The shelves refill automatically overnight.",17,teal,true);
         Fill(x,y+437,830,59,ink);
         Text(x,y+437,830,59,data.Done?"L   Records     /     ENTER    View totals":"L   Student records     /     ENTER    Begin morning "+(data.Day+1),20,amber,true);
     }
@@ -848,6 +872,8 @@ public partial class Shop : MonoBehaviour
         Fill(14,14,224,65,ink);
         Text(14,16,224,30,data.Practicing?"PRACTICE":data.Student[0]+"   /   Day "+data.Day,17,amber,true);
         if(!data.Practicing) { Fill(14,79,224,27,ink); Text(14,79,224,27,"Year "+((data.Day-1)/6+1)+"    /    "+((data.Day-1)%6<3?"Fall":"Spring")+"    /    Day "+((data.Day-1)%3+1)+" of 3",14,cream); }
+        Fill(14,106,224,27,ink);
+        Text(14,106,224,27,"B    Merchant's Compendium",14,amber,true);
         Text(14,45,224,28,data.Practicing?"H   Guide     T   Exit":"Customer "+data.Customer+" of 3   /   H  Help",14);
         if(Time.time<until)
         {
@@ -867,6 +893,7 @@ public partial class Shop : MonoBehaviour
         else if(target=="Wands" || target=="Potion kits") prompt=target+"    /    Department closed";
         else if(target=="Course register") prompt="E  /  Left click    Course catalogue";
         else if(target=="Class list") prompt="E  /  Left click    Pick up class list";
+        else if(target=="Compendium") prompt="E   Browse Compendium";
         else if(target=="Ledger") prompt="E  /  Left click    Purchase history";
         if(Cursor.lockState!=CursorLockMode.Locked) prompt="Click to resume     /     Esc   Pause";
         if(prompt!="")

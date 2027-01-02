@@ -1,6 +1,26 @@
-# The Spell Shop 0.0.5 | Shop fixtures and books
+# The Spell Shop 0.0.6 | A day at the shop
 
-Open Builds/Playtest-0.0.5/SpellShop.exe and choose **3 Development**. Press **F2** in the world to edit. The campaign stays separate. F2 returns to a playable session with the changes in place. Esc closes tools or cancels a drag. Return to mode selection via the pause menu.
+Use **Playtest-0.0.6** for Campaign and Development or **Campaign-0.0.6** for Campaign alone. Each folder has its own saves. Use Continue for an existing order or morning. New Campaign replaces progress in that folder after confirmation.
+
+Start beside the bed. Read the letter, calendar or student register upstairs, explore both floors or go directly to the entrance. **E** on the sign opens the shop. Nothing starts the day on a timer. After three visits, use the bed upstairs to review the day, then press Enter to sleep. Shelves refill to five per unlocked volume overnight. The latest earned pennant appears automatically.
+
+**B** opens the Merchant's Compendium during preparation, service and closing. The teal desk book works too. Use **A/D** for volumes, **W/S** for subjects and **L** for past visits when available. **B** or **E** returns to your previous task. Each entry shows the cover, subject, related courses, past distributions and collection progress. **F** remains the working course and professor reference.
+
+### January 1 handoff
+
+These rules supersede the morning-only Compendium in the implementation guide, earlier stock alerts and player pennant selection. Older release notes below are historical. Campaign uses fixed geography. F1, F2, F12 and manual pennant selection require Development. The central spiral, two sales floors, office, fixed pillars, entrance bell, recoverable mistakes and untimed service remain in place.
+
+The current campaign uses authored enrollments for nine returning students over six terms. Orders derive from assigned sections, prior purchases and loans. Loading rejects excess daily demand and required books locked in the visit's academic year. Future procedural enrollment should pass these same checks. No class counts, catalogue entries or teacher assignments changed.
+
+### Planned work
+
+- Record keepsakes by stable event ID with student, visit, origin and a fixed display location. Restore each once from campaign history. Use the same record for inspection and a Compendium entry. Dylan still needs to choose the first gift, acquisition trigger and location. Charlene remains the tutorial customer.
+- Give future letters a delivery day and archive entry. Keep reading optional. Plan window views and recreational props around clear paths to the spiral and desk. Personal object inspection and a research journal still need content.
+- Extend the Compendium with entries for future merchandise categories as they open. Leave temporary book restrictions, difficulty and class-count changes, and longer character stories for a later design review.
+
+### Development controls
+
+Open Builds/Playtest-0.0.6/SpellShop.exe and choose **3 Development**. Press **F2** in the world to edit. The campaign stays separate. F2 returns to a playable session with the changes in place. Esc closes tools or cancels a drag. Return to mode selection via the pause menu.
 
 ### What's on the shelves
 

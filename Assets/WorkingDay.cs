@@ -103,7 +103,7 @@ public partial class Shop
             Tell("Open   /   "+data.Student[0]+" is waiting across the hall.");
             return;
         }
-        if(new[]{"Letter","Compendium","Register","Calendar"}.Contains(target)){
+        if(new[]{"Letter","Register","Calendar"}.Contains(target)){
             page=target; record=Mathf.Max(0,data.Served-1); volume=0;
         }
     }
@@ -143,13 +143,41 @@ public partial class Shop
         if(morning) Morning();
     }
 
-    string recordParent;
+    string recordParent, bookParent;
+    void ToggleCompendium()
+    {
+        if(page=="Compendium"){page=bookParent;return;}
+        bookParent=page;
+        page="Compendium";
+        volume=Mathf.Clamp(volume,0,Mathf.Max(0,data.Books.Count(data.Unlocked)-1));
+    }
+
+    void BrowseBooks()
+    {
+        var ids=data.Books.Where(data.Unlocked).ToArray();
+        if(ids.Length==0) return;
+        Browse(ref volume,ids.Length-1);
+        int step=Input.GetKeyDown(KeyCode.S)?1:Input.GetKeyDown(KeyCode.W)?-1:0;
+        if(step==0) return;
+        string subject=data.Stock[ids[volume]][2];
+        for(int i=1;i<ids.Length;i++){
+            int next=(volume+i*step+ids.Length)%ids.Length;
+            if(data.Stock[ids[next]][2]==subject) continue;
+            volume=System.Array.FindIndex(ids,id=>data.Stock[id][2]==data.Stock[ids[next]][2]);
+            return;
+        }
+    }
     bool OfficeInput()
     {
         bool exit=Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.E);
+        if(Input.GetKeyDown(KeyCode.B)){
+            if(page=="Records" && recordParent=="Compendium") page=recordParent;
+            else ToggleCompendium();
+            return true;
+        }
         if(page=="Register" || page=="Calendar"){
-            if(page=="Calendar" && Input.GetKeyDown(KeyCode.P)){
-                save.Pennant=(save.Pennant+1)%((development?6:data.Served/9)+1);
+            if(development && page=="Calendar" && Input.GetKeyDown(KeyCode.P)){
+                save.Pennant=(save.Pennant+1)%7;
                 DisplayAward(); Persist();
             }
             if(exit) page=null;
@@ -181,12 +209,14 @@ public partial class Shop
             else Browse(ref record,data.Served-1);
             return true;
         }
-        if(page=="Letter" || page=="Compendium"){
-            if(exit) page=null;
-            else if(page=="Compendium"){
-                Browse(ref volume,data.Books.Count(data.Unlocked)-1);
-                if(data.Served>0 && Input.GetKeyDown(KeyCode.L)){recordParent=page;page="Records";}
-            }
+        if(page=="Letter"){if(exit) page=null;return true;}
+        if(page=="Compendium"){
+            if(exit) ToggleCompendium();
+            else if(data.Served>0 && bookParent!="Records" && Input.GetKeyDown(KeyCode.L)){
+                record=data.Served-1;
+                recordParent=page;
+                page="Records";
+            }else BrowseBooks();
             return true;
         }
         if(page==null && !AtDesk && !data.Done && NearCounter && data.HasList){
@@ -220,7 +250,7 @@ public partial class Shop
                 }
                 if(data.Served>0) foot="L   Visit history      E   Close";
             }else if(page=="Calendar"){
-                foot=development || data.Served>=9?"P   Choose pennant     /     "+(save.Pennant==0?"None":"Term "+save.Pennant)+"       E   Close":"Earn a pennant each term     /     E   Close";
+                foot=development?"P   Choose pennant     /     "+(save.Pennant==0?"None":"Term "+save.Pennant)+"       E   Close":"Term pennants appear automatically     /     E   Close";
                 title="Academic calendar    /    Day "+data.Day;
                 for(int i=0;i<6;i++){
                     float row=y+110+65*i;
@@ -249,15 +279,24 @@ public partial class Shop
                 title="Merchant's Compendium   /   "+(volume+1)+" of "+ids.Length;
                 var art=bindings[id].mainTexture;
                 if(art!=null){GUI.color=Color.white;GUI.DrawTextureWithTexCoords(new Rect(x+50,y+112,282,388),art,new Rect(1f/3,0,2f/3,1));}
-                Text(x+377,y+130,475,180,data.Stock[id][1],28,ink,true,true);
-                Text(x+377,y+314,475,115,data.Stock[id][2]+"\n"+data.Available(id)+" copies on the shelves",19,teal,false,true);
-                foot="A / D   Volumes      "+(data.Served>0?"L   Student records      ":"")+"E   Close";
+                var studies=data.Studies(id).ToArray();
+                int issued=data.Distributed.Count(order=>order.Contains(id));
+                Text(x+377,y+102,475,124,data.Stock[id][1],26,ink,true,true);
+                Text(x+377,y+226,475,46,data.Stock[id][2],20,teal,true,true);
+                Fill(x+377,y+280,475,2,"D5BB91");
+                Text(x+377,y+292,475,38,studies.Length==0?"FROM THE COLLECTION":"RELATED COURSES",15,teal,true,true);
+                Text(x+377,y+330,475,118,studies.Length==0?"Independent reading   /   No assigned courses":
+                    string.Join("\n",studies.Take(3))+(studies.Length>3?"\n+ "+(studies.Length-3)+" more":""),17,ink,false,true);
+                Text(x+377,y+452,475,65,"Copies issued in completed visits    /    "+issued+"\nCollection    /    "+ids.Length+" of "+data.Books.Count+" volumes unlocked",16,teal,false,true);
+                foot="A / D   Volumes     W / S   Subjects     "+(data.Served>0 && bookParent!="Records"?"L   Visits     ":"")+"B or E   Return";
             }
             Text(x,y,910,80,title,24,amber,true);
             Fill(x,y+540,910,60,ink);Text(x,y+540,910,60,foot,18,cream,true);
             return true;
         }
         if(!AtDesk) return false;
+        Fill(mid-132,67,264,31,ink);
+        Text(mid-132,67,264,31,"B    Merchant's Compendium",15,amber,true);
         string action=target=="Shop sign" && Preparing?"E   Flip sign to open":target=="Bed"?(data.Closing?"E   Review the day and sleep":"Bed   /   Rest after closing"):
             target=="Letter"?"E   Read correspondence":target=="Compendium"?"E   Browse Compendium":target=="Register"?"E   Student register":target=="Calendar"?"E   Academic calendar":"";
         string route=transform.position.y>Home?"Descend the spiral and head downstairs":transform.position.y>Loft?"Take either staircase down":"Flip the sign on the entrance doors";

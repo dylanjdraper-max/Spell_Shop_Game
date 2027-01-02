@@ -169,6 +169,10 @@ public partial class ShopData
     }
     public string Course(string[] section){return courses[section[1]][2];}
     public IEnumerable<string> Reading(string[] section){return section.Skip(3).Take(3).Where(id=>id!="");}
+    public IEnumerable<string> Studies(string id)
+    {
+        return sections.Values.Where(c=>c[6]!="" && Reading(c).Contains(id)).Select(Course).Distinct();
+    }
     public bool Owned(string id){return owned[Student[0]].Contains(id);}
     readonly int priorSales;
     public int Sold {get{return owned.Values.Sum(set=>set.Count)-priorSales-(Practicing?owned["Charlene"].Count:0);}}
@@ -316,6 +320,9 @@ public partial class ShopData
                 if (visitIndex++ % PerDay == 0) demand.Clear();
                 foreach (string id in order)
                 {
+                    int year;
+                    if(!access.TryGetValue(id,out year) || year>(term+1)/2)
+                        throw new InvalidDataException("Locked reading for "+visit[0]+" term "+term+" / "+id);
                     int count;
                     demand.TryGetValue(id, out count);
                     if (count >= Copies) throw new InvalidDataException("Visits.csv: stock exceeded for " + id);

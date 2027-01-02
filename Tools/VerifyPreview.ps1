@@ -5,7 +5,7 @@ $lines=Get-Content -LiteralPath $Log
 $failures=$lines | Where-Object {$_ -match 'Exception|: False|Pickup failed|Crash!!!|Cannot save|Error:'}
 if ($failures) { throw ($failures -join [Environment]::NewLine) }
 $checks=@(
-    'The Spell Shop 0.0.5 pre-alpha'
+    'The Spell Shop 0.0.6 pre-alpha'
     'Architect layout round trip: True'
     'Architect history: True'
     'Architect original route: True'
@@ -26,6 +26,10 @@ $checks=@(
     'Home Compendium: True'
     'Illustrated bindings loaded: 264'
     'Save and recovery check: True'
+    'Mode gate: True'
+    'Upstairs exploration: True'
+    'Staged shelf copies: True'
+    'Live Compendium: True'
     'Morning sign: True'
     'Doors open: True'
     'Ledger opened: True'

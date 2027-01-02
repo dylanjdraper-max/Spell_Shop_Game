@@ -4,9 +4,19 @@ using System.Linq;
 public partial class Shop
 {
     bool choosing=true, paused, development, panel, resetPrompt;
+    static bool DeveloperBuild {
+        get {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD || SPELLSHOP_DEV
+            return true;
+#else
+            return false;
+#endif
+        }
+    }
     int pending;
     void Choose(int choice)
     {
+        if(choice==3 && !DeveloperBuild) return;
         if(choice!=3 && protectSave) return;
         if(choice==1 && (save.Started || recovered || protectSave)){ resetPrompt=true; return; }
         if(choice==2 && !save.Started) return;
@@ -15,7 +25,7 @@ public partial class Shop
     void BeginMode()
     {
         int choice=pending; pending=0;
-        development=choice==3;
+        development=DeveloperBuild && choice==3;
         if(development) save=new ShopSave();
         if(choice==1 && !ClearCampaign()) {resetPrompt=false;return;}
         choosing=false; resetPrompt=false;
@@ -97,8 +107,8 @@ public partial class Shop
         }else{
             string[] names={"New Campaign","Continue Campaign","Development"};
             string[] details={"Begin your first morning at the shop",save.Started?"Day "+(1+Mathf.Max(0,save.Served-(save.Closing?1:0))/3)+"     /     "+save.Served+" students served":"No campaign saved","F1   Developer tools     /     F2   Architect Mode"};
-            for(int i=0;i<3;i++){
-                float top=y+184+i*105;
+            for(int i=0;i<(DeveloperBuild?3:2);i++){
+                float top=y+(DeveloperBuild?184:235)+i*105;
                 bool disabled=(i==1&&!save.Started)||(i<2&&protectSave);
                 var rect=new Rect(x+48,top,552,88);
                 bool hover=!disabled && rect.Contains(Event.current.mousePosition);
@@ -110,6 +120,6 @@ public partial class Shop
                 if(!disabled && GUI.Button(rect,"",GUIStyle.none)) Choose(i+1);
             }
         }
-        Text(x+25,y+513,598,45,protectSave?"Save protected. Check the Saves folder.":pending!=0?"Opening the shop...":"PRE-ALPHA     /     0.0.5",14,amber,true);
+        Text(x+25,y+513,598,45,protectSave?"Save protected. Check the Saves folder.":pending!=0?"Opening the shop...":"PRE-ALPHA     /     0.0.6",14,amber,true);
     }
 }

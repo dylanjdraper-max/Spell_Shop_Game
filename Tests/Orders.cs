@@ -115,6 +115,8 @@ class Orders
         {
             int i=shop.Served;
             var list=shop.Required(shop.Student);
+            Check(list.All(id=>shop.Unlocked(id) && shop.Available(id)>0 && shop.Studies(id).Any()));
+            Check(shop.Distributed.Count==i);
             purchases.UnionWith(list);
             sold+=list.Count;
             Check(shop.Day==i/3+1 && int.Parse(shop.Student[1])==1+i/9);
