@@ -21,7 +21,10 @@ public partial class Shop
     AudioSource bell;
     readonly List<GameObject> pile=new List<GameObject>();
     int record, volume, selected;
-    bool NearCounter {get{return transform.position.y<3 && Mathf.Abs(transform.position.x)<2.4f && Mathf.Abs(transform.position.z-2.5f)<3.1f;}}
+    bool NearCounter {get{
+        Vector3 p=counterRoot.InverseTransformPoint(transform.position)+counterPivot;
+        return Mathf.Abs(p.y-1)<1.7f && Mathf.Abs(p.x)<2.4f && Mathf.Abs(p.z-2.5f)<3.1f;
+    }}
 
     readonly Dictionary<string,GameObject> seals=new Dictionary<string,GameObject>();
     void SyncSeals()
@@ -46,6 +49,7 @@ public partial class Shop
     void FurnishOffice()
     {
         for(int i=0;i<2;i++){
+            Furnishing(i==0?"Wand door":"Potion door");
             float x=5.18f+1.18f*i;
             Part(x,1.32f,4.65f,1.12f,2.64f,.2f,trim,i==0?"Wands":"Potion kits");
             Part(x,1.34f,4.53f,1.01f,2.42f,.04f,i==0?teal:"70344A");
@@ -106,12 +110,14 @@ public partial class Shop
 
     void RefreshPile()
     {
-        foreach(var obj in pile) Destroy(obj);
+        foreach(var obj in pile){obj.SetActive(false);Destroy(obj);}
         pile.Clear();
         for(int i=0;i<data.Counter.Count;i++){
             var obj=Part((i%3-1)*.43f,1.083f+.067f*(i/3),2.28f,.066f,.4f,.48f,oak,"Counter");
             obj.transform.rotation=Quaternion.Euler(0,0,90);
             obj.GetComponent<Renderer>().sharedMaterial=bindings[data.Counter[i]];
+            obj.transform.SetParent(counterRoot,false);
+            obj.transform.localPosition-=counterPivot;
             pile.Add(obj);
         }
     }
@@ -235,7 +241,7 @@ public partial class Shop
                 foot="A / D   Earlier or later visit      L   Back";
             }else if(page=="Letter"){
                 title="Briarwick Academy   /   Authorization";
-                Text(x+65,y+125,780,300,"Day "+data.Day+"   /   Briarwick Academy"+"\n\nThe school authorizes you to supply books through Year "+data.Year+".\n\n"+data.Books.Count(data.Unlocked)+" volumes are available. Three students are expected today.\n\nThe shop entrance is beneath the clock.",22,ink,false,true);
+                Text(x+65,y+125,780,300,"Day "+data.Day+"   /   Briarwick Academy"+"\n\nThe school authorizes you to supply books through Year "+data.Year+".\n\n"+data.Books.Count(data.Unlocked)+" volumes are available. Three students are expected today.\n\nFlip the sign on the entrance doors.",22,ink,false,true);
             }else{
                 var ids=data.Books.Where(data.Unlocked).ToArray();
                 if(ids.Length==0){Text(x,y+130,910,98,"All subjects are locked. E to close.",21,ink,true);return true;}
@@ -254,7 +260,7 @@ public partial class Shop
         if(!AtDesk) return false;
         string action=target=="Shop sign" && Preparing?"E   Flip sign to open":target=="Bed"?(data.Closing?"E   Review the day and sleep":"Bed   /   Rest after closing"):
             target=="Letter"?"E   Read correspondence":target=="Compendium"?"E   Browse Compendium":target=="Register"?"E   Student register":target=="Calendar"?"E   Academic calendar":"";
-        string route=transform.position.y>Home?"Descend the spiral and head downstairs":transform.position.y>Loft?"Take either staircase down":"Flip the sign beneath the clock";
+        string route=transform.position.y>Home?"Descend the spiral and head downstairs":transform.position.y>Loft?"Take either staircase down":"Flip the sign on the entrance doors";
         if(transform.position.y>Home && transform.position.z>-16.1f && Mathf.Abs(transform.position.x)<2.8f)
             route="Desk    /    Compendium     Letter     Students     Calendar";
         if(data.Closing) route=transform.position.y>Home?"Use the bed to review and sleep":"Take the central spiral upstairs to bed";

@@ -125,7 +125,7 @@ public partial class Shop
         return Track(root,id,kind);
     }
     void AddObject(string kind,Piece copy=null){
-        if(pieces.Count>=521){statusLine="500 additions per layout.";return;}
+        if(pieces.Count>=props.Count+500){statusLine="500 additions per layout.";return;}
         Remember();
         var p=Construct(kind,"add/"+System.Guid.NewGuid().ToString("N"));
         if(copy!=null){

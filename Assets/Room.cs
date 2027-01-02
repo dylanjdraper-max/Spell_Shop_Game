@@ -8,6 +8,15 @@ public partial class Shop
     Shader surface;
     GameObject glasses,ribbons,brooch;
     GameObject sheet;
+    Transform counterRoot;
+    readonly List<Transform> decor=new List<Transform>();
+    Transform Furnishing(string label){
+        var t=Group(label);decor.Add(t);return t;
+    }
+    Vector3 CounterPoint(Vector3 world){return counterRoot.TransformPoint(world-counterPivot);}
+    Vector3 counterPivot;
+    Vector3 CounterStart {get{return CounterPoint(new Vector3(0,1,0));}}
+    float CounterYaw {get{return counterRoot.eulerAngles.y;}}
     static Color Paint(string hex)
     {
         Color c;
@@ -35,6 +44,7 @@ public partial class Shop
         for(int i=0;i<75;i++)
             Part(0,-.01f,-24.8f+i*.4f,21,.02f,.39f,i%2==0?"945941":"885039");
         UpperFloor();
+        Furnishing("Aisle runner");
         Part(0,.006f,-12,2.6f,.012f,26,"862E40");
         foreach(int side in new[]{-1,1}) Part(side*1.35f,.006f,-12,.09f,.012f,26,gold);
         for(int j=0;j<12;j++)
@@ -42,6 +52,7 @@ public partial class Shop
             Part(0,.016f,-1-j*2,.44f,.006f,.44f,gold).transform.Rotate(0,45,0);
             Part(0,.021f,-1-j*2,.35f,.005f,.35f,"862E40").transform.Rotate(0,45,0);
         }
+        buildingBay=null;
         Part(0,Loft/2,-25,21,Loft,.2f,teal,"Wall");
         Part(0,Loft/2,5,21,Loft,.2f,teal,"Wall");
         var palette=new[]{"843949","D38945","26666C","768449","594069","B15438"};
@@ -51,8 +62,9 @@ public partial class Shop
             for(int i=-8;i<=8;i++) Part(i,2,s==1?4.88f:-24.88f,.055f,4,.04f,"367777");
             Part(0,.53f,s==1?4.8f:-24.8f,18,1.06f,.14f,oak);
             Part(0,1.05f,s==1?4.74f:-24.74f,18,.07f,.16f,gold);
+            Furnishing(s<0?"Left bookcase":"Right bookcase");
             float x=s*3.13f;
-            Part(x,1.9f,4.67f,3.19f,3.8f,.4f,"291F2A");
+            Part(x,1.9f,4.67f,3.19f,3.8f,.4f,"291F2A","Bookcase");
             for(int j=0;j<5;j++)
             {
                 float y=.58f+j*.65f;
@@ -68,18 +80,25 @@ public partial class Shop
             }
             foreach(int e in new[]{-1,1}) Part(x+e*1.57f,1.95f,4.31f,.15f,3.9f,.42f,oak);
             Part(x,3.85f,4.28f,3.38f,.16f,.56f,gold);
+            buildingBay=null;
+        }
+        var moonArt=Furnishing("Moon art");
+        Part(0,2.49f,4.68f,2.78f,.08f,2.78f,gold,"",tube).transform.Rotate(90,0,0);
+        counterRoot=Furnishing("Service counter");
+        foreach(int s in new[]{-1,1}){
             Part(s*1.77f,1.31f,2.42f,.055f,.32f,.055f,gold,"",tube);
             Part(s*1.77f,1.64f,2.42f,.36f,.46f,.36f,"FFDA8500","",ball);
             foreach(float y in new[]{1.11f,1.46f,1.82f})
                 Part(s*1.77f,y,2.42f,.32f,.04f,.32f,gold,"",tube);
         }
-        Part(0,2.49f,4.68f,2.78f,.08f,2.78f,gold,"",tube).transform.Rotate(90,0,0);
+        buildingBay=moonArt;
         Part(0,2.49f,4.57f,2.63f,.055f,2.63f,"43799500","",tube).transform.Rotate(90,0,0);
         for(int i=0;i<8;i++) Part(0,2.49f,4.5f,.034f,2.63f,.03f,gold).transform.Rotate(0,0,i*22.5f);
         Part(0,2.49f,4.43f,1.34f,.05f,1.34f,gold,"",tube).transform.Rotate(90,0,0);
         Part(0,2.49f,4.37f,1.22f,.04f,1.22f,"23456300","",tube).transform.Rotate(90,0,0);
         Part(0,2.49f,4.29f,.78f,.78f,.05f,"FFDF8A00","",ball);
         Part(.13f,2.58f,4.24f,.68f,.68f,.05f,"23456300","",ball);
+        buildingBay=counterRoot;
         Part(0,.49f,2.5f,4,.98f,1,trim,"Counter");
         Part(0,1,2.5f,4.18f,.1f,1.13f,oak,"Counter");
         Part(0,.961f,1.924f,4.18f,.032f,.025f,gold);
@@ -101,6 +120,7 @@ public partial class Shop
         Part(-1.12f,1.255f,2.31f,.21f,.012f,.21f,gold).transform.Rotate(0,45,0);
         Part(1.12f,1.12f,2.31f,.54f,.075f,.54f,gold,"Ledger",tube);
         Part(1.12f,1.31f,2.31f,.39f,.39f,.39f,"65DACC","Ledger",ball);
+        buildingBay=null;
         pupil=Part(0,1.02f,3.4f,.66f,.94f,.5f,"343157","Student",ball);
         var root=pupil.transform;
         brooch=new GameObject("Moss leaf pin");
@@ -208,7 +228,11 @@ public partial class Shop
                 Part(x,6.04f,z,1.63f,.08f,1.63f,trim,"",tube);
                 Part(x,10.86f,z,1.9f,.14f,1.9f,oak);
             }
-            foreach(float z in new[]{-9f,-17f,-22f}) Pendant(s*6.7f,9.2f,z);
+            foreach(float z in new[]{-9f,-17f,-22f}){
+                Furnishing((s<0?"West":"East")+" lamp "+(int)-z);
+                Pendant(s*6.7f,9.2f,z);
+                buildingBay=null;
+            }
             for(int j=0;j<8;j++)
                 Part(s*10.34f,4.35f,3-j*3.8f,.09f,3.98f,.19f,oak);
             // Tall inset windows above the old counter and rear gallery.
@@ -223,6 +247,7 @@ public partial class Shop
             }
         }
         Part(0,Loft-.25f,-13.24f,6.7f,.09f,.08f,gold);
+        Furnishing("Hall chandelier");
         Part(0,8.55f,-9.5f,3,.055f,3,gold,"",tube);
         Part(0,8.62f,-9.5f,2.87f,.048f,2.87f,trim,"",tube);
         for(int i=0;i<8;i++) Pendant(1.4f*Mathf.Cos(i*Mathf.PI/4),8.3f,-9.5f+1.4f*Mathf.Sin(i*Mathf.PI/4));
@@ -243,6 +268,7 @@ public partial class Shop
         buildingBay=null;
         foreach(int side in new[]{-1,1})
         {
+            Furnishing(side<0?"Left tapestry":"Right tapestry");
             Part(side*4.6f,3.62f,-24.57f,1.48f,4.55f,.09f,"852F43");
             Part(side*4.6f,5.91f,-24.56f,1.93f,.12f,.16f,gold);
             Part(side*4.6f,3.6f,-24.49f,.86f,.86f,.05f,gold).transform.Rotate(0,0,45);
@@ -250,6 +276,7 @@ public partial class Shop
             foreach(int edge in new[]{-1,1})
                 Part(side*4.6f+edge*.65f,3.62f,-24.5f,.036f,4.55f,.04f,gold);
             // Merchant's pennants hang from the gallery fascia.
+            Furnishing(side<0?"Left pennant":"Right pennant");
             float px=side*2.25f;
             Part(px,5.11f,-13.15f,1.24f,2.55f,.06f,"77243F");
             Part(px,3.84f,-13.15f,.875f,.875f,.06f,"77243F").transform.Rotate(0,0,45);
@@ -257,11 +284,13 @@ public partial class Shop
             Part(px,5.06f,-13.09f,.66f,.66f,.035f,gold).transform.Rotate(0,0,45);
             Part(px,5.06f,-13.05f,.44f,.44f,.035f,"77243F").transform.Rotate(0,0,45);
         }
+        buildingBay=null;
         Staircase(StairX,3.4f);
         Staircase(-StairX,-13.3f);
         // Staggered low displays leave a through route on either side.
         foreach(int side in new[]{-1,1})
         {
+            Furnishing(side<0?"Left display":"Right display");
             float x=side*3.6f,z=-19+side*1.6f;
             Part(x,.45f,z,3.25f,.9f,1.26f,trim,"Display");
             Part(x,.92f,z,3.36f,.11f,1.35f,oak,"Display");
@@ -272,6 +301,7 @@ public partial class Shop
                 Part(x+j,1.34f,z,.55f,.49f,.55f,"558054","",ball);
             }
         }
+        buildingBay=null;
     }
 
     void Staircase(float x,float start)

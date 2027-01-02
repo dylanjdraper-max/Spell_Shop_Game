@@ -19,6 +19,13 @@ public partial class Shop
                 if(p.root.position.y<-.3f || p.root.position.y>16 || Mathf.Abs(p.root.position.x)>10.6f ||
                    p.root.position.z< -25.2f || p.root.position.z>5.2f)return "Outside the shop: "+p.root.name;
             }
+            var checkout=CounterStart;
+            var checkoutCell=new Vector2Int(Mathf.RoundToInt(4*checkout.x),Mathf.RoundToInt(4*checkout.z));
+            if(!cells[0].Contains(checkoutCell) || Mathf.Abs(checkout.y-1)>.35f ||
+                Vector3.Angle(counterRoot.up,Vector3.up)>1 ||
+                Vector3.Distance(checkout+Vector3.up*.65f,sheet.transform.position)>3.15f ||
+                Physics.RaycastAll(checkout+Vector3.up*.65f,sheet.transform.position-checkout-Vector3.up*.65f,Vector3.Distance(checkout+Vector3.up*.65f,sheet.transform.position)).Any(h=>h.transform!=sheet.transform && !pile.Contains(h.collider.gameObject)))
+                return "Keep the counter upright with a clear approach on the sales floor.";
             foreach(int side in new[]{-1,1}){
                 float z=side<0?-13.3f:3.4f;
                 if(!cells[0].Contains(new Vector2Int(side*33,Mathf.RoundToInt((z+.65f)*4))) ||
@@ -75,6 +82,39 @@ public partial class Shop
         Debug.Log("Architect selection: "+(hit && desk.root.position==center && eyes.orthographic));
         ToggleArchitect();
         Debug.Log("Architect playtest: "+(!architect && !eyes.orthographic && eyes.transform.parent==transform && player.enabled));
+        Debug.Log("Fixed pillars: "+(Enumerable.Range(0,16).All(i=>props.Contains(shelfRoots[i])!=RoundBay(i))));
+        bool selected=true;
+        foreach(string name in new[]{"Entrance clock","Left tapestry","Right pennant","Moon art","Service counter","Entrance","Left bookcase"}){
+            var item=pieces["shop/"+name];
+            var pos=item.root.position;
+            var direction=pos.z< -10?Vector3.back:Vector3.forward;
+            if(name=="Service counter")pos=CounterPoint(new Vector3(0,.65f,2.5f));
+            MoveTo(pos-direction*2-Vector3.up*.65f,direction.z<0?180:0,0);
+            Physics.SyncTransforms();
+            if(Aim()!=item){Debug.LogWarning("Missed "+name);selected=false;}
+        }
+        Debug.Log("Decor selection: "+selected);
+        var pose=new PoseData(counterRoot);
+        morning=false;ShowStudent();
+        var paperAt=sheet.transform.localPosition;
+        var studentAt=pupil.transform.localPosition;
+        counterRoot.position+=Vector3.back*7;
+        counterRoot.Rotate(0,90,0);
+        MoveTo(Vector3.up,0,0);
+        bool moved=!NearCounter;
+        MoveTo(CounterStart,CounterYaw,0);
+        Physics.SyncTransforms();
+        var ray=sheet.transform.position-eyes.transform.position;
+        bool listReady=Physics.Raycast(eyes.transform.position,ray,out RaycastHit orderHit,3.2f) && orderHit.transform==sheet.transform;
+        data.Collect(ShopData.ClassList);
+        foreach(var id in data.Required(data.Student))data.Take(id);
+        data.Deposit();RefreshPile();
+        bool staged=pile.Count>0 && pile.All(p=>p.transform.parent==counterRoot);
+        Debug.Log("Counter relocation: "+(moved && NearCounter && listReady && staged && sheet.transform.parent==counterRoot && pupil.transform.parent==counterRoot &&
+            sheet.transform.localPosition==paperAt && pupil.transform.localPosition==studentAt));
+        data.EmptyHands();RefreshPile();morning=true;ShowStudent();
+        pose.Apply(counterRoot);
+        MoveTo(Vector3.up,0,0);
         string issue=ValidatePlan();
         Debug.Log("Architect original route: "+(issue==null));
         if(issue!=null)Debug.LogWarning(issue);
@@ -97,7 +137,7 @@ public partial class Shop
             StorePlan(DefaultFile);
             ApplyPlan(originalPlan);
             ApplyPlan(File.ReadAllText(DefaultFile));
-            Debug.Log("Architect layout round trip: "+(pieces["add/test"].finish==2 && pieces["add/test"].root.localScale.x>1 && pieces.Count==22));
+            Debug.Log("Architect layout round trip: "+(pieces["add/test"].finish==2 && pieces["add/test"].root.localScale.x>1 && pieces.Count==props.Count+1));
         }finally{
             if(File.Exists(DefaultFile))File.Delete(DefaultFile);
             if(System.IO.Directory.Exists(planRoot))System.IO.Directory.Delete(planRoot);

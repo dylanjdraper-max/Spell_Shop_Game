@@ -28,8 +28,9 @@ public partial class Shop
     void LoadBindings()
     {
         var shader=Resources.Load<Shader>("BookCloth");
-        var pack=Resources.Load<TextAsset>("Bindings");
-        using(var reader=new System.IO.BinaryReader(new System.IO.MemoryStream(pack.bytes)))
+        string file=System.IO.Path.Combine(Application.dataPath,"Bindings.bytes");
+        var pack=System.IO.File.Exists(file)?null:Resources.Load<TextAsset>("Bindings");
+        using(var reader=new System.IO.BinaryReader(new System.IO.MemoryStream(pack==null?System.IO.File.ReadAllBytes(file):pack.bytes)))
         {
             while(reader.BaseStream.Position<reader.BaseStream.Length)
             {
@@ -43,7 +44,7 @@ public partial class Shop
                 bindings.Add(id,new Material(shader){name=id,mainTexture=atlas});
             }
         }
-        Resources.UnloadAsset(pack);
+        if(pack!=null)Resources.UnloadAsset(pack);
         Debug.Log("Illustrated bindings loaded: "+bindings.Count);
     }
     void OnDestroy()
@@ -176,7 +177,7 @@ public partial class Shop
         {
             float level=ShelfCenter(i).y>=Loft?Loft:0;
             if(Mathf.Abs(eyes.transform.position.y-level-1.55f)>1.2f) continue;
-            var sign=ShelfCenter(i)+Vector3.up*1.2f*shelfRoots[i].localScale.y;
+            var sign=ShelfCenter(i)+Vector3.up*(RoundBay(i)?2.46f:1.2f)*shelfRoots[i].localScale.y;
             bool pillar=RoundBay(i);
             var front=pillar?Vector3.ProjectOnPlane(eyes.transform.position-sign,Vector3.up).normalized:
                 shelfRoots[i].forward;
@@ -268,7 +269,10 @@ public partial class Shop
             }
             StairIcon(x+29,top+10);
             StairIcon(x+146,top+140);
-            if(floor==0) Text(x+57,top+4,84,25,"Counter",13,ink,true);
+            if(floor==0){
+                var pos=CounterPoint(new Vector3(0,1,2.5f));
+                Text(x+56-pos.x*6.25f,top+24-pos.z*7.05f,84,25,"Counter",13,ink,true);
+            }
             int index=0;
             for(int i=0;i<bays.Length;i++)
             {

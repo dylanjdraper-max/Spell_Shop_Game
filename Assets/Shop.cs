@@ -45,7 +45,7 @@ public partial class Shop : MonoBehaviour
     void Start()
     {
         preview=System.Environment.GetCommandLineArgs().Contains("-shopPreview");
-        Debug.Log("The Spell Shop 0.0.4 pre-alpha");
+        Debug.Log("The Spell Shop 0.0.5 pre-alpha");
         LoadProgress();
         Application.targetFrameRate=60;
         if(!preview){
@@ -85,6 +85,8 @@ public partial class Shop : MonoBehaviour
         Library();
         IndexObjects();
         InitPlan();
+        pupil.transform.SetParent(counterRoot,true);
+        MoveTo(CounterStart,CounterYaw,13.5f);
         string draft=save.Draft;
         professorSort=save.ProfessorSort;
         string practiceDraft=save.Practice;
@@ -105,7 +107,7 @@ public partial class Shop : MonoBehaviour
         if(morning) Morning();
         if(!preview && !data.Done && !data.Closing && (practiceDraft!="" ||
             System.Environment.GetCommandLineArgs().Contains("-shopPractice"))) StartPractice(practiceDraft);
-        if(data.Closing) MoveTo(new Vector3(0,1,0),180,0);
+        if(data.Closing) MoveTo(CounterStart,CounterYaw+180,0);
         if(!preview && !development && !save.Started){save.Started=true; Persist();}
         if (preview) StartCoroutine(Preview());
         else Pointer(false);
@@ -126,7 +128,7 @@ public partial class Shop : MonoBehaviour
         pupil.GetComponent<Renderer>().material.color=Paint(new[]{"343157","216765","97465D","573F72","9D572B","466339","75463F","2D597F","933D43","A96023"}[visitor]);
         float growth=data.Practicing?1f:1f+.045f*((int.Parse(data.Student[1])-1)/2);
         pupil.transform.localScale=new Vector3(visitor%2==0?.66f:.73f,.94f*growth,.5f);
-        pupil.transform.position=new Vector3(0,1.02f+.47f*(growth-1),3.4f);
+        pupil.transform.localPosition=new Vector3(0,1.02f+.47f*(growth-1),3.4f)-counterPivot;
     }
 
     void Tell(string message) { notice = message; until = Time.time + 6; }

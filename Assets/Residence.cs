@@ -141,12 +141,15 @@ public partial class Shop
             Part(x,Home+1.24f,-13.4f,.26f,.016f,.26f,i==1?"922F3C":gold).transform.Rotate(0,45,0);
         }
         buildingBay=null;
+        Furnishing("Study rug");
         for(int i=0;i<3;i++) Part(0,Home+.017f+i*.005f,-14.64f,4.55f-i*.15f,.005f,1.78f-i*.15f,i==1?gold:"7C3341");
         foreach(int side in new[]{-1,1}){
+            Furnishing(side<0?"Left desk lamp":"Right desk lamp");
             float x=side*1.73f;
             Part(x,Home+1.46f,-12.83f,.07f,.85f,.07f,gold);
             Part(x,Home+1.86f,-12.83f,.38f,.48f,.38f,"FFE19900","",ball);
             Part(x,Home+2.12f,-12.83f,.41f,.043f,.41f,trim,"",tube);
         }
+        buildingBay=null;
     }
 }

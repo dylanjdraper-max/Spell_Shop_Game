@@ -56,13 +56,13 @@ class Bindings
         "orbit moon stars compass sun moon stars orbit book",
         "spark house fire hammer heart wand flask house wand clock",
         "shield bolt snake shield sword compass eye gem heart bolt wing",
-        "leaf flower book house tree leaf moon flower tree flower heart sun sprout flask",
-        "orbit wand clock book house wand book gem sun crown scales clock ghost crown gem",
-        "flask fire book flask bolt sprout shield hammer eye leaf drop clock book scales drop leaf eye",
-        "butterfly gem moon book orbit leaf snake eye hammer scales wing paw",
-        "rune stars tree hammer gem house compass rune hammer house bolt",
-        "eye stars book house compass moon sun eye stars book crown clock moon",
-        "paw compass heart fire fish gem wing egg leaf moon snake fish sun",
+        "leaf flower book house tree leaf moon flower tree flower heart sun sprout flask sprout sun wand tree clock leaf",
+        "orbit wand clock book house wand book gem sun crown scales clock ghost crown gem clock crown book",
+        "flask fire book flask bolt sprout shield hammer eye leaf drop clock book scales drop leaf eye drop fire flask eye scales spark moon",
+        "butterfly gem moon book orbit leaf snake eye hammer scales wing paw butterfly flask paw gem tree wing eye leaf wing sprout",
+        "rune stars tree hammer gem house compass rune hammer house bolt book rune spark hammer gem house compass house wand rune hammer",
+        "eye stars book house compass moon sun eye stars book crown clock moon clock moon stars eye bolt book moon scales ghost stars sun orbit eye clock crown spark hand",
+        "paw compass heart fire fish gem wing egg leaf moon snake fish sun paw wing fish book shield egg heart compass paw hand",
         "heart book snake eye spark shield sprout hand bolt book leaf sprout hand",
         "ghost spark book moon wand compass scales wing orbit tree ghost house eye flask",
         "gem wing fire drop compass book hammer gem bolt wing fire fish drop stars shield",
@@ -198,7 +198,7 @@ class Bindings
         Mark(motif,64,cy,.89f,foil,accent,plate);
         Mark(crest,64,75,.45f,foil,accent,field);
         if(roman!="")Letter(roman,baseInk,64,264,118,58,42);
-        else for(int j=0;j<=n/4;j++)Spark(64+(j-n/4*.5f)*26,270,11,foil);
+        else for(int j=0;j<=n/4;j++)Spark(64+(j-n/4*.5f)*(n>=20?15:26),270,11,foil);
         g.ResetClip();
     }
     static void Main(){

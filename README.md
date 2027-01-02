@@ -1,13 +1,21 @@
-# The Spell Shop 0.0.4 | Architect Mode
+# The Spell Shop 0.0.5 | Shop fixtures and books
 
-Open Builds/Playtest-0.0.4/SpellShop.exe and choose **3 Development**. Press **F2** in the world to edit. The campaign stays separate. F2 returns to a playable session with the changes in place. Esc closes tools or cancels a drag. Return to mode selection via the pause menu.
+Open Builds/Playtest-0.0.5/SpellShop.exe and choose **3 Development**. Press **F2** in the world to edit. The campaign stays separate. F2 returns to a playable session with the changes in place. Esc closes tools or cancels a drag. Return to mode selection via the pause menu.
+
+### What's on the shelves
+
+The 64 creator-approved additions in the [Book Workshop](https://docs.google.com/spreadsheets/d/1D9VMbsNuj0O7nLOnp3-ZGTV-aSbksgSD2cWcJEEmFnc/edit) bring the collection to 250 title families, 264 individually illustrated volumes and 1,320 physical copies. All are available in Development. Campaign unlocks the new browsing titles with each subject. Required reading, existing IDs and student orders remain unchanged. The Windows build copies the binding pack alongside the player data to override the older embedded pack.
+
+### Fixed and editable fixtures
+
+The four round pillar shelves, structural walls, columns and original stairs stay put. Move regular stocked cases, display tables, entrance doors, service counter, clock, tapestry panels, pennants, lights and rugs independently. Aim at the counter front or worktop. The customer, sheet, counter books, checkout zone and teleport point follow the counter. Keep its approach clear. Older named designs load with the new fixtures in their original locations and the pillars fixed. Use Tab > Layouts to open Workshop.
 
 ### Edit a room
 
 1. Aim at a shelf or furnishing. Left click selects it. Hold and drag across the floor. The gold box frames the selection. Press Y before dragging to raise it. Press Y again to release the axis.
 2. Use R or Shift+R to rotate, X/Y/Z to constrain, + or - to resize, and G to change snapping. The grid uses quarter-unit steps. Hold Shift for fine movement. The mouse wheel moves a selection in perspective and zooms from above.
 3. Tab or right click opens the design desk. Object provides position, rotation, scale, finish, locking and reset controls. Click the finish name to cycle. For subject fixtures, cycle the destination bay then swap to move both shelves with their books. Check the routes after changing shelf sizes.
-4. Choose Catalogue and search for a piece. It appears at the center ray on the current floor. Ctrl+D duplicates and Delete removes an addition. The 21 required groups are protected. Duplicating a fixture creates a decorative counterpart. The stock, registration and gameplay actions stay with the original.
+4. Choose Catalogue and search for a piece. It appears at the center ray on the current floor. Ctrl+D duplicates and Delete removes an addition. The 40 required groups are protected. Duplicating a fixture creates a decorative counterpart. The stock, registration and gameplay actions stay with the original.
 5. Ctrl+Z undoes, Ctrl+Y redoes. History holds 48 changes in memory. F2 playtests. Re-enter the editor with F2 to keep working.
 
 ### Views
@@ -18,7 +26,7 @@ V cycles walking, free flight, overhead perspective and orthographic plan. WASD 
 
 Ctrl+S saves the current named design, initially Workshop. Use Tab > Layouts to save under another name, load, restore the original, check routes or set a default. JSON files live under Layouts next to the player. Saving a matching name replaces the draft and retains the last copy as .bak. Share a named JSON file to hand off a design. No campaign or inventory data is included. The default is a separate _Default.json snapshot loaded on the next Campaign or Development start. To revert, restore the original and set it as default again. If necessary, move _Default.json out of Layouts while the game is closed.
 
-Validation samples starting points, the three floor routes, landings, desk items, bed, sign and all 1,000 book spines. It cannot guarantee every object is collision-free. Inspect stairs, door clearances and sightlines before accepting a layout. Keep stock on the two sales floors. The directory follows subject locations. Custom additions do not redraw the underlying building plan. The original structure, counter, roof and floor openings are fixed. Added stairs require open space above. Extra merchandise displays are scenery, and light fixtures use the current graybox rendering.
+Validation samples starting points, the three floor routes, landings, desk items, bed, sign and all 1,320 book spines. It cannot guarantee every object is collision-free. Inspect stairs, door clearances and sightlines before accepting a layout. Keep stock on the two sales floors. The directory follows subject locations. Custom additions do not redraw the underlying building plan. The original structure, roof and floor openings are fixed. Added stairs require open space above. Extra merchandise displays are scenery, and light fixtures use the current graybox rendering.
 
 F1 scenarios include a copy of the layout. Loading a scenario replaces the session design. Save your work separately before changing modes. The 0.0.3 instructions below describe the original implementation. The new build keeps the same campaign format.
 

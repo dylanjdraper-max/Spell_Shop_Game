@@ -3,7 +3,7 @@
 param(
     [switch]$Development,
     [string]$Template = 'Builds\VerifiedPlayer',
-    [string]$Output = 'Builds\Playtest-0.0.4',
+    [string]$Output = 'Builds\Playtest-0.0.5',
     [string]$Editor = 'D:\Unity\6000.0.62f1\Editor'
 )
 $ErrorActionPreference = 'Stop'
@@ -35,6 +35,7 @@ try {
     foreach ($file in Get-ChildItem Assets\StreamingAssets -File | Where-Object Extension -ne '.meta') {
         [IO.File]::Copy($file.FullName,"$dest\$data\$($file.Name)",$false)
     }
+    [IO.File]::Copy("$pwd\Assets\Resources\Bindings.bytes","$dest\SpellShop_Data\Bindings.bytes",$false)
     $refs = Get-ChildItem "$dest\$managed" -Filter '*.dll' | ForEach-Object { "/reference:$($_.FullName)" }
     $flags = @()
     if ($Development) { $flags += "/define:SPELLSHOP_DEV" }

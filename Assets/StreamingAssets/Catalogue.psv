@@ -43,6 +43,12 @@ D11|Herbs of the Healing Garden|Herbology|1
 D12|The Seasonal Herbarium|Herbology|1
 D13|Growing Under Unusual Conditions|Herbology|1
 D14|Alchemist's Garden|Herbology|1
+D15|The Fruits of Magic|Herbology|1
+D16|Farmer's Enchantments|Herbology|1
+D17|From Seed to Spell|Herbology|1
+D18|Grafting for Magical Woodwork|Herbology|1
+D19|Seasons of Change|Herbology|1
+D20|The language of Leaves|Herbology|1
 E01|World History of Magic|History of Magic|1
 E02|The First Spellcasters|History of Magic|1
 E03|Magic Through the Ages|History of Magic|1
@@ -58,6 +64,9 @@ E12|A Chronology of Magical History|History of Magic|1
 E13|When the Dead Still Paid the Ferryman|History of Magic|1
 E14|The Thirteenth Place Setting|History of Magic|1
 E15|Reading the Scars of the Golden Fleece|History of Magic|1
+E16|The Missing Century|History of Magic|1
+E17|An Inconvenient History of Magic|History of Magic|1
+E18|A People's History of Spellcasting|History of Magic|1
 F01|Practical Potions|Potions|2
 F02|Principles of Potion Brewing|Potions|1
 F03|The Brewer's Handbook|Potions|1
@@ -75,6 +84,13 @@ F14|The Alchemist's Measurement Tables|Potions|1
 F15|The Bottle That Must Be Opened at Sea|Potions|1
 F16|The Orchard of the Half-Poisoned Apple|Potions|1
 F17|Three Drops from the Well of Mímir|Potions|1
+F18|Liquid Arts|Potions|1
+F19|Beneath the Boiling Point|Potions|1
+F20|The Viscosity of Magic|Potions|1
+F21|The Unfortunate Adventures of an Amateur Alchemist|Potions|1
+F22|Flask, Vial, or Ampule: Doses Matter|Potions|1
+F23|Spoonful of Sorcery|Potions|1
+F24|Discovering the Unbrewed|Potions|1
 G01|Practical Transfiguration|Transfiguration|2
 G02|Principles of Magical Transformation|Transfiguration|1
 G03|The Changing Shape of Things|Transfiguration|1
@@ -87,6 +103,16 @@ G09|Transforming Complex Objects|Transfiguration|1
 G10|The Limits of Transfiguration|Transfiguration|1
 G11|Seven Ravens and the Key of Bone|Transfiguration|1
 G12|An Inventory of Circe’s Guests|Transfiguration|1
+G13|The Shape of Otherwise|Transfiguration|1
+G14|The Inconvenience of Being a Teapot|Transfiguration|1
+G15|A Little Less Human|Transfiguration|1
+G16|The Original Article|Transfiguration|1
+G17|Wood Would Be Glass|Transfiguration|1
+G18|The Trouble with Tails|Transfiguration|1
+G19|An Object of Uncertain Identity|Transfiguration|1
+G20|Teapot to Tortoise|Transfiguration|1
+G21|Thimble to Thestral|Transfiguration|1
+G22|Toad to Toadstool|Transfiguration|1
 H01|Reading and Writing Runes|Rune Magic / Enchanting|1
 H02|Runic Patterns and Arrangements|Rune Magic / Enchanting|1
 H03|Inscriptions on Wood, Stone and Metal|Rune Magic / Enchanting|1
@@ -98,6 +124,17 @@ H08|Layered and Compound Enchantments|Rune Magic / Enchanting|1
 H09|Testing and Repairing Enchantments|Rune Magic / Enchanting|1
 H10|Enchantments for the Modern Home|Rune Magic / Enchanting|1
 H11|Why Your Runes Aren't Working|Rune Magic / Enchanting|1
+H12|The Grammar of Magic|Rune Magic / Enchanting|1
+H13|Between the Lines|Rune Magic / Enchanting|1
+H14|Rune for Improvement|Rune Magic / Enchanting|1
+H15|The Written and the Wrought|Rune Magic / Enchanting|1
+H16|Carved in Sorcery|Rune Magic / Enchanting|1
+H17|The Enchantment of Ordinary Things|Rune Magic / Enchanting|1
+H18|The Architecture of the Impossible|Rune Magic / Enchanting|1
+H19|A House with Other Ideas|Rune Magic / Enchanting|1
+H20|The Art of Imbuement|Rune Magic / Enchanting|1
+H21|The Inscribed World|Rune Magic / Enchanting|1
+H22|The Artificer's Apprentice|Rune Magic / Enchanting|1
 I01|Practical Astromancy|Astromancy / Astrology|1
 I02|Principles of Astrology|Astromancy / Astrology|1
 I03|The Astrologer's Handbook|Astromancy / Astrology|1
@@ -111,6 +148,23 @@ I10|Reading the Cards|Astromancy / Astrology|1
 I11|The Major and Minor Arcana|Astromancy / Astrology|1
 I12|The Limitations of Prophecy|Astromancy / Astrology|1
 I13|On the Unreliability of Omens|Astromancy / Astrology|1
+I14|The Inconvenience of Knowing Tomorrow|Astromancy / Astrology|1
+I15|A Most Uncertain Future|Astromancy / Astrology|1
+I16|The Things the Stars Won't Tell You|Astromancy / Astrology|1
+I17|The Horoscope of an Unremarkable Man|Astromancy / Astrology|1
+I18|Mercury Made Me Do It|Astromancy / Astrology|1
+I19|Yesterday's Prophecies|Astromancy / Astrology|1
+I20|The Moon in All Her Moods|Astromancy / Astrology|1
+I21|The Probability of Prophecy|Astromancy / Astrology|1
+I22|The Art of Reading Nothing|Astromancy / Astrology|1
+I23|The Stars Have Other Plans|Astromancy / Astrology|1
+I24|The Many Faces of Fortune|Astromancy / Astrology|1
+I25|A Celestial State of Mind|Astromancy / Astrology|1
+I26|The Perils of Premonition|Astromancy / Astrology|1
+I27|Tomorrow, Give or Take a Tuesday|Astromancy / Astrology|1
+I28|Fate, Fortune and Fine Print|Astromancy / Astrology|1
+I29|The Unfortunate Accuracy of Aunt Agatha|Astromancy / Astrology|1
+I30|Shuffle at Your Own Risk|Astromancy / Astrology|1
 J01|The Illustrated Bestiary|Magical Creatures|1
 J02|A Field Guide to Magical Wildlife|Magical Creatures|1
 J03|The Care of Magical Animals|Magical Creatures|1
@@ -124,6 +178,16 @@ J10|Creatures of the Night|Magical Creatures|1
 J11|The White Snake’s Pocket Lexicon|Magical Creatures|1
 J12|The Fisherman’s Register of Impossible Catches|Magical Creatures|1
 J13|Do Not Stable the Sun’s Horses Indoors|Magical Creatures|1
+J14|The Extraordinary Ordinary Beast|Magical Creatures|1
+J15|Of Fang, Feather and Fin|Magical Creatures|1
+J16|The Zoology of the Impossible|Magical Creatures|1
+J17|A Catalogue of Questionable Creatures|Magical Creatures|1
+J18|The Inadequacy of Fences|Magical Creatures|1
+J19|A Good Egg, Generally|Magical Creatures|1
+J20|The Care and Keeping of the Uncooperative|Magical Creatures|1
+J21|The Field Notes of a Reluctant Naturalist|Magical Creatures|1
+J22|A Herd Unaccounted For|Magical Creatures|1
+J23|The Unfortunate Consequences of Petting Everything|Magical Creatures|1
 K01|Practical Healing Magic|Healing Magic|1
 K02|The Healer's Handbook|Healing Magic|1
 K03|Anatomy for Magical Healers|Healing Magic|1

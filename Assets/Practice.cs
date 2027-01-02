@@ -67,7 +67,7 @@ public partial class Shop
         if(data.Practicing)
         {
             if(draft!="") data.Restore(draft,copied,crossed);
-            MoveTo(new Vector3(0,1,0),0,13.5f);
+            MoveTo(CounterStart,CounterYaw,13.5f);
             SaveDraft();
         }
         else

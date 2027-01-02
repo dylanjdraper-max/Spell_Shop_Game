@@ -14,8 +14,8 @@ class Orders
         string folder="Assets/StreamingAssets";
         Integrity.Run(folder);
         var shop=new ShopData(folder);
-        Check(shop.Books.Count==200 && shop.Subjects.Count==15);
-        Check(shop.Books.Select(id=>id.Substring(0,3)).Distinct().Count()==186);
+        Check(shop.Books.Count==264 && shop.Subjects.Count==15);
+        Check(shop.Books.Select(id=>id.Substring(0,3)).Distinct().Count()==250);
         Check(shop.Books.All(id=>id.Length==5) && shop.Books.Count(id=>!id.EndsWith("-1"))==14);
         var duplicates=new ShopData(folder);
         Check(duplicates.Collect(ShopData.ClassList));

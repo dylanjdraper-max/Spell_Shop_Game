@@ -101,7 +101,9 @@ public partial class Shop
                 }
                 Text(20,86,450,42,"Rotation "+t.eulerAngles.ToString("F0")+"   Size "+t.localScale.ToString("F1"),16,cream,true);
                 if(pick.id.StartsWith("subject/")){
-                    if(B(0,8,"To "+shelfRoots[subjectSwap].name))subjectSwap=(subjectSwap+1)%shelfRoots.Length;
+                    if(B(0,8,"To "+shelfRoots[subjectSwap].name)){
+                        do { subjectSwap=(subjectSwap+1)%shelfRoots.Length; }while(RoundBay(subjectSwap));
+                    }
                     if(B(1,8,"Swap subject bays") && CanEdit){
                         var other=pieces["subject/"+subjectSwap];
                         if(other.locked || other==pick){statusLine="Choose a different unlocked bay.";return;}

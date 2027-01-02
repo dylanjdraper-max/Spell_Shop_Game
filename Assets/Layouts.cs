@@ -12,7 +12,7 @@ public partial class Shop
         public PoseData pose;
     }
     [System.Serializable] class FloorPlan {
-        public int version=1;
+        public int version=2;
         public Placement[] pieces;
     }
     class Piece {
@@ -81,7 +81,13 @@ public partial class Shop
     void ApplyPlan(string json){
         var plan=JsonUtility.FromJson<FloorPlan>(json);
         var ids=new HashSet<string>();
-        if(plan==null || plan.version!=1 || plan.pieces==null || plan.pieces.Length>521) throw new InvalidDataException("Wrong layout version or size.");
+        if(plan!=null && plan.version==1 && plan.pieces!=null){
+            var legacy=plan.pieces.Where(p=>p!=null && (p.kind!="Fixture" || pieces.ContainsKey(p.id))).ToList();
+            var defaults=JsonUtility.FromJson<FloorPlan>(originalPlan);
+            legacy.AddRange(defaults.pieces.Where(p=>!legacy.Any(old=>old.id==p.id)));
+            plan.pieces=legacy.ToArray();plan.version=2;
+        }
+        if(plan==null || plan.version!=2 || plan.pieces==null || plan.pieces.Length>props.Count+500) throw new InvalidDataException("Wrong layout version or size.");
         foreach(var part in plan.pieces){
             if(part==null || part.pose==null || string.IsNullOrEmpty(part.id) || !ids.Add(part.id) ||
               part.finish<0 || part.finish>=tints.Length || !(part.pose.pos.magnitude<200 && part.pose.angle.magnitude<1000 &&

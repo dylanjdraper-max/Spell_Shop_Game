@@ -5,7 +5,7 @@ using System.Collections.Generic;
 public partial class Shop
 {
     bool architect,grid=true,dragging,isolated,startedFlying;
-    int drawer,view,currentFloor,axis=-1,subjectSwap;
+    int drawer,view,currentFloor,axis=-1,subjectSwap=1;
     float azimuth,tilt,distance,dragX,dragY;
     Vector3 grabOffset,dragOrigin;
     string dragBefore;
@@ -78,14 +78,30 @@ public partial class Shop
         }
     }
     Piece Aim(){
-        foreach(var hit in Physics.RaycastAll(ViewRay(),80).OrderBy(h=>h.distance)){
+        var ray=ViewRay();
+        Piece closest=null;float reach=80;
+        foreach(var hit in Physics.RaycastAll(ray,80).OrderBy(h=>h.distance)){
             if(hit.collider==player || hidden.Contains(hit.transform))continue;
             var root=hit.transform.root;
             var found=pieces.Values.FirstOrDefault(o=>o.root==root);
-            if(found!=null){if(!dragging)distance=hit.distance;return found;}
-            if(!isolated || FloorAt(hit.point.y)==currentFloor)return null;
+            if(found!=null || !isolated || FloorAt(hit.point.y)==currentFloor){closest=found;reach=hit.distance;break;}
         }
-        return null;
+        // Visible trim and wall art have no gameplay collider. Intersect their local geometry bounds.
+        foreach(var piece in pieces.Values){
+            if(!piece.BuiltIn || piece.id.StartsWith("subject/"))continue;
+            foreach(var r in piece.surfaces){
+                if(!r.enabled || !r.gameObject.activeInHierarchy)continue;
+                float d;
+                if(!r.bounds.IntersectRay(ray,out d) || d>=reach)continue;
+                var t=r.transform;
+                var local=new Ray(t.InverseTransformPoint(ray.origin),t.InverseTransformVector(ray.direction));
+                if(!r.localBounds.IntersectRay(local,out d)) continue;
+                float depth=Vector3.Distance(ray.origin,t.TransformPoint(local.GetPoint(d)));
+                if(depth<reach){reach=depth;closest=piece;}
+            }
+        }
+        if(!dragging)distance=reach;
+        return closest;
     }
     void BeginDrag(Piece obj){
         pick=obj;if(!CanEdit)return;
@@ -113,7 +129,10 @@ public partial class Shop
     void Duplicate(){
         if(!CanEdit)return;
         if(!pick.BuiltIn){AddObject(pick.kind,pick);return;}
-        string kind=pick.root.name=="Writing desk"?"Desk":pick.root.name=="Bedstead"?"Bed":pick.root.name=="Entrance clock"?"Clock":pick.root.name=="Entrance"?"Archway":"Bookcase";
+        string kind=pick.root.name.Contains("lamp")?"Lantern":pick.root.name.Contains("chandelier")?"Chandelier":
+            pick.root.name.Contains("rug") || pick.root.name.Contains("runner")?"Rug":
+            pick.root.name.Contains("art") || pick.root.name.Contains("tapestry") || pick.root.name.Contains("pennant")?"Painting":
+            pick.root==counterRoot?"Counter":pick.root.name=="Writing desk"?"Desk":pick.root.name=="Bedstead"?"Bed":pick.root.name=="Entrance clock"?"Clock":pick.root.name=="Entrance"?"Archway":"Bookcase";
         AddObject(kind,pick);statusLine="Made a decorative copy. Stock and actions stay on the original.";
     }
     void DeleteSelection(){

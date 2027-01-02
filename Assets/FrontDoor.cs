@@ -110,6 +110,6 @@ public partial class Shop
                 if(!disabled && GUI.Button(rect,"",GUIStyle.none)) Choose(i+1);
             }
         }
-        Text(x+25,y+513,598,45,protectSave?"Save protected. Check the Saves folder.":pending!=0?"Opening the shop...":"PRE-ALPHA     /     0.0.4",14,amber,true);
+        Text(x+25,y+513,598,45,protectSave?"Save protected. Check the Saves folder.":pending!=0?"Opening the shop...":"PRE-ALPHA     /     0.0.5",14,amber,true);
     }
 }

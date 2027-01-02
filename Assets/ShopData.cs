@@ -279,6 +279,14 @@ public partial class ShopData
             foreach(char year in section[6])
                 foreach(string id in Reading(section))
                     if(!access.ContainsKey(id) || access[id]>year-'0') access[id]=year-'0';
+        // Workshop additions are browsing stock when their department first opens.
+        int[] firstNew={99,99,99,15,16,18,13,12,14,14,99,99,99,99,99};
+        foreach(string id in Books){
+            int family=int.Parse(id.Substring(1,2));
+            int bay=id[0]-'A';
+            if(family>=firstNew[bay] && !access.ContainsKey(id))
+                access[id]=access.Where(k=>k.Key[0]==id[0]).Select(k=>k.Value).DefaultIfEmpty(3).Min();
+        }
         var demand = new Dictionary<string,int>();
         int visitIndex = 0;
         foreach(var visit in visits)

@@ -28,7 +28,9 @@ public partial class Shop
 
     void IndexObjects(){
         foreach(var root in gameObject.scene.GetRootGameObjects()){
-            if(root.name=="Entrance" || root.name=="Library" || root.name=="Writing desk" ||
+            var bay=System.Array.IndexOf(shelfRoots,root.transform);
+            if(bay>=0 && RoundBay(bay))continue;
+            if(decor.Contains(root.transform) || root.name=="Entrance" || root.name=="Library" || root.name=="Writing desk" ||
                root.name=="Bedstead" || root.name=="Entrance clock" || data.Subjects.Contains(root.name)){
                 var t=root.transform;
                 var children=t.Cast<Transform>().ToArray();
@@ -38,6 +40,7 @@ public partial class Shop
                 foreach(var child in children) child.SetParent(null,true);
                 t.position=bounds.center;
                 foreach(var child in children) child.SetParent(t,true);
+                if(t==counterRoot)counterPivot=t.position;
                 props.Add(t);
             }
         }
@@ -74,11 +77,11 @@ public partial class Shop
             if(next.TestOrder.Length!=quantity){feedback="Unlock more subjects for that many books.";return;}
         }
         ReplaceVisit(next,false);
-        ReturnToFloor(new Vector3(0,1,0),0,14);
+        ReturnToFloor(CounterStart,CounterYaw,14);
         feedback="Generated "+data.Student[0]+"   /   "+data.Required(data.Student).Count+" books. F1 to play.";
     }
     void AdvancePhase(){
-        if(Preparing){morning=false;ShowStudent();ReturnToFloor(new Vector3(0,1,0),0,14);}
+        if(Preparing){morning=false;ShowStudent();ReturnToFloor(CounterStart,CounterYaw,14);}
         else if(data.Closing || data.Done){
             ReplaceVisit(TestData(data.Done?0:data.Served,false,data.LockedSubjects),true);
             ReturnToFloor(bedside,-64,11);
@@ -104,7 +107,7 @@ public partial class Shop
             }else{
                 if(!File.Exists(path)){feedback="That scenario slot is empty.";return;}
                 var file=JsonUtility.FromJson<Scenario>(File.ReadAllText(path));
-                if(file.pennant<0 || file.pennant>6 || file.version!=1 || file.layout.Length!=props.Count || file.served<0 || file.served>ShopData.VisitCount ||
+                if(file.pennant<0 || file.pennant>6 || file.version!=1 || (file.layout.Length!=props.Count && string.IsNullOrEmpty(file.design)) || file.served<0 || file.served>ShopData.VisitCount ||
                    file.layout.Any(p=>p==null) || file.amount<0 || file.amount>12) throw new InvalidDataException();
                 var next=TestData(file.served,file.closing,file.locked);
                 if(file.sold!=null) next.RestoreCopies(file.sold);
@@ -188,8 +191,8 @@ public partial class Shop
             if(Action(5,"Advance phase   /   skip remaining visits")) AdvancePhase();
             Text(x+492,y,442,390,"Unlocked   /   "+data.Books.Count(data.Unlocked)+" of "+data.Books.Count+" volumes\n\nLocked subjects\n"+string.Join("\n",data.LockedSubjects)+"\n\nLocked books can block an order. Check the answer key before testing.",16,cream,false,true);
         }else if(toolTab==2){
-            if(Action(0,"Ground floor   /   counter")) ReturnToFloor(new Vector3(0,1,0),0,14);
-            if(Action(1,"Ground floor   /   entrance")) ReturnToFloor(doorway,180);
+            if(Action(0,"Ground floor   /   counter")) ReturnToFloor(CounterStart,CounterYaw,14);
+            if(Action(1,"Ground floor   /   entrance")) ReturnToFloor(sign.transform.position+sign.transform.parent.forward*1.9f-Vector3.up*.64f,sign.transform.parent.eulerAngles.y+180);
             if(Action(2,"Upper gallery   /   spiral stairs")) ReturnToFloor(new Vector3(-2.7f,Loft+1,Well+1.4f),90);
             if(Action(3,"Merchant's quarters")) ReturnToFloor(bedside,-64,11);
             if(Action(4,flying?"Land and restore collision":"Fly through walls",flying)) Fly(!flying);
